@@ -1,0 +1,1339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agnish Chatterjee</title>
+<meta name="description" content="Agnish Chatterjee (WICA). DOP, Associate Cinematographer, Gaffer. From the shadow side of life.">
+<meta property="og:title" content="Agnish Chatterjee, DOP">
+<meta property="og:image" content="media/00.jpg">
+<link rel="icon" href="data:,">
+<link rel="preload" href="fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/inter-tight.css">
+<style>
+:root{
+  --bg:#0a0a0a; --ochre:#d9a441; --fg:#ececec; --mid:#878787; --dim:#3a3a3a; --line:#212121;
+  --font:"Inter Tight",ui-sans-serif,system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--fg);font:300 15px/1.6 var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.label{font-size:11px;font-weight:400;letter-spacing:.22em;text-transform:uppercase;color:var(--mid)}
+
+/* fixed frame */
+.hud{position:fixed;inset:0;pointer-events:none;z-index:20;mix-blend-mode:difference;color:#fff}
+.hud > *{position:absolute;pointer-events:auto}
+.hud .name{top:24px;left:28px;font-weight:400;letter-spacing:.04em}
+.hud nav{top:24px;right:28px;display:flex;gap:28px}
+.hud nav a{font-size:11px;letter-spacing:.22em;text-transform:uppercase;opacity:.7;transition:opacity .3s}
+.hud nav a:hover{opacity:1}
+.hud .count{bottom:24px;left:28px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-variant-numeric:tabular-nums;display:flex;gap:18px}
+.hud .count b{font-weight:400}
+.hud .bar{bottom:30px;right:28px;width:120px;height:1px;background:rgba(255,255,255,.25)}
+.hud .bar i{position:absolute;inset:0;background:#fff;transform-origin:left;transform:scaleX(0)}
+
+/* intro */
+/* Keep the set light and the cinematographer clear of the title. */
+@font-face{
+  font-family:"Inter Tight";
+  font-style:normal;
+  font-weight:500 900;
+  font-display:swap;
+  src:url(fonts/inter-tight-latin.woff2) format("woff2");
+}
+.intro{height:220vh;position:relative;margin-bottom:-24vh}
+.intro .stick{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;display:grid;align-items:center;padding:0 5.4vw}
+.intro .bgimg{
+  position:absolute;inset:-6% -19.5% -6% 13.5%;background:50% 54%/cover no-repeat;
+  filter:grayscale(1) brightness(.91) contrast(1.07);
+  mask-image:linear-gradient(to right,transparent,#0003 16%,#000 39%);
+  will-change:transform
+}
+.intro .bgimg::after{content:"";position:absolute;inset:0;background:linear-gradient(#0008,transparent 32%,transparent 65%,#000b 90%,#000)}
+.intro .txt{position:relative;justify-self:start;will-change:transform;transform-origin:left center}
+.intro .tag{display:flex;align-items:center;gap:12px;margin:0 0 clamp(12px,2.25vh,34px);color:#e4ded3;font-size:clamp(14px,1.22vw,22px);font-weight:300;line-height:1.25;font-style:italic}
+.intro .tag::before{content:"";height:2px;width:clamp(26px,3.2vw,68px);background:var(--ochre)}
+.intro h1{
+  --name-size:min(9.1vw,17.2vh);
+  margin:0 0 0 -.048em;color:#751819;font-weight:740;
+  font-size:calc(var(--name-size) - 5.5pt);line-height:.985;letter-spacing:-.043em;
+  text-shadow:0 .015em .12em #000d
+}
+@media (prefers-contrast:more){.intro h1{color:#e38b89}}
+.intro h1 span{display:block}
+.intro .roles{display:flex;align-items:center;gap:.88em;margin:clamp(15px,3.2vh,46px) 0 0;font-size:clamp(10px,.82vw,16px);line-height:1.4;letter-spacing:.145em;color:#e4e1dc;font-weight:500}
+.intro .roles i{flex:none;width:.32em;height:.32em;border-radius:50%;background:var(--ochre)}
+.intro .hint{position:absolute;bottom:6vh;left:50%;width:1px;height:48px;background:linear-gradient(var(--fg),transparent);animation:drip 2.2s ease-in-out infinite}
+@media (max-aspect-ratio: 11/10){
+  .intro .stick{align-items:start;padding:clamp(67px,11.6svh,180px) 5.4vw 0}
+  .intro .bgimg{inset:8% -5% -18%;background-position:46% 50%;mask-image:linear-gradient(transparent,#000 34%)}
+  .intro .bgimg::after{background:linear-gradient(transparent 44%,#000a 72%,#000)}
+  .intro .tag{font-size:clamp(13px,2.5vw,18px);gap:11px;margin-bottom:clamp(10px,1.9svh,24px)}
+  .intro h1{--name-size:min(18.8vw,12svh)}
+  .intro .roles{font-size:clamp(9px,2.5vw,14px);gap:.66em;letter-spacing:.1em;margin-top:clamp(13px,2.25svh,28px)}
+}
+@media (max-width:385px){
+  .intro .roles{font-size:clamp(8.3px,2.62vw,10px);letter-spacing:.08em;gap:.56em}
+}
+@media (min-aspect-ratio: 11/10) and (max-width:1000px){
+  .intro .roles{font-size:clamp(8px,1.1vw,11px);gap:.66em;letter-spacing:.1em}
+}
+@media (max-aspect-ratio:11/10) and (max-height:620px){
+  .intro .stick{padding-top:clamp(54px,10.5svh,65px)}
+  .intro h1{--name-size:min(18.8vw,11svh)}
+  .intro .bgimg{inset:11% -5% -15%}
+}
+@media (max-width:530px) and (max-height:550px){
+  .intro .guide{bottom:52px}
+}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* chapter dividers */
+.chap .w{display:inline-block;white-space:nowrap}
+.chap{height:150vh;position:relative}
+.chap .stick{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center;text-align:center}
+.chap h2{margin:12px 0 0;font-weight:200;font-size:clamp(44px,10vw,170px);line-height:.9;letter-spacing:-.045em;max-width:94vw}
+.chap .ch{display:inline-block;will-change:transform}
+.chap .label{display:block}
+
+/* One sticky stage per category, with a full-width snap point per project. */
+.gallery{height:200vh;position:relative}
+.gallery.big{height:240vh}
+.stage{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden}
+/* Keep the cards together while the native scroll surface moves one stop per film. */
+.rail{height:100%;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail.dragging{scroll-snap-type:none;cursor:grabbing}
+.rail.dragging .frame,.rail.dragging .pick{cursor:grabbing}
+.stop{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;pointer-events:none}
+.deck{flex:0 0 100%;margin-right:-100%;position:sticky;left:0;overflow:hidden;isolation:isolate}
+.post{position:absolute;inset:0;perspective:1400px;display:grid;place-items:center;pointer-events:none;user-select:none;-webkit-user-select:none}
+.pose{position:relative;transform-style:preserve-3d;visibility:hidden}
+.post.front .card,.post.side .pick{pointer-events:auto}
+@media (max-width:760px),(max-height:550px){
+  .pick + .card .frame .cap{padding:6px 4px 12px;font-size:9px;letter-spacing:.08em;overflow-wrap:anywhere}
+}
+.front .pick + .card{background:var(--bg);box-shadow:0 18px 48px #0009}
+.pick{position:absolute;top:50%;left:50%;translate:-50% -50%;padding:0;border:0;background:#171717;color:white;cursor:pointer;overflow:hidden;box-shadow:0 10px 36px #0008;isolation:isolate}
+.pick img{position:absolute;inset-block:0;height:100%;width:calc(100% - 28% * var(--depth));max-width:none;object-fit:cover;opacity:calc(1 - .3 * var(--depth));transition:opacity .35s,scale .5s}
+.pick::after{content:"";opacity:var(--depth);position:absolute;inset:0;border:1px solid #ffffff40;background:linear-gradient(#0006,transparent 30%,transparent 55%,#000c);pointer-events:none}
+.pick span{opacity:var(--label);position:absolute;z-index:1;font:400 11px/1.45 var(--font);letter-spacing:.16em;text-transform:uppercase;text-shadow:0 1px 6px #000}
+.pick .ordinal{top:16px;font-variant-numeric:tabular-nums}
+.pick .caption{bottom:16px;width:var(--caption);overflow-wrap:anywhere;text-wrap:balance}
+.left .pick :is(.caption,.ordinal){left:16px;text-align:left}
+.right .pick :is(.caption,.ordinal){right:16px;text-align:right}
+.left .pick img{left:0}
+.right .pick img{right:0}
+.pick:focus-visible{outline:1px solid white;outline-offset:3px}
+@media (hover:hover){
+  .pick:is(:hover,:focus-visible) img{opacity:1;scale:1.05}
+  .pick:hover::after{border-color:#fffa}
+}
+@media (max-width:960px),(max-height:550px){
+  .pick.compact .caption{display:none}
+  .pick .caption{writing-mode:vertical-rl;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:auto;max-height:calc(100% - 48px);bottom:10px}
+  .pick span{font-size:10px;letter-spacing:.12em}
+  .pick .ordinal{top:10px}
+  .left .pick .caption{transform:rotate(180deg)}
+  .left .pick :is(.caption,.ordinal){left:10px}
+  .right .pick :is(.caption,.ordinal){right:10px}
+}
+.pager{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:6px;align-items:center;visibility:hidden}
+.pager button{width:50px;height:46px;display:grid;place-items:center;cursor:pointer;background:none;color:var(--fg);border:0;padding:0;transition:opacity .25s}
+.pager button[aria-disabled="true"]{opacity:.25;cursor:default}
+.pager svg{width:30px;height:16px;stroke:currentColor;stroke-width:1.2;fill:none;transition:transform .25s}
+.pager .next svg{rotate:180deg}
+.pager button:focus-visible,.frame:focus-visible{outline:1px solid var(--fg);outline-offset:3px}
+.pager output{color:var(--fg);font-size:11px;letter-spacing:.18em;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (hover:hover){
+  .pager button[aria-disabled="false"]:hover svg{transform:translateX(-4px)}
+}
+@media (max-width:760px){
+  .pager{bottom:4px;gap:0}
+  .pager button{width:44px}
+  .pager svg{width:24px}
+  .pager output{font-size:10px;letter-spacing:.1em}
+}
+.card{position:relative;display:flex;gap:14px;transform-style:preserve-3d;will-change:transform,opacity}
+.frame{position:relative;overflow:hidden;background:#000;flex:none;will-change:clip-path}
+a.frame{cursor:none}
+.frame img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:contain;filter:grayscale(1) contrast(1.08) brightness(.86);transition:filter .6s ease;will-change:transform}
+.card:hover .frame img{filter:grayscale(1) contrast(1.18) brightness(1)}
+.frame:hover img{filter:grayscale(1) contrast(1.25) brightness(1.08)!important}
+/* thumbnails taken from the work links: shown in colour, with the clip playing on top */
+.frame.color img{filter:contrast(1.04) saturate(1.05)!important}
+.frame .vid,.frame .yt{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border:0;opacity:0;transition:opacity .6s ease;pointer-events:none;background:#000}
+.frame .vid.on,.frame .yt.on{opacity:1}
+.shine{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--sx,50%) var(--sy,50%),rgba(255,255,255,.17),transparent 45%);opacity:0;transition:opacity .4s}
+.frame:hover .shine{opacity:1}
+/* name of each piece, top-left on the picture */
+.frame .cap{position:absolute;left:0;right:0;top:0;z-index:2;padding:12px 12px 28px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#fff;line-height:1.5;background:linear-gradient(rgba(0,0,0,.55),transparent);pointer-events:none}
+/* verticals: title above the clips, role below */
+.post.top .title{bottom:calc(100% + 34px);font-size:clamp(28px,4.6vw,78px)}
+.post.top .title.long{font-size:clamp(24px,3.4vw,56px)}
+.post.top .title .sub{display:block;margin-top:10px;font-size:11px;font-weight:400;letter-spacing:.22em;text-transform:uppercase;color:var(--mid);white-space:normal}
+.post.top .num{top:auto;bottom:-30px}
+.post.top .kind{display:none}
+.post.top .meta{top:calc(100% + 30px)}
+.num{position:absolute;top:-30px;left:0;font-size:11px;letter-spacing:.22em;color:var(--mid);font-variant-numeric:tabular-nums;white-space:nowrap}
+.kind{position:absolute;top:-30px;right:0;text-align:right;white-space:nowrap}
+.title{position:absolute;left:50%;bottom:0;margin:0;width:max-content;max-width:92vw;text-align:center;font-weight:300;font-size:clamp(30px,6.2vw,104px);line-height:1;letter-spacing:-.035em;color:#fff;mix-blend-mode:difference;pointer-events:none;transform:translate(-50%,45%) translateZ(60px)}
+.title.long{font-size:clamp(26px,4.4vw,72px)}
+.title .w{display:inline-block;white-space:nowrap}
+.title .ch{display:inline-block;will-change:transform}
+.meta{position:absolute;left:50%;top:calc(100% + 64px);transform:translateX(-50%);width:max-content;max-width:90vw;display:flex;justify-content:center;gap:36px;flex-wrap:wrap;opacity:0}
+.meta div{text-align:center}
+.meta dt{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--mid)}
+.meta dd{margin:4px 0 0;font-size:13px}
+
+/* cursor */
+.cursor{position:fixed;left:0;top:0;z-index:30;pointer-events:none;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#fff;mix-blend-mode:difference;transition:width .35s cubic-bezier(.2,.8,.2,1),height .35s cubic-bezier(.2,.8,.2,1),margin .35s cubic-bezier(.2,.8,.2,1);display:grid;place-items:center}
+.cursor span{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#000;opacity:0;transition:opacity .2s}
+.cursor.big{width:86px;height:86px;margin:-43px 0 0 -43px}
+.cursor.big span{opacity:1}
+@media (hover:none){.cursor{display:none}a.frame{cursor:pointer}}
+
+/* about */
+.wrap{max-width:1100px;margin:0 auto;padding:0 28px}
+.about{padding:26vh 0 8vh}
+.about .grid{display:grid;grid-template-columns:5fr 7fr;gap:6vw;align-items:start}
+.portrait{position:sticky;top:14vh;aspect-ratio:9/14;overflow:hidden}
+.portrait img{width:100%;height:100%;object-fit:cover;image-rendering:auto}
+.about h2,.edu h3{color:var(--ochre)}
+.about h2,.list h2{margin:0 0 22px;font-weight:200;font-size:clamp(36px,5vw,72px);letter-spacing:-.035em;line-height:1}
+.about p.big{font-size:clamp(18px,1.7vw,23px);line-height:1.5;margin:0 0 9vh;color:var(--fg)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.rows{list-style:none;margin:0;padding:0}
+.rows li{border-top:1px solid var(--line)}
+.rows li:last-child{border-bottom:1px solid var(--line)}
+.edu li{display:grid;grid-template-columns:110px 1fr;gap:20px;padding:22px 0}
+.edu .yr{font-size:12px;letter-spacing:.12em;color:var(--mid);font-variant-numeric:tabular-nums;padding-top:4px}
+.edu h3{margin:0 0 6px;font-weight:400;font-size:17px}
+.edu p{margin:0;color:var(--mid);font-size:14px}
+
+/* contact */
+.contact{min-height:100vh;padding:20vh 0 0;position:relative}
+.contact .grid{display:grid;grid-template-columns:7fr 5fr;gap:6vw;align-items:center}
+.contact h2{margin:0 0 48px;font-weight:200;font-size:clamp(54px,11vw,170px);letter-spacing:-.045em;line-height:.88}
+.contact .rows a,.contact .rows .line{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:18px 0;position:relative;isolation:isolate;transition:padding .45s cubic-bezier(.2,.8,.2,1),color .3s}
+.contact .rows a::before{content:"";position:absolute;inset:0;background:var(--fg);transform:scaleY(0);transform-origin:bottom;transition:transform .45s cubic-bezier(.2,.8,.2,1);z-index:-1}
+.contact .rows a:hover{padding-left:18px;padding-right:18px;color:var(--bg)}
+.contact .rows a:hover::before{transform:scaleY(1)}
+.contact .t{font-size:clamp(18px,2vw,26px)}
+.contact .r{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--mid)}
+.contact .shot{aspect-ratio:1;overflow:hidden}
+.contact .shot img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1) brightness(.85);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.contact .shot:hover img{transform:scale(1.04)}
+/* work menu */
+.segmenu{position:fixed;top:56px;right:28px;z-index:25;min-width:260px;padding:8px 0;background:rgba(10,10,10,.94);border:1px solid var(--line);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .25s,transform .25s,visibility .25s}
+.segmenu.open{opacity:1;visibility:visible;transform:none}
+.segmenu a{display:flex;justify-content:space-between;gap:18px;padding:11px 20px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mid);transition:color .2s,background .2s}
+.segmenu a:hover,.segmenu a:focus-visible{color:var(--fg);background:#161616;outline:none}
+.segmenu a span{font-variant-numeric:tabular-nums;opacity:.5}
+.hud nav button{all:unset;cursor:pointer;font-size:11px;letter-spacing:.22em;text-transform:uppercase;opacity:.7;transition:opacity .3s}
+.hud nav button:hover,.hud nav button[aria-expanded="true"]{opacity:1}
+.hud nav button::after{content:" ▾";font-size:9px}
+
+.foot{display:flex;justify-content:space-between;padding:14vh 0 32px;color:var(--dim);font-size:11px;letter-spacing:.22em;text-transform:uppercase}
+
+@media (max-width:760px){
+  .hud .name{top:18px;left:16px}.hud nav{top:18px;right:16px;gap:14px}
+  .segmenu{top:46px;right:16px;left:16px;min-width:0}
+  .post.top .meta{top:calc(100% + 26px)}
+  .hud .count{left:16px;bottom:18px}.hud .count .chapname{display:none}
+  .hud .bar{right:16px;bottom:24px;width:72px}
+  .kind{display:none}
+  .meta{gap:16px;top:calc(100% + 48px)}
+  .wrap{padding:0 16px}
+  .about .grid,.contact .grid{grid-template-columns:1fr}
+  .portrait{position:relative;top:0;max-width:340px}
+  .edu li{grid-template-columns:1fr;gap:4px}
+}
+/* Reserve space for the gallery controls on short screens. */
+@media (max-height:700px){
+  .pager{bottom:4px}
+  .post.top .meta{margin:0;row-gap:6px;top:calc(100% + 26px)}
+  .segmenu{max-height:calc(100dvh - 64px);overflow-y:auto}
+}
+@media (max-height:550px){
+  .post.top .title{bottom:calc(100% + 16px);font-size:clamp(20px,6.5vh,32px)}
+  .post.top .title.long{font-size:clamp(18px,5.6vh,26px)}
+  .post.top .title .sub{margin-top:5px;font-size:9px}
+  .post.top .num{bottom:-18px;font-size:9px}
+  .post.top .meta{top:calc(100% + 16px);gap:4px 18px}
+  .meta dt{font-size:9px}
+  .meta dd{margin:0;font-size:12px}
+}
+/* Explain both directions on arrival and repeat the gesture at each gallery. */
+.guide,.gesture{color:var(--fg);font-weight:400;font-size:11px;line-height:1.5;letter-spacing:.17em;text-transform:uppercase;text-align:center;text-shadow:0 1px 5px #000}
+.guide{position:absolute;bottom:calc(6vh + 60px);left:0;right:0;display:flex;align-items:center;justify-content:center;gap:22px}
+.gesture{position:absolute;left:50%;transform:translateX(-50%);bottom:44px;white-space:nowrap}
+@media (max-width:760px){
+  .guide,.gesture{font-size:11px;letter-spacing:.14em}
+}
+@media (max-height:550px){
+  .guide{bottom:16px;font-size:10px;gap:3px}
+  .intro .hint{display:none}
+  .guide{flex-direction:column}
+  .gesture{position:static;transform:none;font-size:10px;letter-spacing:.1em;margin:0 7px}
+  .hud .count .chapname{display:none}
+}
+@media (max-width:355px){
+  .hud .name{font-size:13px}
+  .hud nav{gap:10px}
+  .hud nav a,.hud nav button{letter-spacing:.14em;font-size:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  .intro .hint{animation:none}
+  .reveal{transition:none;opacity:1;transform:none}
+}
+/* Category links and the active deck share the portfolio's frame. */
+.about{position:relative;padding-top:14vh}
+.chap.long h2{font-size:clamp(27px,8.6vw,148px)}
+.panel{position:absolute;inset:0}
+.panel[inert]{opacity:0;visibility:hidden;pointer-events:none}
+.panel[role="tabpanel"]:not([inert]){animation:deck-in .36s ease-out}
+@keyframes deck-in{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
+.choices{display:flex;justify-content:center;align-items:center;gap:clamp(18px,2.6vw,46px)}
+.choices button{display:flex;gap:7px;align-items:baseline;justify-content:center;position:relative;cursor:pointer;padding:11px 0;border:0;background:none;font:400 13px/1.35 var(--font);letter-spacing:.035em;color:#aaa;transition:color .25s;white-space:nowrap}
+.choices small{color:var(--mid);font:400 10px/1.2 var(--font);letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.choices button::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:1px;background:var(--ochre);transform:scaleX(0);transition:transform .25s}
+.choices button:is([aria-selected="true"],:focus-visible){color:var(--fg)}
+.choices button:is([aria-selected="true"],:focus-visible)::after{transform:scaleX(1)}
+.choices button[aria-selected="true"] small{color:var(--ochre)}
+.choices .brief{display:none}
+@media (hover:hover){
+  .choices button:hover{color:white}
+  .shortcuts button:hover::after{transform:scaleX(1)}
+}
+.shortcuts{margin:5vh auto 0}
+.tabs{position:absolute;top:14px;left:0;right:0;z-index:5;visibility:hidden}
+.segmenu{width:min(364px,calc(100vw - 32px));max-height:calc(100dvh - 76px);overflow-y:auto;overscroll-behavior:contain}
+.segmenu a{padding:10px 18px;color:#dadada;letter-spacing:.05em;text-transform:none;font-size:14px}
+.segmenu a span{font-size:11px;letter-spacing:.12em}
+.segmenu .section-name{display:block;margin:7px 0 0;padding:14px 18px 5px;font:400 10px/1.4 var(--font);letter-spacing:.18em;text-transform:uppercase;color:var(--ochre);border-top:1px solid var(--line)}
+.segmenu .section-name + a,.segmenu .child{padding-left:26px}
+.segmenu .child + .standalone{border-top:1px solid var(--line);margin-top:6px;padding-top:14px}
+@media (max-width:1130px){
+  .tabs{top:49px}
+}
+@media (max-width:760px){
+  .tabs{top:43px}
+  .choices{gap:clamp(10px,4.5vw,28px)}
+  .choices button{font-size:13px;letter-spacing:0}
+  .choices button span:first-child:not(:only-of-type),.choices small{display:none}
+  .choices .brief{display:inline}
+  .segmenu a{padding-block:9px;font-size:13px}
+  .chap .stick>div{max-width:100vw}
+}
+@media (max-width:360px){
+  .choices{gap:12px}
+  .choices button{font-size:12px}
+}
+@media (max-height:550px){
+  .tabs{top:39px}
+  .choices button{font-size:12px;padding:8px 0}
+  .shortcuts{margin-top:3vh}
+}
+@media (prefers-reduced-motion:reduce){
+  .panel[role="tabpanel"]:not([inert]){animation:none}
+  .choices button::after{transition:none}
+}
+@media (max-height:410px){
+  .pick + .card .frame .cap{font-size:8px;letter-spacing:0;padding:5px 3px 10px}
+}
+/* Featured work keeps a larger frame than the chapter galleries. */
+.gallery.big .post.top .meta{margin:0;top:calc(100% + 28px)}
+@media (min-height:551px){
+  .gallery.big .post.top .title{bottom:calc(100% + 24px);font-size:clamp(30px,min(4.6vw,7vh),78px)}
+}
+@media (max-width:760px),(max-height:550px){
+  /* Render the complete player at a proportional scale in small frames. */
+  .gallery.big .frame .yt{width:200%;height:200%;transform-origin:top left;transform:scale(.5)}
+}
+/* In portrait, leave two tappable previews above the nearly full-width film. */
+.gallery.fan-up .post.top .title{bottom:calc(100% + var(--peek) + 32px);font-size:clamp(30px,9vw,58px)}
+.gallery.fan-up .pick img{width:100%;object-position:50% 34%}
+.gallery.fan-up .pick::after{background:linear-gradient(#000a,transparent 58%)}
+.gallery.fan-up .pick .ordinal{display:none}
+.gallery.fan-up .pick .caption{display:block;top:15px;bottom:auto;left:5%;width:90%;max-height:none;text-align:center;transform:none;writing-mode:horizontal-tb;white-space:normal;font-size:clamp(10px,2.7vw,12px);letter-spacing:.09em}
+.gallery.fan-up .post.top .meta{row-gap:6px}
+@media (min-width:961px){
+  .gallery.big .gesture{position:static;transform:none;margin:0 10px}
+  .gallery.big .post.top .meta{top:calc(100% + 20px)}
+}
+@media (max-height:550px){
+  .gallery.big .post.top .num{display:none}
+  .gallery.big .post.top .meta{top:calc(100% + 10px)}
+}
+@media (max-height:550px) and (min-width:510px){
+  .gallery.big .meta div{display:flex;align-items:baseline;gap:6px}
+}
+@media (prefers-reduced-motion:reduce){
+  .gallery.big .title{transform:translateX(-50%)}
+}
+@media (max-height:550px) and (max-width:509px){
+  .gallery.big .gesture{position:absolute;transform:translateX(-50%);margin:0}
+}
+/* One full-screen photograph stays in place while the sections scroll over it. */
+.stills{position:fixed;inset:0;overflow:hidden;pointer-events:none;opacity:0;background:#141414}
+.stills::before,.stills::after,.still{position:absolute;inset:0}
+.stills::before{content:"";background:center/cover url(media/stills/11-s.webp);opacity:.45}
+.still{background:#141414;opacity:0;transition:opacity .52s ease-in-out}
+.still.show{opacity:1}
+.still img{width:100%;height:100%;object-fit:cover;opacity:calc(var(--strength) * .90);filter:saturate(.86) brightness(1.09) contrast(.92)}
+.stills::after{
+  content:"";
+  background:linear-gradient(to bottom,#060608a6,transparent 22%,transparent 72%,#0606089c),
+    radial-gradient(ellipse at center,#0707084d,transparent 68%);
+  transition:background-color .45s ease
+}
+.stills.copy::after{background-color:#09090b82}
+.gallery,.chap,.about,.contact{--mid:#c1c1c1}
+.chap .label,.choices button{color:#e8e8e8}
+.choices button,.choices small{text-shadow:0 1px 3px #000,0 1px 10px #0009}
+.chap .stick,.title,.meta,.num,.choices,.about .grid,.contact h2,.pager{text-shadow:0 1px 8px #000a}
+@media (max-width:760px){
+  .still img{opacity:calc(var(--strength) * .76)}
+}
+@media (prefers-reduced-motion:reduce){
+  .still,.stills::after{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="stills" id="stills" aria-hidden="true"></div>
+
+<div class="hud">
+  <a class="name" href="#top">Agnish Chatterjee</a>
+  <nav><button type="button" id="workbtn" aria-haspopup="true" aria-expanded="false" aria-controls="segmenu">Work</button><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <div class="count" aria-hidden="true"><span><b id="cur">00</b> / <span id="tot">00</span></span><span class="chapname" id="chapname"></span></div>
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+</div>
+<nav class="segmenu" id="segmenu" aria-label="Jump to a segment"></nav>
+<div class="cursor" id="cursor" aria-hidden="true"><span>Play</span></div>
+
+<header class="intro" id="top">
+  <div class="stick">
+    <div class="bgimg" id="herobg" style="background-image:url(media/00.jpg)"></div>
+    <div class="txt" id="hero">
+      <p class="tag">“From the shadow side of life”</p>
+      <h1><span>Agnish</span><span>Chatterjee</span></h1>
+      <p class="label roles">DOP <i aria-hidden="true"></i> Associate Cinematographer <i aria-hidden="true"></i> Gaffer <i aria-hidden="true"></i> WICA</p>
+    </div>
+    <div id="guide" class="guide"><span>Scroll down for featured work</span></div>
+    <span class="hint" aria-hidden="true"></span>
+  </div>
+</header>
+
+<main id="work">
+<section class="about" id="about">
+  <div class="wrap grid">
+    <div class="portrait reveal"><img id="portrait" src="media/05.jpg" alt="Portrait of Agnish Chatterjee"></div>
+    <div>
+      <h2 class="reveal">Bio</h2>
+      <p class="big reveal">I am a cinematographer who is a photographer at heart, rooted in Bombay and Calcutta. My work moves across fiction, non-fiction, fashion films, music videos, and commercials, with a fascination for light, shadow, texture and composition, I’m constantly looking for new ways to see—and to translate what I see into images.</p>
+      <h2 class="reveal">My approach</h2>
+      <p class="big reveal">I start with reading between the lines of my material to understand how I can add to what I am already reading on the paper. I like knowing my frame before I arrive, without being afraid to change it when something unexpected feels right. The best images often come from simply being present enough to notice them.</p>
+      <h2 class="reveal">Education</h2>
+      <ul class="rows edu">
+        <li class="reveal"><span class="yr">2026</span><div><h3>WICA</h3><p>Got enrolled in WICA as an associate Cinematographer</p></div></li>
+        <li class="reveal"><span class="yr">2022 – 2024</span><div><h3>Whistling Woods International, Mumbai</h3><p>Master of Arts in Film Making, Specialization in Cinematography. Under the guidance of renowned filmmakers, Ashwini Kaul (ISC), Chandrashekar Iyer (WICA) &amp; Fareeda Meheta (Director of Kaali Salwar)</p></div></li>
+        <li class="reveal"><span class="yr">2021</span><div><h3>Film and Television Institute of India, Pune</h3><p>A transformative twenty seven days intensive Online course where Fundamentals in Digital Cinematography was covered by Prof. Prasantanu Mohapatra and Prof. Prasann Jain</p></div></li>
+        <li class="reveal"><span class="yr">2016 – 2020</span><div><h3>Heritage Institute of Technology, Kolkata</h3><p>B.tech in Civil Engineering while pursuing Theatre documentation via photography and exploring my passion for Music, I was a drummer in a couple of local bands in Kolkata.</p></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <p class="label reveal">Contact</p>
+        <h2 class="reveal">Agnish<br>Chatterjee</h2>
+        <ul class="rows">
+          <li class="reveal"><a href="tel:+918240336944"><span class="t">8240336944</span><span class="r">Phone ↗</span></a></li>
+          <li class="reveal"><a href="mailto:work.agnish98@gmail.com"><span class="t">work.agnish98@gmail.com</span><span class="r">Email ↗</span></a></li>
+          <li class="reveal"><a href="https://www.instagram.com/agnishchatterjee/" target="_blank" rel="noopener"><span class="t">agnishchatterjee</span><span class="r">Instagram ↗</span></a></li>
+        </ul>
+      </div>
+      <div class="shot reveal"><img src="media/82.jpg" alt="Agnish Chatterjee"></div>
+    </div>
+    <div class="foot"><span>Agnish Chatterjee</span><span>Bombay · Calcutta</span></div>
+  </div>
+</section>
+
+<script>
+// Each chapter contains one or more decks. Frames within a card keep their own links.
+// t = title, m = credit pairs, f = [poster, aspect ratio, media and destination].
+const WORK = [
+  {"name":"Featured","groups":[
+    {"name":"","items":[
+      {"t":"DOP Showreel","m":[["Role","DOP"]],"f":[["work/yt-r3Ql_-9__jc.jpg",1.778,{"c":1,"yt":"r3Ql_-9__jc","u":"https://www.youtube.com/watch?v=r3Ql_-9__jc"}]]},
+      {"t":"GOD(?)","m":[["Role","Co-DP & Gaffer"],["Director","Anushka Negi"],["DOP","Suraj Vaishya"]],"f":[["work/fashion-codp-poster.jpg",1.333,{"c":1,"v":"work/fashion-codp.mp4","u":"https://www.instagram.com/reels/DYcQdSaM2ye/"}]]},
+      {"t":"Untamed Euphoria","m":[["Role","Asst Gaffer"],["Director","Vedant"],["DOP","Suraj Vaishya"]],"f":[["work/yt-3jpbquQnDmI.jpg",1.778,{"c":1,"yt":"3jpbquQnDmI","u":"https://www.youtube.com/watch?v=3jpbquQnDmI"}]]},
+      {"t":"QIS Jewellery","m":[["Role","DOP"],["Production","The Pink Room"],["Format","Commercial"]],"f":[["work/commercial-poster.jpg",1.777,{"c":1,"v":"work/commercial.mp4","u":"https://www.instagram.com/reel/DcAvwk4q09u/?hvrq=MXFucXQwdHl2czdjYg=="}]]},
+    ]},
+  ]},
+  {"name":"DOP Horizontal","heading":"DOP\nHorizontal","pre":"Zone 01 · Director of photography","groups":[
+    {"name":"Short Films","items":[
+      {"t":"Girheen","m":[["Role","DOP"],["Director","Sanjam Singh"]],"f":[["work/yt-IV0zTpNatx4.jpg",1.778,{"c":1,"yt":"IV0zTpNatx4","u":"https://www.youtube.com/watch?v=IV0zTpNatx4"}]]},
+      {"t":"Raanj","m":[["Role","DOP"],["Director","Abhishek Chaturvedi"]],"f":[["work/yt-jvXuVJPgn9A.jpg",1.778,{"c":1,"yt":"jvXuVJPgn9A","u":"https://www.youtube.com/watch?v=jvXuVJPgn9A"}]]},
+      {"t":"Siyahi (2023)","m":[["Role","DOP"],["Director","Sanjam Singh"]],"f":[["work/yt-YLuwyCB4Q7c.jpg",1.778,{"c":1,"yt":"YLuwyCB4Q7c","start":11,"u":"https://www.youtube.com/watch?v=YLuwyCB4Q7c&t=11s"}]]},
+      {"t":"The Trust Fall","m":[["Role","Associate DOP"],["Director","Ishan Thatai"]],"f":[["work/yt-zhFBMIzcYMk.jpg",1.778,{"c":1,"yt":"zhFBMIzcYMk","u":"https://www.youtube.com/watch?v=zhFBMIzcYMk"}]]},
+    ]},
+    {"name":"Music Videos","items":[
+      {"t":"Sleep","m":[["Role","DOP"],["Artist","Mezannine Bay"],["Director","Sayanta Bose"]],"f":[["work/yt-0jpLb0NdiWI.jpg",1.778,{"c":1,"yt":"0jpLb0NdiWI","u":"https://www.youtube.com/watch?v=0jpLb0NdiWI"}]]},
+      {"t":"Her Eyes","m":[["Role","DOP"],["Artist","NPJX"],["Director","Siddhart"]],"f":[["work/yt-bhWNMhQTI3M.jpg",1.778,{"c":1,"yt":"bhWNMhQTI3M","u":"https://www.youtube.com/watch?v=bhWNMhQTI3M"}]]},
+      {"t":"Pagal","m":[["Role","Associate DOP"],["Artist","Zephyrtone"]],"f":[["work/yt-O0nDZVUlEfA.jpg",1.778,{"c":1,"yt":"O0nDZVUlEfA","u":"https://www.youtube.com/watch?v=O0nDZVUlEfA"}]]},
+      {"t":"Kana Yaari","m":[["Role","Associate DOP"],["Artist","Kaifi Khalil"],["Format","Fan-made MV"]],"f":[["work/yt-Pk1tTQiF2t8.jpg",1.778,{"c":1,"yt":"Pk1tTQiF2t8","u":"https://www.youtube.com/watch?v=Pk1tTQiF2t8"}]]},
+      {"t":"Snakes & Ladders","m":[["Role","2nd AC"],["DOP","Paul Varghese"]],"f":[["work/yt-KR-jtSEb_wQ.jpg",1.778,{"c":1,"yt":"KR-jtSEb_wQ","u":"https://www.youtube.com/watch?v=KR-jtSEb_wQ&list=RDKR-jtSEb_wQ&start_radio=1"}]]},
+    ]},
+    {"name":"Documentaries & Personal Work","short":"Docs & Personal","items":[
+      {"t":"A New Light","m":[["Role","DOP"]],"f":[["work/new-light.jpg",1.778,{"c":1,"v":"work/new-light.mp4","u":"https://www.instagram.com/reels/DTAbbhwD66B/"}]]},
+      {"t":"Where Is the Kid’s Home?","m":[["Role","DOP"]],"f":[["work/yt-mxee_eCOsY4.jpg",1.778,{"c":1,"yt":"mxee_eCOsY4","start":763,"u":"https://www.youtube.com/watch?v=mxee_eCOsY4&t=763s"}]]},
+      {"t":"Is This Your City?","m":[["Role","DOP"]],"f":[["24.jpg",1.778,{"c":1,"v":"work/your-city.mp4","u":"https://www.instagram.com/reel/CxyIYniRoZh/"}]]},
+      {"t":"Lost Memories, Time & Space","m":[["Role","DOP"]],"f":[["25.jpg",1.778,{"c":1,"v":"work/lost-memories.mp4","u":"https://www.instagram.com/reels/Cy05A4iRCat/"}]]},
+      {"t":"A Day in Life of Mitro’s Ceramic Cafe","m":[["Role","DOP"]],"f":[["work/mitro-poster.jpg",1.778,{"c":1,"v":"work/mitro.mp4","u":"https://www.instagram.com/reels/C1589zGLOGo/"}]]},
+    ]},
+  ]},
+  {"name":"Verticals","heading":"Verticals","pre":"Zone 02","groups":[
+    {"name":"Vertical Ads for Brands","short":"Brand Ads","items":[
+      {"t":"WNTR","m":[["Role","DOP"],["Production","The Pink Room"]],"f":[["work/wntr-teaser-ig.jpg",0.562,{"c":1,"cap":"Carbon Fiber Teaser","u":"https://www.instagram.com/reel/DgJ-q1VTPuD/?dmpr=aWY5MTNpMnVnbjJm"}],["work/wntr-1.jpg",0.562,{"c":1,"v":"work/wntr-1.mp4","cap":"Unboxing Pine Strunk","u":"https://www.instagram.com/reels/DdeV_i4zq_U/"}],["work/wntr-carbon-ig.jpg",0.562,{"c":1,"cap":"Carbon Fiber Strunk","u":"https://www.instagram.com/reels/Dgkj4Q3A4Kc/"}],["work/wntr-burgundy.jpg",0.562,{"c":1,"cap":"Burgundy Strunk","yt":"63F-lv2lFH4","u":"https://www.youtube.com/shorts/63F-lv2lFH4"}]]},
+      {"t":"Podcasts","m":[["Role","DOP"],["Production","The Pink Room"]],"f":[["work/podcast-1.jpg",0.562,{"c":1,"v":"work/podcast-1.mp4","cap":"Samsonite","u":"https://www.instagram.com/reels/DZ0ButKNuv4/"}],["work/podcast-2.jpg",0.562,{"c":1,"v":"work/podcast-2.mp4","cap":"100s of Messages","u":"https://www.instagram.com/reels/DZkjCVANfed/"}],["work/podcast-3.jpg",0.562,{"c":1,"v":"work/podcast-3.mp4","cap":"Army Officer","u":"https://www.instagram.com/reels/DZXsw-GN5ov/"}]]},
+      {"t":"TimesPro DreamStart","m":[["Role","DOP"]],"f":[["work/timespro-3.jpg",0.562,{"c":1,"v":"work/timespro-3.mp4","u":"https://www.instagram.com/reel/DWRJk6oDCS4/?fqnt=MTc0bDJxZXJuOWRwZA=="}],["work/timespro.jpg",0.562,{"c":1,"v":"work/timespro.mp4","u":"https://www.instagram.com/reel/DWfsdQyE5Rc/?avpt=bm9lMTVxcDA5NzEy"}],["work/timespro-2.jpg",0.562,{"c":1,"v":"work/timespro-2.mp4","u":"https://www.instagram.com/reel/DWgVpErkZGr/?dmpr=ejNwc2R5enZ0dXFo"}]]},
+      {"t":"Laze & Daze","m":[["Role","DOP"]],"f":[["work/laze-daze.jpg",0.562,{"c":1,"yt":"SFhDvXy5txY","u":"https://youtube.com/shorts/SFhDvXy5txY"}]]},
+      {"t":"QIS","m":[["Role","DOP"],["Production","The Pink Room"]],"f":[["work/qis-tasveer.jpg",0.562,{"c":1,"u":"https://www.instagram.com/reel/DcX82C0qkxM/?dmpr=OWhwZWY4MGgyYnJh"}]]},
+      {"t":"Raffine","m":[["Role","DOP"]],"f":[["work/raffine.jpg",0.562,{"c":1,"yt":"5ebH6K2cfd8","u":"https://www.youtube.com/shorts/5ebH6K2cfd8"}]]},
+    ]},
+    {"name":"Studios, Media Houses & Agencies","short":"Studios & Agencies","items":[
+      {"t":"Notice Period","m":[["Role","DOP"],["Director","Farhan Zamma"],["Production","Salt Media"],["Format","Vertical Drama"]],"f":[["work/notice-period.jpg",0.562,{"c":1,"v":"work/notice-period.mp4","u":"https://www.instagram.com/reels/DTkomvaDD78/"}]]},
+      {"t":"Boss Baby aur Tamasha","m":[["Role","1st AC & Cam-Op"],["Platform","Kuku"],["DOP","Samrat Das"],["Format","Vertical Drama"]],"f":[["work/boss-baby.jpg",1,{"c":1,"u":"https://kukutv.app/show/boss-baby-aur-tamasha"}]]},
+      {"t":"Every Story Starts Somewhere","m":[["Role","Shot & Edited"],["Studio","TheGreydot Studio"]],"f":[["work/greydot-story.jpg",0.562,{"c":1,"v":"work/greydot-story.mp4","u":"https://www.instagram.com/p/DLjr0tHNm_S/"}]]},
+      {"t":"Batman × BMW Bike","m":[["Role","2nd Cam & Editor"],["Studio","TheGreydot Studio"]],"f":[["work/greydot-batman.jpg",0.562,{"c":1,"u":"https://www.instagram.com/reel/DOfxejOkx5vwsx-tfUEQ7U-46nzfOvmbTdjjVs0/?avpt=MTNkczR3a2ZoN29wMQ=="}]]},
+      {"t":"MMT Malish","f":[["work/mmt-maalish.jpg",0.8,{"c":1,"u":"https://www.instagram.com/reels/DgU1L8iy8ti/"}]],"m":[["Role","Social Media BTS + Intro"]]},
+      {"t":"Tist × Vaseline","f":[["work/tist-vaseline.jpg",0.562,{"c":1,"u":"https://www.instagram.com/reel/DePSXTmqIet/?evlk=MWFsNmx0azV2aTl4Zg=="}]],"m":[["Role","2nd Cam"],["Studio","2383 Studios"]]},
+      {"t":"BMW Bike on Road BTS","m":[["Role","AC and BTS"],["Studio","TheGreydot Studio"]],"f":[["work/greydot-bts.jpg",0.562,{"c":1,"v":"work/greydot-bts.mp4","u":"https://www.instagram.com/reels/DPoGO75k3pC/"}]]},
+      {"t":"Faizu Shaikh","m":[["Production","Quiki Media"]],"f":[["work/faizu.jpg",0.562,{"c":1,"v":"work/faizu.mp4","u":"https://www.instagram.com/reel/DQJMG8jDOID/?fqnt=MXI1eWw5OTA4Ymd4aQ=="}]]},
+    ]},
+    {"name":"Fashion Films","items":[
+      {"t":"In Silence, In Chaos","m":[["Role","DOP"]],"f":[["work/in-silence.jpg",0.562,{"c":1,"v":"work/in-silence.mp4","u":"https://www.instagram.com/reels/C8PIO-fvhNK/"}]]},
+      {"t":"Ishaaron","m":[["Role","DOP"]],"f":[["work/isharon.jpg",0.562,{"c":1,"v":"work/isharon.mp4","u":"https://instagram.com/reel/C4xuk2nPvGZ/"}]]},
+    ]},
+  ]},
+  {"name":"Cam-Op","heading":"Cam-Op","pre":"Zone 03 · Camera operator","groups":[
+    {"name":"","items":[
+      {"t":"India’s Got Latent · Season 2","m":[["Role","Cam-Op"]],"f":[["work/latent.jpg",1.778,{"c":1,"yt":"B6NVvtIz9_Q","start":2957,"u":"https://www.youtube.com/watch?v=B6NVvtIz9_Q&t=2957s"}]]},
+      {"t":"Mehfilz","m":[["Role","Cam-Op"],["Featuring","Pappon × Irshad Kamel"]],"f":[["work/mehfil.jpg",0.562,{"c":1,"v":"work/mehfil.mp4","u":"https://www.instagram.com/reels/DYwxDgVs5v7/"}]]},
+    ]},
+  ]},
+  {"name":"Assistant Cinematographer","heading":"Assistant\nCinematographer","pre":"Zone 04","groups":[
+    {"name":"Short Films","items":[
+      {"t":"The Silent Applause","m":[["Role","1st AC"],["Director","Abhimanyu Kanodia"],["DOP","Vishnu Tenkayala"]],"f":[["work/yt-PrIuXq5MSAc.jpg",1.778,{"c":1,"yt":"PrIuXq5MSAc","u":"https://www.youtube.com/watch?v=PrIuXq5MSAc"}]]},
+      {"t":"The First Break","m":[["Role","1st AC"],["Director","Abhimanyu Kanodia"],["DOP","Vishnu Tenkayala"]],"f":[["work/yt-jV8gXrE3Soc.jpg",1.778,{"c":1,"yt":"jV8gXrE3Soc","u":"https://www.youtube.com/watch?v=jV8gXrE3Soc"}]]},
+      {"t":"REDACT","m":[["Role","1st AC"],["Director","Abhijeet"],["DOP","Tejas Teware"]],"f":[["work/redact.jpg",1.778,{"c":1,"u":"https://drive.google.com/file/d/1tFFEKwx9ID3fw-L0z_llXItshV9P3D_D/view"}]]},
+      {"t":"Pravas","m":[["Role","1st AC"],["Director","Suhail Saifi"],["DOP","Samrat Das"]],"f":[["work/yt-zb04I3p_08o.jpg",1.778,{"c":1,"yt":"zb04I3p_08o","u":"https://www.youtube.com/watch?v=zb04I3p_08o"}]]},
+      {"t":"AHEM","m":[["Role","2nd AC"],["Director","Prakhar Ojha"],["DOP","Kunal Dhake"]],"f":[["work/yt-5501_D4IbHM.jpg",1.778,{"c":1,"yt":"5501_D4IbHM","u":"https://www.youtube.com/watch?v=5501_D4IbHM"}]]},
+      {"t":"Abhav","m":[["Role","2nd AC"]],"f":[["work/yt-zsyonFU50fg.jpg",1.778,{"c":1,"yt":"zsyonFU50fg","u":"https://www.youtube.com/watch?v=zsyonFU50fg"}]]},
+      {"t":"Love Ride","f":[["work/love-ride.jpg",2.381,{"c":1,"u":"https://drive.google.com/file/d/1rScDiRHJOPSx5TSQwUZ-T89DN0yZcxhh/view"}]],"m":[["Role","Focus Puller"]]},
+    ]},
+    {"name":"TVC & DVC","items":[
+      {"t":"Under Armour","m":[["Role","1st AC"],["Director & DOP","Suraj Vaishya"],["2nd unit DOP","Nirupam"],["Production","Karta Lucia & Hanji Production"]],"f":[["work/yt-A40JnjXz7xI.jpg",1.778,{"c":1,"yt":"A40JnjXz7xI","u":"https://www.youtube.com/watch?v=A40JnjXz7xI"}]]},
+      {"t":"ASUS","m":[["Role","1st AC & Gaffer"],["Director","Sarthak Cheema"],["DOP","Suraj Vaishya"]],"f":[["work/asus.jpg",1.778,{"c":1,"v":"work/asus.mp4","u":"https://www.instagram.com/reels/DeJCVYgBwip/"}]]},
+      {"t":"Don Julio","m":[["Role","1st AC & Gaffer"],["Director","Sarthak Cheema"],["DOP","Suraj Vaishya"]],"f":[["work/don-julio.jpg",1.333,{"c":1,"v":"work/don-julio.mp4","u":"https://www.instagram.com/p/DXg2NDDjNIS/"}]]},
+      {"t":"DNA Nutrition","m":[["Role","1st AC & Focus Puller"],["Director","Ruark"],["DOP","Rhitam Soibam"]],"f":[["work/dna.jpg",1.778,{"c":1,"v":"work/dna.mp4","u":"https://www.instagram.com/p/DUYhSNUE7nj/?hvrq=OTR4ODhnZ3Q4MDA4"}],["work/dna-2.jpg",1.778,{"c":1,"v":"work/dna-2.mp4","u":"https://www.instagram.com/p/DUZzUjckQMX/?evlk=cnRjenZlMzRvdmlv"}]]},
+      {"t":"Bisk Farm TVC","f":[["work/bisk-farm.jpg",0.562,{"c":1,"u":"https://www.instagram.com/reel/DMczezvoiUS/?cnvx=MTZqNzlxem5qaHA0dw=="}]],"m":[["Role","Cam Intern"],["Production","Gate4Films"]]},
+      {"t":"Dark Fantasy","m":[["Role","1st AC & Gaffer"],["Director","Sarthak Cheema"],["DOP","Suraj Vaishya"]],"f":[["work/dark-fantasy.jpg",0.562,{"c":1,"v":"work/dark-fantasy.mp4","u":"https://www.instagram.com/reel/Dd354kZyswj/"}]]},
+      {"t":"Samsung","m":[["Role","1st AC"],["DOP","Biboswan Bose"],["Production","Hanji Production"]],"f":[["work/samsung-1.jpg",0.562,{"c":1,"v":"work/samsung-1.mp4","u":"https://www.instagram.com/reels/DaIRw4ENf-p/"}],["work/samsung-2.jpg",0.562,{"c":1,"v":"work/samsung-2.mp4","u":"https://www.instagram.com/reels/DaNhciltQVm/"}]]},
+      {"t":"Lotto","m":[["Role","1st AC"],["Director","Keshi"],["DOP","Harsh Sharma"]],"f":[["work/lotto.jpg",0.562,{"c":1,"v":"work/lotto.mp4","u":"https://www.instagram.com/reels/DeoXav5RG5I/"}],["work/lotto-2.jpg",0.562,{"c":1,"v":"work/lotto-2.mp4","u":"https://www.instagram.com/reel/DeO8JyMhqP3/"}]]},
+      {"t":"Mochi","m":[["Role","1st AC & Gaffer"],["DOP","Suraj Vaishya"]],"f":[["work/mochi-1.jpg",0.562,{"c":1,"v":"work/mochi-1.mp4","u":"https://www.instagram.com/reels/DZ4nnkNI6si/"}],["work/mochi-2.jpg",0.562,{"c":1,"v":"work/mochi-2.mp4","u":"https://www.instagram.com/reels/Dafh69HI6ad/"}]]},
+      {"t":"Veronica’s","m":[["Role","1st AC & Gaffer"],["Director","Vedant"],["DOP","Suraj Vaishya"]],"f":[["work/veronicas-1.jpg",0.562,{"c":1,"v":"work/veronicas-1.mp4","u":"https://www.instagram.com/reels/DY4M0KTNr6p/"}],["work/veronicas-2.jpg",0.562,{"c":1,"v":"work/veronicas-2.mp4","u":"https://www.instagram.com/p/DY7PlDwNjSc/"}]]},
+      {"t":"Smart Bazaar","m":[["Role","1st AC"],["DOP","Writuraj"]],"f":[["work/smart-bazaar-1.jpg",0.562,{"c":1,"v":"work/smart-bazaar-1.mp4","u":"https://www.instagram.com/reels/DMAsAWBPtyx/"}],["work/smart-bazaar-2.jpg",0.562,{"c":1,"v":"work/smart-bazaar-2.mp4","u":"https://www.instagram.com/reels/DMCUp_-saGF/"}]]},
+    ]},
+  ]},
+];
+
+/* ---------- BUILD ---------- */
+const main = document.getElementById('work');
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const splitChars = (el, text) => {
+  el.setAttribute('aria-label', text);
+  text.split('\n').forEach((line, li) => {
+  if (li) el.appendChild(document.createElement('br'));
+  line.split(' ').forEach((word, wi, arr) => {
+    const w = document.createElement('span'); w.className = 'w'; w.setAttribute('aria-hidden', 'true');
+    [...word].forEach(c => { const s = document.createElement('span'); s.className = 'ch'; s.textContent = c; w.appendChild(s); });
+    el.appendChild(w);
+    if (wi < arr.length - 1) el.appendChild(document.createTextNode(' '));
+  });
+  });
+  el.setAttribute('aria-label', text.replace(/\n/g, ' '));
+};
+const pad = n => String(n).padStart(2, '0');
+const segs = [];
+let n = 0;
+function addProject(item, gallery) {
+  n++;
+  const a = document.createElement('article');
+  a.className = 'post top';
+  a.dataset.chap = gallery.chapter.name === 'Featured' ? '' : gallery.chapter.name;
+  a.setAttribute('aria-label', item.t);
+  const frames = item.f.map(([src, ratio, x], i) => {
+    const label = x.cap || (item.f.length > 1 ? item.t + " " + (i + 1) : item.t);
+    const vid = x.v ? `<video class="vid" muted loop playsinline preload="none" data-src="media/${x.v}"></video>` : '';
+    const cap = x.cap ? `<span class="cap">${esc(x.cap)}</span>` : '';
+    const yt = x.yt ? ` data-yt="${esc(x.yt)}" data-start="${x.start || 0}"` : '';
+    return `<a draggable="false" class="frame color" data-r="${ratio}"${yt} href="${esc(x.u)}" target="_blank" rel="noopener" aria-label="Watch ${esc(label)}"><img draggable="false" src="media/${src}" alt="${esc(label)}" loading="lazy" decoding="async">${vid}${cap}<span class="shine"></span></a>`;
+  }).join('');
+  const meta = item.m.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
+  a.innerHTML = `<div class="pose"><div class="card">
+      <span class="num">${pad(n)}</span>
+      ${frames}<h2 class="title${item.t.length > 18 ? ' long' : ''}"></h2>
+      <dl class="meta">${meta}</dl></div></div>`;
+  splitChars(a.querySelector('.title'), item.t);
+  gallery.rail.querySelector('.deck').appendChild(a);
+}
+
+// Each chapter occupies one vertical stop. Its decks keep independent scroll positions.
+for (const section of WORK) {
+  const hasTabs = section.groups.length > 1;
+  const el = document.createElement('section');
+  const chapter = { name: section.name, el, decks: [] };
+  el.className = 'gallery' + (section.heading ? '' : ' big') + (hasTabs ? ' grouped' : '');
+  el.setAttribute('aria-label', section.name);
+  el.innerHTML = '<div class="stage"></div>';
+  const stage = el.firstChild;
+  if (section.heading) {
+    const divider = document.createElement('section');
+    divider.id = 'chapter-' + section.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+    divider.className = 'chap' + (section.heading.length > 20 ? ' long' : '');
+    divider.innerHTML = `<div class="stick"><div><span class="label">${esc(section.pre)}</span><h2></h2></div></div>`;
+    splitChars(divider.querySelector('h2'), section.heading);
+    main.appendChild(divider);
+    if (hasTabs) {
+      chapter.shortcuts = document.createElement('div');
+      chapter.shortcuts.className = 'choices shortcuts';
+      divider.querySelector('h2').after(chapter.shortcuts);
+      chapter.tabs = document.createElement('div');
+      chapter.tabs.className = 'choices tabs';
+      chapter.tabs.setAttribute('role', 'tablist');
+      chapter.tabs.setAttribute('aria-label', section.name);
+      stage.appendChild(chapter.tabs);
+    }
+  }
+  if (section.heading) main.appendChild(el);
+  else main.prepend(el); // Featured sits between the opening portrait and the biography.
+  for (const group of section.groups) {
+    const panel = document.createElement('div');
+    panel.className = 'panel';
+    panel.id = 'deck-' + (segs.length + 1);
+    panel.innerHTML = '<div class="rail" tabindex="-1"><div class="deck"></div></div>';
+    stage.appendChild(panel);
+    const g = {
+      chapter, el, panel, name: group.name || section.name, rail: panel.firstChild,
+      slug: [section.name, group.name].filter(Boolean).join('-').toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+      first: n, count: group.items.length, index: 0, loop: false, key: segs.length
+    };
+    if (hasTabs) {
+      const tab = document.createElement('button');
+      tab.type = 'button';
+      tab.setAttribute('aria-label', group.name + ', ' + g.count + ' projects');
+      tab.innerHTML = `<span>${esc(group.name)}</span>` +
+        (group.short ? `<span class="brief">${esc(group.short)}</span>` : '') +
+        `<small>${pad(g.count)}</small>`;
+      const shortcut = tab.cloneNode(true);
+      shortcut.addEventListener('click', () => jump(g));
+      chapter.shortcuts.appendChild(shortcut);
+      g.tab = tab;
+      tab.id = panel.id + '-tab';
+      tab.setAttribute('role', 'tab');
+      tab.setAttribute('aria-controls', panel.id);
+      tab.addEventListener('click', () => selectDeck(g));
+      panel.setAttribute('role', 'tabpanel');
+      panel.setAttribute('aria-labelledby', tab.id);
+      chapter.tabs.appendChild(tab);
+    }
+    chapter.decks.push(g);
+    segs.push(g);
+    group.items.forEach(item => addProject(item, g));
+  }
+  selectDeck(chapter.decks[0]);
+  chapter.tabs?.addEventListener('keydown', e => {
+    const decks = chapter.decks, index = decks.indexOf(chapter.selected);
+    const next = {ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: decks.length - 1}[e.key];
+    if (next == null) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const target = decks[(next + decks.length) % decks.length];
+    selectDeck(target);
+    target.tab.focus({ preventScroll: true });
+  });
+}
+
+function selectDeck(g) {
+  const chapter = g.chapter;
+  if (chapter.selected === g) return;
+  chapter.selected = g;
+  for (const deck of chapter.decks) {
+    const selected = deck === g;
+    deck.panel.inert = !selected;
+    if (deck.tab) {
+      deck.tab.setAttribute('aria-selected', selected);
+      deck.tab.tabIndex = selected ? 0 : -1;
+    }
+  }
+}
+function jump(g) {
+  selectDeck(g);
+  scrollTo({ top: g.el.offsetTop + g.el.offsetHeight * .5 - innerHeight, behavior: 'instant' });
+}
+
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const ease = t => 1 - Math.pow(1 - t, 3);
+  const easeIn = t => t * t * t;
+  const lerp = (a, b, t) => a + (b - a) * t;
+
+  const posts = [...document.querySelectorAll('.post')].map((el, i) => ({
+    el, i, featured: !!el.closest('.gallery.big'), grouped: !!el.closest('.grouped'), dir: i % 2 ? -1 : 1, chap: el.dataset.chap, top: el.classList.contains('top'),
+    pose: el.querySelector('.pose'), card: el.querySelector('.card'), frames: [...el.querySelectorAll('.frame')], imgs: [...el.querySelectorAll('.frame img')],
+    title: el.querySelector('.title'), chars: [...el.querySelectorAll('.title .ch')],
+    meta: el.querySelector('.meta'), num: el.querySelector('.num'),
+    vids: [...el.querySelectorAll('video.vid')], yts: [...el.querySelectorAll('.frame[data-yt]')], on: false
+  }));
+
+  // clips play (muted, looping) while their post is on screen, and stop once it moves away
+  function setPlaying(p, on) {
+    if (p.on === on || (!p.vids.length && !p.yts.length)) return;
+    p.on = on;
+    p.vids.forEach(v => {
+      if (on) {
+        if (!v.getAttribute('src')) v.src = v.dataset.src;
+        v.play().then(() => v.classList.add('on')).catch(() => {});
+      } else v.pause();
+    });
+    p.yts.forEach(f => previewYouTube(f, on));
+  }
+  // Keep each original still visible until its YouTube preview is actually playing.
+  let youtube;
+  function youtubeReady() {
+    if (!youtube) {
+      youtube = new Promise(resolve => {
+        window.onYouTubeIframeAPIReady = () => resolve(window.YT);
+        const script = document.createElement('script');
+        script.src = 'https://www.youtube.com/iframe_api';
+        document.head.appendChild(script);
+      });
+    }
+    return youtube;
+  }
+
+  function previewYouTube(f, on) {
+    if (!on) {
+      f.player?.destroy();
+      f.player = null;
+      f.querySelector('.yt')?.remove();
+      return;
+    }
+    const ifr = document.createElement('iframe');
+    ifr.className = 'yt'; ifr.allow = 'autoplay; encrypted-media'; ifr.tabIndex = -1; ifr.title = 'Video preview';
+    ifr.src = `https://www.youtube-nocookie.com/embed/${f.dataset.yt}?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&modestbranding=1&start=${f.dataset.start}&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
+    f.insertBefore(ifr, f.querySelector('.shine'));
+    youtubeReady().then(YT => {
+      if (!ifr.isConnected) return;
+      f.player = new YT.Player(ifr, { events: {
+        onStateChange({data}) {
+          if (data === YT.PlayerState.PLAYING) ifr.classList.add('on');
+          if (data === YT.PlayerState.ENDED) ifr.classList.remove('on');
+        },
+        onError() { ifr.classList.remove('on'); }
+      }});
+    });
+  }
+
+  for (const p of posts) {
+    p.frames.forEach(f => f.addEventListener('pointerenter', () => {
+      if (p.vis && p.current) setPlaying(p, true);
+    }));
+  }
+
+  const touch = matchMedia('(pointer:coarse), (hover:none)');
+  const guide = document.getElementById('guide');
+  const hint = document.querySelector('.intro .hint');
+  const fanUp = matchMedia('(orientation:portrait) and (max-width:960px) and (min-height:470px)');
+  function gestureLabel(g) {
+    if (g.slug === 'featured' && fanUp.matches) {
+      return touch.matches ? 'Tap a preview above or swipe' : 'Click a preview or scroll sideways';
+    }
+    if (!touch.matches) return 'Click a side card or scroll sideways';
+    if (g.loop) return 'Tap a side card or swipe';
+    return g.index === 0 ? 'Tap the side card or swipe left' : 'Tap the side card or swipe right';
+  }
+
+  // File number, focal point (x/y percentages), and maximum opacity.
+  // Keep details visible on both narrow screens and wide ones.
+  const photos = [
+    [1,50,64,.44], [2,62,32,.57], [3,48,46,.43], [4,53,53,.66],
+    [5,48,38,.42], [6,84,39,.66], [7,66,51,.50], [8,40,52,.46],
+    [9,58,37,.51], [10,47,48,.72], [11,53,52,.49], [12,45,41,.45],
+    [13,61,58,.54], [14,54,45,.52], [15,51,46,.45], [16,36,51,.51],
+    [17,43,67,.43], [18,59,40,.58], [19,39,44,.45]
+  ];
+  for (let i = photos.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [photos[i], photos[j]] = [photos[j], photos[i]];
+  }
+
+  // The last 19 distinct projects always have different photographs. A quick
+  // swipe back restores the same pairing. Only the oldest pairing is recycled.
+  const pairings = new Map();
+  function photoFor(project) {
+    let photo = pairings.get(project);
+    if (photo) {
+      pairings.delete(project);
+    } else if (pairings.size < photos.length) {
+      photo = photos[pairings.size];
+    } else {
+      const oldest = pairings.keys().next().value;
+      photo = pairings.get(oldest);
+      pairings.delete(oldest);
+    }
+    pairings.set(project, photo);
+    return photo;
+  }
+
+  // Horizontal projects rotate independently of the interleaved text sections.
+  const backdrop = document.getElementById('stills');
+  const smallPhoto = matchMedia('(max-width:760px), (max-height:550px)');
+  const sections = [...document.querySelectorAll('#work > section, #contact')].map(el => ({
+    el, chapter: segs.find(g => g.el === el)?.chapter,
+    copy: el.id === 'about' || el.id === 'contact'
+  }));
+  let activeSlide, requestedImage, small, previousPhoto;
+  // Move all assignments around the same shuffled ring, without advancing a film.
+  let rotation = 0, rotationTimer;
+  function schedulePhoto() {
+    clearTimeout(rotationTimer);
+    if (reduce || document.hidden || !previousPhoto || !onStage) return;
+    rotationTimer = setTimeout(() => {
+      rotation = (rotation + 1) % photos.length;
+      displayPhoto(previousPhoto, true);
+      schedulePhoto();
+    }, 12000);
+  }
+  let onStage = false;
+  document.addEventListener('visibilitychange', schedulePhoto);
+
+  function displayPhoto(photo, automatic = false) {
+    const [number,x,y,strength] = photos[(photos.indexOf(photo) + rotation) % photos.length];
+    const image = new Image();
+    requestedImage = image;
+    image.alt = '';
+    image.decoding = 'async';
+    image.style.objectPosition = x + '% ' + y + '%';
+    image.style.setProperty('--strength',strength);
+    // Keep the old image visible during slow requests, failures and rapid swipes.
+    image.onload = () => {
+      if (requestedImage !== image) return;
+      const layer = document.createElement('div');
+      layer.className = 'still';
+      if (automatic) layer.style.transitionDuration = '1.6s';
+      layer.appendChild(image);
+      if (reduce || !backdrop.childElementCount) {
+        layer.classList.add('show');
+        backdrop.replaceChildren(layer);
+        return;
+      }
+      backdrop.appendChild(layer);
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (backdrop.lastElementChild !== layer) return;
+        layer.classList.add('show');
+        // Only discard older layers after the incoming picture is fully opaque.
+        setTimeout(() => {
+          while (layer.previousElementSibling) layer.previousElementSibling.remove();
+        }, automatic ? 1680 : 580);
+      }));
+    };
+    image.onerror = () => {
+      if (requestedImage === image && !small) image.src = 'media/stills/' + pad(number) + '-s.webp';
+      image.onerror = null;
+    };
+    image.src = 'media/stills/' + pad(number) + (small ? '-s' : '') + '.webp';
+  }
+
+  function syncBackdrop(y, vh, introProgress) {
+    const coverage = clamp((introProgress - .22) / .65);
+    if (+backdrop.style.opacity !== coverage) backdrop.style.opacity = coverage;
+    if (onStage !== (coverage === 1)) {
+      onStage = coverage === 1;
+      schedulePhoto();
+    }
+    // Select by viewport position, including the spaces in between deck animations.
+    let section = sections[0];
+    for (const candidate of sections) {
+      if (candidate.top > y + vh * .65) break;
+      section = candidate;
+    }
+    const deck = section.chapter?.selected;
+    const slide = deck ? deck.posts[deck.index] : section;
+    if (activeSlide === slide) {
+      if (small !== smallPhoto.matches) {
+        small = smallPhoto.matches;
+        displayPhoto(previousPhoto);
+      }
+      return;
+    }
+    activeSlide = slide;
+    small = smallPhoto.matches;
+    backdrop.classList.toggle('copy',section.copy);
+    let photo;
+    if (deck) {
+      photo = photoFor(slide);
+    } else {
+      // A title or biography must not use up a project's turn in the rotation.
+      if (!section.photo || section.photo === previousPhoto) {
+        const used = new Set(sections.map(s => s.photo));
+        const recent = [...pairings.values()].slice(-5);
+        const next = pairings.size < photos.length ? photos[pairings.size] : pairings.values().next().value;
+        section.photo = photos.slice().reverse().find(p => !used.has(p) && !recent.includes(p) && p !== previousPhoto && p !== next);
+      }
+      photo = section.photo;
+    }
+    previousPhoto = photo;
+    displayPhoto(photo);
+    schedulePhoto();
+  }
+
+  let activeGallery = null;
+  const arrow = '<svg viewBox="0 0 32 16" aria-hidden="true"><path d="M31 8H1M8 1L1 8l7 7"/></svg>';
+  function updatePager(g, index) {
+    g.index = index;
+    g.prev.setAttribute('aria-disabled', !g.loop && index === 0);
+    g.next.setAttribute('aria-disabled', !g.loop && index === g.count - 1);
+    g.gesture.textContent = gestureLabel(g);
+    g.output.value = pad(index + 1) + ' / ' + pad(g.count);
+  }
+
+  function goTo(g, index) {
+    const target = g.loop ? index + 1 : clamp(index, 0, g.count - 1);
+    g.rail.scrollTo({ left: target * g.rail.clientWidth, behavior: reduce ? 'instant' : 'smooth' });
+  }
+
+  for (const g of segs) {
+    g.posts = posts.slice(g.first, g.first + g.count);
+    if (g.count === 1) continue;
+    for (const p of g.posts) p.inDeck = true;
+    const rail = g.rail;
+    // A stop at either end lets a longer deck turn in a circle without
+    // duplicating any films, links or video players.
+    g.loop = g.count > 2;
+    for (let i = 0; i < g.count + (g.loop ? 2 : 0); i++) {
+      const stop = document.createElement('div');
+      stop.className = 'stop';
+      stop.setAttribute('aria-hidden', 'true');
+      rail.appendChild(stop);
+    }
+    if (g.loop) {
+      rail.scrollLeft = rail.clientWidth;
+      let settle;
+      rail.addEventListener('scroll', () => {
+        clearTimeout(settle);
+        settle = setTimeout(() => {
+          if (rail.classList.contains('dragging')) return;
+          const w = rail.clientWidth;
+          if (rail.scrollLeft <= .5) rail.scrollLeft = g.count * w;
+          else if (rail.scrollLeft >= (g.count + 1) * w - .5) rail.scrollLeft = w;
+        }, 100);
+      }, {passive:true});
+    }
+
+    g.posts.forEach((p, i) => {
+      const name = p.el.getAttribute('aria-label');
+      const pick = p.pick = document.createElement('button');
+      pick.type = 'button';
+      pick.className = 'pick';
+      pick.setAttribute('aria-label', 'Show ' + name);
+      pick.innerHTML = `<img draggable="false" alt="" loading="lazy" src="${esc(p.imgs[0].getAttribute('src'))}">
+        <span class="ordinal">${pad(i + 1)}</span><span class="caption">${esc(name)}</span>`;
+      pick.addEventListener('click', e => {
+        goTo(g, g.index + p.side);
+        if (e.detail === 0) g.focusIndex = i;
+      });
+      p.pose.prepend(pick);
+      p.num.textContent = pad(i + 1);
+    });
+    const pager = g.pager = document.createElement('div');
+    pager.className = 'pager';
+    pager.innerHTML = `<button type="button" class="prev" aria-label="Previous project">${arrow}</button>
+      <span class="gesture"></span>
+      <output aria-live="polite"></output>
+      <button type="button" class="next" aria-label="Next project">${arrow}</button>`;
+    rail.after(pager);
+    g.prev = pager.querySelector('.prev');
+    g.next = pager.querySelector('.next');
+    g.gesture = pager.querySelector('.gesture');
+    g.output = pager.querySelector('output');
+    updatePager(g, 0);
+    g.prev.addEventListener('click', () => goTo(g, g.index - 1));
+    g.next.addEventListener('click', () => goTo(g, g.index + 1));
+
+    // Touch and trackpads use native horizontal scrolling. Add drag for a mouse,
+    // but keep ordinary clicks on each frame going to its own film.
+    let drag = null;
+    rail.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      drag = { x: e.clientX, left: rail.scrollLeft, index: g.index };
+    });
+    rail.addEventListener('pointermove', e => {
+      if (!drag || !e.buttons) return;
+      const dx = drag.x - e.clientX;
+      if (!drag.moved && Math.abs(dx) < 6) return;
+      if (!drag.moved) {
+        drag.moved = true;
+        rail.setPointerCapture(e.pointerId);
+        rail.classList.add('dragging');
+      }
+      rail.scrollLeft = drag.left + dx;
+    });
+    function finishDrag(e) {
+      if (!drag) return;
+      if (drag.moved) {
+        const dx = drag.x - e.clientX;
+        const step = Math.abs(dx) > Math.min(80, rail.clientWidth * .15) ? Math.sign(dx) : 0;
+        rail.classList.remove('dragging');
+        goTo(g, drag.index + step);
+      }
+      drag = null;
+    }
+    rail.addEventListener('pointerup', finishDrag);
+    rail.addEventListener('pointercancel', finishDrag);
+    rail.addEventListener('pointerleave', () => { if (!drag?.moved) drag = null; });
+  }
+  function syncDirections() {
+    for (const g of segs) if (g.gesture) g.gesture.textContent = gestureLabel(g);
+  }
+  syncDirections();
+  touch.addEventListener('change', syncDirections);
+  fanUp.addEventListener('change', syncDirections);
+
+  addEventListener('keydown', e => {
+    if (!activeGallery?.pager || e.altKey || e.metaKey || e.ctrlKey || menu.classList.contains('open')) return;
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault();
+    goTo(activeGallery, activeGallery.index + (e.key === 'ArrowLeft' ? -1 : 1));
+  });
+
+  const chaps = [...document.querySelectorAll('.chap')].map(el => ({ el, chars: [...el.querySelectorAll('.ch')], label: el.querySelector('.label'), shortcuts: el.querySelector('.shortcuts'), h: el.querySelector('h2') }));
+  document.getElementById('tot').textContent = String(posts.length).padStart(2, '0');
+
+  // Keep each group together. On narrow phones, use two rows for wide groups.
+  function layout() {
+    for (const section of sections) section.top = section.el.offsetTop;
+    const mobile = innerWidth < 760;
+    const feature = document.querySelector('.gallery.big');
+    const peek = clamp(innerHeight * .09, 52, 90);
+    feature.classList.toggle('fan-up', fanUp.matches);
+    feature.style.setProperty('--peek', peek + 'px');
+    const limits = posts.map(p => {
+      const h = p.card.offsetHeight;
+      const above = -p.title.offsetTop;
+      const below = p.meta.offsetTop + p.meta.offsetHeight - h;
+      const bottomSpace = innerHeight <= 550 ? 54 : 76;
+      if (p.featured) {
+        p.peek = fanUp.matches ? peek : 0;
+        // Reserve the title, credits and controls before sizing the film.
+        const short = innerHeight <= 550;
+        const top = above + (short ? 49 : fanUp.matches ? 65 : 57);
+        const bottom = below + (short && innerWidth >= 510 ? 54 : innerWidth > 960 ? 70 : 88);
+        p.shift = (top - bottom) / 2;
+        return innerHeight - top - bottom;
+      }
+      const headroom = !p.grouped ? 54 : innerHeight <= 550 ? 79 : innerWidth <= 1130 ? 103 : 64;
+      return innerHeight - 2 * Math.max(above + headroom, below + bottomSpace);
+    });
+    for (const p of posts) {
+      const rs = p.frames.map(f => +f.dataset.r);
+      const gap = mobile && p.inDeck ? 6 : 14;
+      p.card.style.gap = gap + 'px';
+      const narrow = p.inDeck && innerWidth <= 560 && innerHeight > innerWidth;
+      const rows = narrow && (rs.length === 4 || (rs.length === 2 && rs[0] > 1)) ? 2 : 1;
+      const cols = rs.length / rows;
+      const rowRatio = rs.slice(0, cols).reduce((a, b) => a + b, 0);
+      const maxW = p.featured ? (p.peek ? innerWidth * .94 : Math.min(innerWidth * .78, innerWidth - 136))
+                 : p.inDeck ? Math.min(innerWidth * (mobile ? .68 : .60), innerWidth - 120)
+                            : innerWidth * (mobile ? .92 : .74);
+      const maxH = Math.min(innerHeight * (p.featured ? .72 : mobile ? .5 : .54), Math.max(80, limits[p.i]));
+      const H = Math.min((maxH - gap * (rows - 1)) / rows, (maxW - gap * (cols - 1)) / rowRatio);
+      p.width = H * rowRatio + gap * (cols - 1);
+      p.height = H * rows + gap * (rows - 1);
+      p.card.style.display = rows > 1 ? 'grid' : 'flex';
+      p.card.style.gridTemplateColumns = 'repeat(' + cols + ', auto)';
+      p.frames.forEach((f, k) => { f.style.width = H * rs[k] + 'px'; f.style.height = H + 'px'; });
+    }
+  }
+  layout(); document.fonts.ready.then(layout); addEventListener('resize', layout);
+
+  let tx = 0, ty = 0, mx = 0, my = 0, cx = innerWidth / 2, cy = innerHeight / 2, pcx = cx, pcy = cy;
+  addEventListener('pointermove', e => { tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1; cx = e.clientX; cy = e.clientY; }, { passive: true });
+
+  const cursor = document.getElementById('cursor');
+  document.querySelectorAll('.frame').forEach(f => {
+    if (f.tagName === 'A') {
+      f.addEventListener('pointerenter', () => cursor.classList.add('big'));
+      f.addEventListener('pointerleave', () => cursor.classList.remove('big'));
+    }
+    const sh = f.querySelector('.shine');
+    f.addEventListener('pointermove', e => {
+      const r = f.getBoundingClientRect();
+      sh.style.setProperty('--sx', ((e.clientX - r.left) / r.width * 100) + '%');
+      sh.style.setProperty('--sy', ((e.clientY - r.top) / r.height * 100) + '%');
+    });
+  });
+
+  const hero = document.getElementById('hero'), herobg = document.getElementById('herobg');
+  const portrait = document.getElementById('portrait');
+  const bar = document.getElementById('bar'), cur = document.getElementById('cur'), chapEl = document.getElementById('chapname');
+  let lastCur = '', lastChap = null;
+
+  // At a snap point the front keeps its original aspect ratio and scroll animation.
+  // The two neighbours tuck under it, with one exposed edge on each side.
+  function positionCard(p, offset, width, height, current) {
+    const d = Math.abs(offset), side = Math.sign(offset);
+    const depth = clamp(d);
+    const blend = clamp((depth - .36) / .54);
+    const behind = blend * blend * (3 - 2 * blend);
+    const edge = innerWidth < 760 ? Math.max(14, height * .042) : 24;
+    const exposed = Math.min((innerWidth - width) / 2 - edge, innerWidth * .17, width * .70);
+    const backW = p.peek ? width * .46 : Math.min(width, exposed * 2);
+    const backH = p.peek ? backW * .68 : height * .89;
+    const dx = side * (p.peek ? width * .24 : width / 2 + exposed - backW / 2);
+    const dy = p.peek ? (backH - height) / 2 - p.peek : height * .018;
+    const wing = !current && d < 1.5;
+    if (current !== p.current || (wing && side !== p.side) || wing !== p.wing) {
+      p.current = current;
+      p.wing = wing;
+      p.side = side;
+      p.el.className = 'post top ' + (current ? 'front' : side < 0 ? 'left' : 'right') + (wing ? ' side' : '');
+      p.card.inert = !current;
+      if (p.pick) p.pick.inert = !wing;
+    }
+    p.el.style.zIndex = Math.round((2 - d) * 100);
+    // Crossfade to a single still before changing the card shape. Only the
+    // foreground has live film links, video players and visible credits.
+    p.card.style.opacity = 1 - clamp((depth - .08) / .28);
+    if (p.pick) {
+      p.pick.style.opacity = clamp(depth / .08);
+      p.pick.classList.toggle('compact', height < 135);
+      p.pick.style.setProperty('--depth', behind);
+      p.pick.style.setProperty('--label', clamp((depth - .64) / .24));
+      p.pick.style.width = lerp(p.width, backW, behind) + 'px';
+      p.pick.style.height = lerp(p.height, backH, behind) + 'px';
+      p.pick.style.setProperty('--caption', Math.max(60, exposed - 40) + 'px');
+    }
+    const spread = depth * (1.45 - .45 * depth);
+    return {
+      x: dx * spread, y: (p.shift || 0) + dy * depth,
+      angle: side * depth * (p.peek ? 4 : Math.min(6, 700 / height * 3)),
+      fade: 1 - clamp(d - 1)
+    };
+  }
+
+  // The original shutter, type, perspective and exit motion share one timeline.
+  function drawPost(p, prog, current, pose) {
+    const enter = ease(clamp(prog / .38));
+    const exit = easeIn(clamp((prog - .66) / .34));
+    const hold = Math.min(enter, 1 - exit);
+    if (!current || hold < .2) setPlaying(p, false); else if (hold > .55) setPlaying(p, true);
+    if (reduce) {
+      p.pose.style.opacity = hold * pose.fade;
+      p.pose.style.transform = `translate(${pose.x}px,${pose.y}px)`;
+      p.meta.style.opacity = hold;
+      return;
+    }
+
+    const ty_ = (1 - enter) * 55 - exit * 42, tx_ = p.dir * exit * 34;
+    const sc = lerp(.52, 1, enter) * lerp(1, .62, exit);
+    const tilt = p.featured ? (touch.matches ? 0 : .55) : 1;
+    const rx = (1 - enter) * 28 - my * 9 * hold * tilt;
+    const ry = mx * 12 * hold * tilt + p.dir * exit * -18;
+    const rz = (1 - enter) * p.dir * -6 + p.dir * exit * 9;
+    p.pose.style.transform = `translate3d(${tx_}vw,${ty_}vh,0) scale(${sc}) translate(${pose.x}px,${pose.y}px) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz+pose.angle}deg)`;
+    p.pose.style.opacity = clamp(enter * 1.4) * (1 - exit) * pose.fade;
+
+    // photos open like a shutter one after another, and drift with the mouse
+    const nf = p.frames.length;
+    p.frames.forEach((f, k) => {
+      const e = ease(clamp((prog - k * .04) / .38));
+      const ins = (1 - e) * 24;
+      f.style.clipPath = `inset(${ins}% ${ins * .6}% ${ins}% ${ins * .6}%)`;
+      const lift = nf > 1 ? (k % 2 ? 1 : -1) * exit * 6 : 0;
+      f.style.transform = `translateY(${lift}vh)`;
+    });
+
+    const n = p.chars.length;
+    if (n) {
+      p.title.style.transform = `translate(-50%,${p.top ? 0 : 45}%) translate3d(${mx * -26 * hold * tilt}px,${my * -14 * hold * tilt}px,60px)`;
+      p.chars.forEach((c, k) => {
+        const e = ease(clamp((prog - .1 - k / n * .18) / .22));
+        const out = exit * (1 + (k % 3) * .35);
+        c.style.transform = `translate3d(${(k - n / 2) * out * 7}px,${(1 - e) * 110 - out * (30 + (k * 37 % 50))}%,0) rotate(${(1 - e) * 12 * p.dir + out * ((k % 2) ? 14 : -14)}deg)`;
+        c.style.opacity = e * (1 - exit);
+      });
+    }
+    const metaIn = clamp((prog - .32) / .14) * (1 - clamp((prog - .62) / .1));
+    p.meta.style.opacity = metaIn;
+    p.meta.style.transform = `translateX(-50%) translateY(${(1 - metaIn) * 14}px)`;
+    p.num.style.opacity = hold;
+  }
+
+  function frame() {
+    mx = lerp(mx, tx, .08); my = lerp(my, ty, .08);
+    pcx = lerp(pcx, cx, .25); pcy = lerp(pcy, cy, .25);
+    cursor.style.transform = `translate(${pcx}px,${pcy}px)`;
+    const vh = innerHeight, y = scrollY;
+    bar.style.transform = `scaleX(${clamp(y / (document.documentElement.scrollHeight - vh))})`;
+
+    // intro
+    const ip = clamp(y / (vh * 1.2));
+    guide.style.opacity = hint.style.opacity = clamp(1 - ip * 2);
+    if (ip < 1) {
+      if (!reduce) {
+        hero.style.transform = `translate3d(${mx * -8}px,${my * -1.2 - ip * 16}vh,0) scale(${1 - ip * .16})`;
+        hero.style.letterSpacing = `${ip * .1}em`;
+        hero.style.filter = `blur(${ip * 10}px)`;
+        herobg.style.transform = `translate3d(${mx * 12}px,${my * 9}px,0) scale(${1.04 + ip * .25})`;
+      }
+    }
+    hero.style.opacity = 1 - ip * 1.15; herobg.style.opacity = 1 - ip;
+
+    // chapter headings: letters rise in, then lift away
+    for (const c of chaps) {
+      const top = c.el.offsetTop, h = c.el.offsetHeight;
+      const prog = clamp((y - top + vh) / h);
+      const inFrame = prog > 0 && prog < 1;
+      if (c.shortcuts) {
+        c.shortcuts.style.visibility = prog > .32 && prog < .91 ? 'visible' : 'hidden';
+        c.shortcuts.style.opacity = clamp((prog - .32) / .16) * (1 - clamp((prog - .73) / .18));
+      }
+      if (!inFrame) { c.h.style.visibility = c.label.style.visibility = 'hidden'; continue; }
+      c.label.style.visibility = 'visible';
+      c.h.style.visibility = 'visible';
+      const n = c.chars.length, exit = easeIn(clamp((prog - .62) / .38));
+      c.label.style.opacity = clamp((prog - .2) / .15) * (1 - exit);
+      c.chars.forEach((ch, k) => {
+        const e = ease(clamp((prog - .12 - k / n * .2) / .25));
+        ch.style.opacity = e * (1 - exit);
+        if (!reduce) ch.style.transform = `translate3d(${mx * -20 * (k / n - .5)}px,${(1 - e) * 80 - exit * (60 + (k * 29 % 70))}%,0) scale(${1 - exit * .3})`;
+      });
+    }
+
+    let active = 0, activeChap = '';
+    activeGallery = null;
+    for (const g of segs) {
+      // Scrolling down runs the original animation once for this entire category.
+      const prog = clamp((y - g.el.offsetTop + vh) / g.el.offsetHeight);
+      const selected = g.chapter.selected === g;
+      const visible = selected && prog > 0 && prog < 1;
+      if (selected && g.tab) {
+        const alpha = clamp((prog - .22) / .16) * (1 - clamp((prog - .77) / .13));
+        g.chapter.tabs.style.opacity = alpha;
+        g.chapter.tabs.style.visibility = alpha > 0 ? 'visible' : 'hidden';
+      }
+      if (!visible && !g.visible) continue;
+      g.visible = visible;
+      const stop = g.rail.scrollLeft / g.rail.clientWidth;
+      const x = g.loop ? clamp(stop - 1, -1, g.count) : clamp(stop, 0, g.count - 1);
+      const wrap = i => (i + g.count) % g.count;
+      const index = wrap(Math.round(x));
+      if (index !== g.index) updatePager(g, index);
+      if (visible && prog > .15 && prog < .97) {
+        activeGallery = g;
+        active = g.first + index + 1;
+        activeChap = g.posts[index].chap;
+      }
+      if (g.pager) {
+        const opacity = Number(visible) * clamp((prog - .28) / .13) * (1 - clamp((prog - .72) / .16));
+        g.pager.style.opacity = opacity;
+        g.pager.style.visibility = opacity > 0 ? 'visible' : 'hidden';
+      }
+
+      // Match the fan to the changing size of horizontal, vertical and grouped films.
+      const a = g.posts[wrap(Math.floor(x))], b = g.posts[wrap(Math.ceil(x))];
+      const t = x - Math.floor(x);
+      const width = lerp(a.width, b.width, t), height = lerp(a.height, b.height, t);
+      g.posts.forEach((p, i) => {
+        let offset = i - x;
+        if (g.loop) offset -= Math.round(offset / g.count) * g.count;
+        const show = visible && Math.abs(offset) < 2;
+        if (show !== p.vis) {
+          p.vis = show;
+          p.pose.style.visibility = show ? 'visible' : 'hidden';
+          if (!show) {
+            setPlaying(p, false);
+            p.current = null;
+            p.el.className = 'post top';
+          }
+        }
+        if (!show) return;
+        const current = i === index;
+        const pose = positionCard(p, offset, width, height, current);
+        drawPost(p, prog, current, pose);
+        if (current && g.focusIndex === i && Math.abs(offset) < .001) {
+          p.frames[0].focus({preventScroll:true});
+          g.focusIndex = null;
+        }
+      });
+    }
+
+    syncBackdrop(y, vh, ip);
+    const c = active ? String(active).padStart(2, '0') : '00';
+    if (c !== lastCur) { cur.textContent = c; lastCur = c; }
+    if (activeChap !== lastChap) { chapEl.textContent = activeChap; lastChap = activeChap; }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  // Work menu: jump straight to a segment
+  const menu = document.getElementById('segmenu'), wbtn = document.getElementById('workbtn');
+  menu.innerHTML = segs.map(g => {
+    const heading = g.tab && g.chapter.decks[0] === g ? `<span class="section-name">${esc(g.chapter.name)}</span>` : '';
+    return heading + `<a class="${g.tab ? 'child' : 'standalone'}" href="#${g.slug}" data-k="${g.key}">${esc(g.name)}<span>${pad(g.count)}</span></a>`;
+  }).join('');
+  const setMenu = on => { menu.classList.toggle('open', on); wbtn.setAttribute('aria-expanded', on); };
+  wbtn.addEventListener('click', e => { e.stopPropagation(); setMenu(!menu.classList.contains('open')); });
+  document.addEventListener('click', e => { if (!menu.contains(e.target)) setMenu(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+  menu.addEventListener('click', e => {
+    const a = e.target.closest('a'); if (!a) return; e.preventDefault();
+    jump(segs[+a.dataset.k]);
+    setMenu(false);
+  });
+
+  // Direct links can include a one-based position in the chosen deck.
+  function followDeckLink() {
+    const [slug, card] = location.hash.slice(1).split('/');
+    const g = segs.find(deck => deck.slug === slug);
+    if (!g) return;
+    jump(g);
+    if (Number.isInteger(+card) && +card >= 1 && +card <= g.count) {
+      g.rail.scrollLeft = (+card - 1 + Number(g.loop)) * g.rail.clientWidth;
+    }
+  }
+  addEventListener('hashchange', followDeckLink);
+  document.fonts.ready.then(followDeckLink);
+
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+})();
+</script>
+</body>
+</html>
