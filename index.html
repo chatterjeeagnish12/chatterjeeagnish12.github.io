@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agnish Chatterjee</title>
-<meta name="description" content="Agnish Chatterjee (WICA). DOP, Associate Cinematographer, Gaffer. From the shadow side of life.">
+<meta name="description" content="Agnish Chatterjee, Cinematographer (DOP) and Associate Cinematographer, WICA. Based in Bombay and Calcutta.">
 <meta property="og:title" content="Agnish Chatterjee, DOP">
 <meta property="og:image" content="media/00.jpg">
 <link rel="icon" href="data:,">
@@ -20,7 +20,7 @@ html{background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--fg);font:300 15px/1.6 var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
-.label{font-size:11px;font-weight:400;letter-spacing:.22em;text-transform:uppercase;color:var(--mid)}
+.label{font-size:11px;font-weight:650;letter-spacing:.14em;text-transform:uppercase;color:var(--mid)}
 
 /* fixed frame */
 .hud{position:fixed;inset:0;pointer-events:none;z-index:20;mix-blend-mode:difference;color:#fff}
@@ -63,38 +63,27 @@ img{display:block;max-width:100%}
 }
 @media (prefers-contrast:more){.intro h1{color:#e38b89}}
 .intro h1 span{display:block}
-.intro .roles{display:flex;align-items:center;gap:.88em;margin:clamp(15px,3.2vh,46px) 0 0;font-size:clamp(10px,.82vw,16px);line-height:1.4;letter-spacing:.145em;color:#e4e1dc;font-weight:500}
-.intro .roles i{flex:none;width:.32em;height:.32em;border-radius:50%;background:var(--ochre)}
-.intro .hint{position:absolute;bottom:6vh;left:50%;width:1px;height:48px;background:linear-gradient(var(--fg),transparent);animation:drip 2.2s ease-in-out infinite}
+.intro .roles{margin:clamp(14px,2.7vh,38px) 0 0;color:#e4e1dc;text-shadow:0 1px 8px #000}
+.intro .role-primary{margin:0;font-size:clamp(20px,2.15vw,38px);font-weight:700;line-height:1.1;letter-spacing:-.035em}
+.intro .role-secondary{margin:7px 0 0;font-size:clamp(12px,1.02vw,18px);font-weight:500;line-height:1.4;max-width:42ch;text-wrap:balance}
 @media (max-aspect-ratio: 11/10){
   .intro .stick{align-items:start;padding:clamp(67px,11.6svh,180px) 5.4vw 0}
   .intro .bgimg{inset:8% -5% -18%;background-position:46% 50%;mask-image:linear-gradient(transparent,#000 34%)}
   .intro .bgimg::after{background:linear-gradient(transparent 44%,#000a 72%,#000)}
   .intro .tag{font-size:clamp(13px,2.5vw,18px);gap:11px;margin-bottom:clamp(10px,1.9svh,24px)}
   .intro h1{--name-size:min(18.8vw,12svh)}
-  .intro .roles{font-size:clamp(9px,2.5vw,14px);gap:.66em;letter-spacing:.1em;margin-top:clamp(13px,2.25svh,28px)}
-}
-@media (max-width:385px){
-  .intro .roles{font-size:clamp(8.3px,2.62vw,10px);letter-spacing:.08em;gap:.56em}
-}
-@media (min-aspect-ratio: 11/10) and (max-width:1000px){
-  .intro .roles{font-size:clamp(8px,1.1vw,11px);gap:.66em;letter-spacing:.1em}
 }
 @media (max-aspect-ratio:11/10) and (max-height:620px){
   .intro .stick{padding-top:clamp(54px,10.5svh,65px)}
   .intro h1{--name-size:min(18.8vw,11svh)}
   .intro .bgimg{inset:11% -5% -15%}
 }
-@media (max-width:530px) and (max-height:550px){
-  .intro .guide{bottom:52px}
-}
-@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
 /* chapter dividers */
 .chap .w{display:inline-block;white-space:nowrap}
 .chap{height:150vh;position:relative}
 .chap .stick{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center;text-align:center}
-.chap h2{margin:12px 0 0;font-weight:200;font-size:clamp(44px,10vw,170px);line-height:.9;letter-spacing:-.045em;max-width:94vw}
+.chap h2{margin:12px 0 0;font-weight:700;font-size:clamp(44px,10vw,170px);line-height:.9;letter-spacing:-.045em;max-width:94vw}
 .chap .ch{display:inline-block;will-change:transform}
 .chap .label{display:block}
 
@@ -179,14 +168,14 @@ a.frame{cursor:none}
 .post.top .meta{top:calc(100% + 30px)}
 .num{position:absolute;top:-30px;left:0;font-size:11px;letter-spacing:.22em;color:var(--mid);font-variant-numeric:tabular-nums;white-space:nowrap}
 .kind{position:absolute;top:-30px;right:0;text-align:right;white-space:nowrap}
-.title{position:absolute;left:50%;bottom:0;margin:0;width:max-content;max-width:92vw;text-align:center;font-weight:300;font-size:clamp(30px,6.2vw,104px);line-height:1;letter-spacing:-.035em;color:#fff;mix-blend-mode:difference;pointer-events:none;transform:translate(-50%,45%) translateZ(60px)}
+.title{position:absolute;left:50%;bottom:0;margin:0;width:max-content;max-width:92vw;text-align:center;font-weight:700;font-size:clamp(30px,6.2vw,104px);line-height:1;letter-spacing:-.035em;color:#fff;pointer-events:none;transform:translate(-50%,45%) translateZ(60px)}
 .title.long{font-size:clamp(26px,4.4vw,72px)}
 .title .w{display:inline-block;white-space:nowrap}
 .title .ch{display:inline-block;will-change:transform}
 .meta{position:absolute;left:50%;top:calc(100% + 64px);transform:translateX(-50%);width:max-content;max-width:90vw;display:flex;justify-content:center;gap:36px;flex-wrap:wrap;opacity:0}
 .meta div{text-align:center}
-.meta dt{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--mid)}
-.meta dd{margin:4px 0 0;font-size:13px}
+.meta dt{font-weight:650;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--mid)}
+.meta dd{margin:4px 0 0;font-size:13px;font-weight:500}
 
 /* cursor */
 .cursor{position:fixed;left:0;top:0;z-index:30;pointer-events:none;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#fff;mix-blend-mode:difference;transition:width .35s cubic-bezier(.2,.8,.2,1),height .35s cubic-bezier(.2,.8,.2,1),margin .35s cubic-bezier(.2,.8,.2,1);display:grid;place-items:center}
@@ -202,8 +191,10 @@ a.frame{cursor:none}
 .portrait{position:sticky;top:14vh;aspect-ratio:9/14;overflow:hidden}
 .portrait img{width:100%;height:100%;object-fit:cover;image-rendering:auto}
 .about h2,.edu h3{color:var(--ochre)}
-.about h2,.list h2{margin:0 0 22px;font-weight:200;font-size:clamp(36px,5vw,72px);letter-spacing:-.035em;line-height:1}
+.about h2,.list h2{margin:0 0 22px;font-weight:700;font-size:clamp(36px,5vw,72px);letter-spacing:-.035em;line-height:1}
 .about p.big{font-size:clamp(18px,1.7vw,23px);line-height:1.5;margin:0 0 9vh;color:var(--fg)}
+.about p.big:has(+ .bio-note){margin-bottom:16px}
+.about .bio-note{margin:0 0 9vh;color:var(--mid);font-size:14px;line-height:1.55}
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
 .reveal.in{opacity:1;transform:none}
 .rows{list-style:none;margin:0;padding:0}
@@ -211,13 +202,13 @@ a.frame{cursor:none}
 .rows li:last-child{border-bottom:1px solid var(--line)}
 .edu li{display:grid;grid-template-columns:110px 1fr;gap:20px;padding:22px 0}
 .edu .yr{font-size:12px;letter-spacing:.12em;color:var(--mid);font-variant-numeric:tabular-nums;padding-top:4px}
-.edu h3{margin:0 0 6px;font-weight:400;font-size:17px}
+.edu h3{margin:0 0 6px;font-weight:700;letter-spacing:-.02em;font-size:17px}
 .edu p{margin:0;color:var(--mid);font-size:14px}
 
 /* contact */
 .contact{min-height:100vh;padding:20vh 0 0;position:relative}
 .contact .grid{display:grid;grid-template-columns:7fr 5fr;gap:6vw;align-items:center}
-.contact h2{margin:0 0 48px;font-weight:200;font-size:clamp(54px,11vw,170px);letter-spacing:-.045em;line-height:.88}
+.contact h2{margin:0 0 48px;font-weight:700;font-size:clamp(54px,11vw,170px);letter-spacing:-.045em;line-height:.88}
 .contact .rows a,.contact .rows .line{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:18px 0;position:relative;isolation:isolate;transition:padding .45s cubic-bezier(.2,.8,.2,1),color .3s}
 .contact .rows a::before{content:"";position:absolute;inset:0;background:var(--fg);transform:scaleY(0);transform-origin:bottom;transition:transform .45s cubic-bezier(.2,.8,.2,1);z-index:-1}
 .contact .rows a:hover{padding-left:18px;padding-right:18px;color:var(--bg)}
@@ -269,15 +260,15 @@ a.frame{cursor:none}
 }
 /* Explain both directions on arrival and repeat the gesture at each gallery. */
 .guide,.gesture{color:var(--fg);font-weight:400;font-size:11px;line-height:1.5;letter-spacing:.17em;text-transform:uppercase;text-align:center;text-shadow:0 1px 5px #000}
-.guide{position:absolute;bottom:calc(6vh + 60px);left:0;right:0;display:flex;align-items:center;justify-content:center;gap:22px}
+.guide{position:absolute;inset:auto 0 0;display:grid;place-items:center;min-height:66px;padding:14px 20px max(14px,env(safe-area-inset-bottom));background:var(--bg);font-weight:650}
+.guide:focus-visible{outline:1px solid currentColor;outline-offset:-4px}
 .gesture{position:absolute;left:50%;transform:translateX(-50%);bottom:44px;white-space:nowrap}
 @media (max-width:760px){
   .guide,.gesture{font-size:11px;letter-spacing:.14em}
+  .guide{min-height:82px;padding-bottom:calc(30px + env(safe-area-inset-bottom))}
 }
 @media (max-height:550px){
-  .guide{bottom:16px;font-size:10px;gap:3px}
-  .intro .hint{display:none}
-  .guide{flex-direction:column}
+  .guide{min-height:62px;font-size:10px;padding-block:8px 23px}
   .gesture{position:static;transform:none;font-size:10px;letter-spacing:.1em;margin:0 7px}
   .hud .count .chapname{display:none}
 }
@@ -287,7 +278,6 @@ a.frame{cursor:none}
   .hud nav a,.hud nav button{letter-spacing:.14em;font-size:10px}
 }
 @media (prefers-reduced-motion:reduce){
-  .intro .hint{animation:none}
   .reveal{transition:none;opacity:1;transform:none}
 }
 /* Category links and the active deck share the portfolio's frame. */
@@ -298,7 +288,7 @@ a.frame{cursor:none}
 .panel[role="tabpanel"]:not([inert]){animation:deck-in .36s ease-out}
 @keyframes deck-in{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
 .choices{display:flex;justify-content:center;align-items:center;gap:clamp(18px,2.6vw,46px)}
-.choices button{display:flex;gap:7px;align-items:baseline;justify-content:center;position:relative;cursor:pointer;padding:11px 0;border:0;background:none;font:400 13px/1.35 var(--font);letter-spacing:.035em;color:#aaa;transition:color .25s;white-space:nowrap}
+.choices button{display:flex;gap:7px;align-items:baseline;justify-content:center;position:relative;cursor:pointer;padding:11px 0;border:0;background:none;font:650 13px/1.35 var(--font);letter-spacing:.015em;color:#aaa;transition:color .25s;white-space:nowrap}
 .choices small{color:var(--mid);font:400 10px/1.2 var(--font);letter-spacing:.08em;font-variant-numeric:tabular-nums}
 .choices button::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:1px;background:var(--ochre);transform:scaleX(0);transition:transform .25s}
 .choices button:is([aria-selected="true"],:focus-visible){color:var(--fg)}
@@ -314,7 +304,7 @@ a.frame{cursor:none}
 .segmenu{width:min(364px,calc(100vw - 32px));max-height:calc(100dvh - 76px);overflow-y:auto;overscroll-behavior:contain}
 .segmenu a{padding:10px 18px;color:#dadada;letter-spacing:.05em;text-transform:none;font-size:14px}
 .segmenu a span{font-size:11px;letter-spacing:.12em}
-.segmenu .section-name{display:block;margin:7px 0 0;padding:14px 18px 5px;font:400 10px/1.4 var(--font);letter-spacing:.18em;text-transform:uppercase;color:var(--ochre);border-top:1px solid var(--line)}
+.segmenu .section-name{display:block;margin:7px 0 0;padding:14px 18px 5px;font:650 10px/1.4 var(--font);letter-spacing:.18em;text-transform:uppercase;color:var(--ochre);border-top:1px solid var(--line)}
 .segmenu .section-name + a,.segmenu .child{padding-left:26px}
 .segmenu .child + .standalone{border-top:1px solid var(--line);margin-top:6px;padding-top:14px}
 @media (max-width:1130px){
@@ -330,8 +320,8 @@ a.frame{cursor:none}
   .chap .stick>div{max-width:100vw}
 }
 @media (max-width:360px){
-  .choices{gap:12px}
-  .choices button{font-size:12px}
+  .choices{gap:9px;padding-inline:8px}
+  .choices button{font-size:11px}
 }
 @media (max-height:550px){
   .tabs{top:39px}
@@ -387,8 +377,7 @@ a.frame{cursor:none}
 .still img{width:100%;height:100%;object-fit:cover;opacity:calc(var(--strength) * .90);filter:saturate(.86) brightness(1.09) contrast(.92)}
 .stills::after{
   content:"";
-  background:linear-gradient(to bottom,#060608a6,transparent 22%,transparent 72%,#0606089c),
-    radial-gradient(ellipse at center,#0707084d,transparent 68%);
+  background:linear-gradient(to bottom,#060608b8,#06060848 32%,#0606089c 66%,#060608e8 100%);
   transition:background-color .45s ease
 }
 .stills.copy::after{background-color:#09090b82}
@@ -422,10 +411,12 @@ a.frame{cursor:none}
     <div class="txt" id="hero">
       <p class="tag">“From the shadow side of life”</p>
       <h1><span>Agnish</span><span>Chatterjee</span></h1>
-      <p class="label roles">DOP <i aria-hidden="true"></i> Associate Cinematographer <i aria-hidden="true"></i> Gaffer <i aria-hidden="true"></i> WICA</p>
+      <div class="roles">
+        <p class="role-primary">Cinematographer (DOP)</p>
+        <p class="role-secondary">Associate Cinematographer, WICA · Bombay &amp; Calcutta</p>
+      </div>
     </div>
-    <div id="guide" class="guide"><span>Scroll down for featured work</span></div>
-    <span class="hint" aria-hidden="true"></span>
+    <a id="guide" class="guide" href="#featured">Scroll down for featured work</a>
   </div>
 </header>
 
@@ -436,14 +427,14 @@ a.frame{cursor:none}
     <div>
       <h2 class="reveal">Bio</h2>
       <p class="big reveal">I am a cinematographer who is a photographer at heart, rooted in Bombay and Calcutta. My work moves across fiction, non-fiction, fashion films, music videos, and commercials, with a fascination for light, shadow, texture and composition, I’m constantly looking for new ways to see—and to translate what I see into images.</p>
+      <p class="bio-note reveal">I earned a B.Tech. in Civil Engineering at Heritage Institute of Technology, Kolkata, and played drums in local bands.</p>
       <h2 class="reveal">My approach</h2>
       <p class="big reveal">I start with reading between the lines of my material to understand how I can add to what I am already reading on the paper. I like knowing my frame before I arrive, without being afraid to change it when something unexpected feels right. The best images often come from simply being present enough to notice them.</p>
       <h2 class="reveal">Education</h2>
       <ul class="rows edu">
-        <li class="reveal"><span class="yr">2026</span><div><h3>WICA</h3><p>Got enrolled in WICA as an associate Cinematographer</p></div></li>
+        <li class="reveal"><span class="yr">2026</span><div><h3>WICA</h3><p>Associate Cinematographer, WICA</p></div></li>
         <li class="reveal"><span class="yr">2022 – 2024</span><div><h3>Whistling Woods International, Mumbai</h3><p>Master of Arts in Film Making, Specialization in Cinematography. Under the guidance of renowned filmmakers, Ashwini Kaul (ISC), Chandrashekar Iyer (WICA) &amp; Fareeda Meheta (Director of Kaali Salwar)</p></div></li>
-        <li class="reveal"><span class="yr">2021</span><div><h3>Film and Television Institute of India, Pune</h3><p>A transformative twenty seven days intensive Online course where Fundamentals in Digital Cinematography was covered by Prof. Prasantanu Mohapatra and Prof. Prasann Jain</p></div></li>
-        <li class="reveal"><span class="yr">2016 – 2020</span><div><h3>Heritage Institute of Technology, Kolkata</h3><p>B.tech in Civil Engineering while pursuing Theatre documentation via photography and exploring my passion for Music, I was a drummer in a couple of local bands in Kolkata.</p></div></li>
+        <li class="reveal"><span class="yr">2021</span><div><h3>Film and Television Institute of India, Pune</h3><p>A 27-day intensive online course in fundamentals of digital cinematography, taught by Prof. Prasantanu Mohapatra and Prof. Prasann Jain.</p></div></li>
       </ul>
     </div>
   </div>
@@ -458,7 +449,7 @@ a.frame{cursor:none}
         <p class="label reveal">Contact</p>
         <h2 class="reveal">Agnish<br>Chatterjee</h2>
         <ul class="rows">
-          <li class="reveal"><a href="tel:+918240336944"><span class="t">8240336944</span><span class="r">Phone ↗</span></a></li>
+          <li class="reveal"><a href="tel:+918240336944"><span class="t">+91 82403 36944</span><span class="r">Phone ↗</span></a></li>
           <li class="reveal"><a href="mailto:work.agnish98@gmail.com"><span class="t">work.agnish98@gmail.com</span><span class="r">Email ↗</span></a></li>
           <li class="reveal"><a href="https://www.instagram.com/agnishchatterjee/" target="_blank" rel="noopener"><span class="t">agnishchatterjee</span><span class="r">Instagram ↗</span></a></li>
         </ul>
@@ -477,64 +468,62 @@ const WORK = [
     {"name":"","items":[
       {"t":"DOP Showreel","m":[["Role","DOP"]],"f":[["work/yt-r3Ql_-9__jc.jpg",1.778,{"c":1,"yt":"r3Ql_-9__jc","u":"https://www.youtube.com/watch?v=r3Ql_-9__jc"}]]},
       {"t":"GOD(?)","m":[["Role","Co-DP & Gaffer"],["Director","Anushka Negi"],["DOP","Suraj Vaishya"]],"f":[["work/fashion-codp-poster.jpg",1.333,{"c":1,"v":"work/fashion-codp.mp4","u":"https://www.instagram.com/reel/DYcQdSaM2ye/"}]]},
-      {"t":"Untamed Euphoria","m":[["Role","Asst Gaffer"],["Director","Vedant"],["DOP","Suraj Vaishya"]],"f":[["work/yt-3jpbquQnDmI.jpg",1.778,{"c":1,"yt":"3jpbquQnDmI","u":"https://www.youtube.com/watch?v=3jpbquQnDmI"}]]},
       {"t":"QIS Jewellery","m":[["Role","DOP"],["Production","The Pink Room"],["Format","Commercial"]],"f":[["work/commercial-poster.jpg",1.777,{"c":1,"v":"work/commercial.mp4","u":"https://www.instagram.com/reel/DcAvwk4q09u/?hvrq=MXFucXQwdHl2czdjYg=="}]]},
     ]},
   ]},
-  {"name":"DOP Horizontal","heading":"DOP\nHorizontal","pre":"Zone 01 · Director of photography","groups":[
-    {"name":"Short Films","items":[
-      {"t":"Girheen","m":[["Role","DOP"],["Director","Sanjam Singh"]],"f":[["work/yt-IV0zTpNatx4.jpg",1.778,{"c":1,"yt":"IV0zTpNatx4","u":"https://www.youtube.com/watch?v=IV0zTpNatx4"}]]},
+  {"name":"DOP Work","heading":"DOP Work","pre":"Cinematography","groups":[
+    {"name":"Short Films","short":"Short Films","slug":"dop-horizontal-short-films","items":[
+      {"t":"Giraheen","m":[["Role","DOP"],["Director","Sanjam Singh"]],"f":[["work/yt-IV0zTpNatx4.jpg",1.778,{"c":1,"yt":"IV0zTpNatx4","u":"https://www.youtube.com/watch?v=IV0zTpNatx4"}]]},
       {"t":"Raanj","m":[["Role","DOP"],["Director","Abhishek Chaturvedi"]],"f":[["work/yt-jvXuVJPgn9A.jpg",1.778,{"c":1,"yt":"jvXuVJPgn9A","u":"https://www.youtube.com/watch?v=jvXuVJPgn9A"}]]},
       {"t":"Siyahi (2023)","m":[["Role","DOP"],["Director","Sanjam Singh"]],"f":[["work/yt-YLuwyCB4Q7c.jpg",1.778,{"c":1,"yt":"YLuwyCB4Q7c","start":11,"u":"https://www.youtube.com/watch?v=YLuwyCB4Q7c&t=11s"}]]},
       {"t":"The Trust Fall","m":[["Role","Associate DOP"],["Director","Ishan Thatai"]],"f":[["work/yt-zhFBMIzcYMk.jpg",1.778,{"c":1,"yt":"zhFBMIzcYMk","u":"https://www.youtube.com/watch?v=zhFBMIzcYMk"}]]},
     ]},
-    {"name":"Music Videos","items":[
+    {"name":"Music Videos","short":"Music","slug":"dop-horizontal-music-videos","items":[
       {"t":"Sleep","m":[["Role","DOP"],["Artist","Mezannine Bay"],["Director","Sayanta Bose"]],"f":[["work/yt-0jpLb0NdiWI.jpg",1.778,{"c":1,"yt":"0jpLb0NdiWI","u":"https://www.youtube.com/watch?v=0jpLb0NdiWI"}]]},
       {"t":"Her Eyes","m":[["Role","DOP"],["Artist","NPJX"],["Director","Siddhart"]],"f":[["work/yt-bhWNMhQTI3M.jpg",1.778,{"c":1,"yt":"bhWNMhQTI3M","u":"https://www.youtube.com/watch?v=bhWNMhQTI3M"}]]},
       {"t":"Pagal","m":[["Role","Associate DOP"],["Artist","Zephyrtone"]],"f":[["work/yt-O0nDZVUlEfA.jpg",1.778,{"c":1,"yt":"O0nDZVUlEfA","u":"https://www.youtube.com/watch?v=O0nDZVUlEfA"}]]},
       {"t":"Kana Yaari","m":[["Role","Associate DOP"],["Artist","Kaifi Khalil"],["Format","Fan-made MV"]],"f":[["work/yt-Pk1tTQiF2t8.jpg",1.778,{"c":1,"yt":"Pk1tTQiF2t8","u":"https://www.youtube.com/watch?v=Pk1tTQiF2t8"}]]},
-      {"t":"Snakes & Ladders","m":[["Role","2nd AC"],["DOP","Paul Varghese"]],"f":[["work/yt-KR-jtSEb_wQ.jpg",1.778,{"c":1,"yt":"KR-jtSEb_wQ","u":"https://www.youtube.com/watch?v=KR-jtSEb_wQ&list=RDKR-jtSEb_wQ&start_radio=1"}]]},
     ]},
-    {"name":"Documentaries & Personal Work","short":"Docs & Personal","items":[
+    {"name":"Documentaries & Personal Work","short":"Docs & Personal","slug":"dop-horizontal-documentaries-personal-work","items":[
       {"t":"A New Light","m":[["Role","DOP"]],"f":[["work/new-light.jpg",1.778,{"c":1,"v":"work/new-light.mp4","u":"https://www.instagram.com/reel/DTAbbhwD66B/"}]]},
       {"t":"Where Is the Kid’s Home?","m":[["Role","DOP"]],"f":[["work/yt-mxee_eCOsY4.jpg",1.778,{"c":1,"yt":"mxee_eCOsY4","start":763,"u":"https://www.youtube.com/watch?v=mxee_eCOsY4&t=763s"}]]},
       {"t":"Is This Your City?","m":[["Role","DOP"]],"f":[["24.jpg",1.778,{"c":1,"v":"work/your-city.mp4","u":"https://www.instagram.com/reel/CxyIYniRoZh/"}]]},
       {"t":"Lost Memories, Time & Space","m":[["Role","DOP"]],"f":[["25.jpg",1.778,{"c":1,"v":"work/lost-memories.mp4","u":"https://www.instagram.com/reel/Cy05A4iRCat/"}]]},
       {"t":"A Day in Life of Mitro’s Ceramic Cafe","m":[["Role","DOP"]],"f":[["work/mitro-poster.jpg",1.778,{"c":1,"v":"work/mitro.mp4","u":"https://www.instagram.com/reel/C1589zGLOGo/"}]]},
     ]},
+    {"name":"Fashion Films","short":"Fashion","slug":"verticals-fashion-films","items":[
+      {"t":"In Silence, In Chaos","m":[["Role","DOP"]],"f":[["work/in-silence.jpg",0.562,{"c":1,"v":"work/in-silence.mp4","u":"https://www.instagram.com/reel/C8PIO-fvhNK/"}]]},
+      {"t":"Ishaaron","m":[["Role","DOP"]],"f":[["work/isharon.jpg",0.562,{"c":1,"v":"work/isharon.mp4","u":"https://instagram.com/reel/C4xuk2nPvGZ/"}]]},
+    ]},
   ]},
-  {"name":"Verticals","heading":"Verticals","pre":"Zone 02","groups":[
-    {"name":"Vertical Ads for Brands","short":"Brand Ads","items":[
-      {"t":"WNTR","m":[["Role","DOP"],["Production","The Pink Room"]],"f":[["work/wntr-teaser-ig.jpg",0.562,{"c":1,"cap":"Carbon Fiber Teaser","u":"https://www.instagram.com/reel/DgJ-q1VTPuD/?dmpr=aWY5MTNpMnVnbjJm"}],["work/wntr-1.jpg",0.562,{"c":1,"v":"work/wntr-1.mp4","cap":"Unboxing Pine Strunk","u":"https://www.instagram.com/reel/DdeV_i4zq_U/"}],["work/wntr-carbon-ig.jpg",0.562,{"c":1,"cap":"Carbon Fiber Strunk","u":"https://www.instagram.com/reel/Dgkj4Q3A4Kc/"}],["work/wntr-burgundy.jpg",0.562,{"c":1,"cap":"Burgundy Strunk","yt":"63F-lv2lFH4","u":"https://www.youtube.com/shorts/63F-lv2lFH4"}]]},
+  {"name":"Commercial / Social","heading":"Commercial /\nSocial","pre":"Brand films and vertical work","groups":[
+    {"name":"Brand Reels & Unboxing","short":"Brand Reels","slug":"verticals-vertical-ads-for-brands","items":[
+      {"t":"WNTR","m":[["Role","DOP"],["Production","The Pink Room"]],"f":[["work/wntr-teaser-ig.jpg",0.562,{"c":1,"cap":"Carbon Fiber Teaser","u":"https://www.instagram.com/reel/DgJ-q1VTPuD/?dmpr=aWY5MTNpMnVnbjJm"}],["work/wntr-1.jpg",0.562,{"c":1,"v":"work/wntr-1.mp4","cap":"Unboxing Pine Strunk","u":"https://www.instagram.com/reel/DdeV_i4zq_U/"}],["work/wntr-carbon-ig.jpg",0.562,{"c":1,"cap":"Carbon Fiber Strunk","u":"https://www.instagram.com/reel/Dgkj4Q3A4Kc/"}],["work/wntr-burgundy.jpg",0.562,{"c":1,"cap":"Burgundy · WNTR Strunk","yt":"63F-lv2lFH4","u":"https://www.youtube.com/shorts/63F-lv2lFH4"}]]},
       {"t":"Podcasts","m":[["Role","DOP"],["Production","The Pink Room"]],"f":[["work/podcast-1.jpg",0.562,{"c":1,"v":"work/podcast-1.mp4","cap":"Samsonite","u":"https://www.instagram.com/reel/DZ0ButKNuv4/"}],["work/podcast-2.jpg",0.562,{"c":1,"v":"work/podcast-2.mp4","cap":"100s of Messages","u":"https://www.instagram.com/reel/DZkjCVANfed/"}],["work/podcast-3.jpg",0.562,{"c":1,"v":"work/podcast-3.mp4","cap":"Army Officer","u":"https://www.instagram.com/reel/DZXsw-GN5ov/"}]]},
       {"t":"TimesPro DreamStart","m":[["Role","DOP"]],"f":[["work/timespro-3.jpg",0.562,{"c":1,"v":"work/timespro-3.mp4","u":"https://www.instagram.com/reel/DWRJk6oDCS4/?fqnt=MTc0bDJxZXJuOWRwZA=="}],["work/timespro.jpg",0.562,{"c":1,"v":"work/timespro.mp4","u":"https://www.instagram.com/reel/DWfsdQyE5Rc/?avpt=bm9lMTVxcDA5NzEy"}],["work/timespro-2.jpg",0.562,{"c":1,"v":"work/timespro-2.mp4","u":"https://www.instagram.com/reel/DWgVpErkZGr/?dmpr=ejNwc2R5enZ0dXFo"}]]},
       {"t":"Laze & Daze","m":[["Role","DOP"]],"f":[["work/laze-daze.jpg",0.562,{"c":1,"yt":"SFhDvXy5txY","u":"https://youtube.com/shorts/SFhDvXy5txY"}]]},
       {"t":"QIS","m":[["Role","DOP"],["Production","The Pink Room"]],"f":[["work/qis-tasveer.jpg",0.562,{"c":1,"u":"https://www.instagram.com/reel/DcX82C0qkxM/?dmpr=OWhwZWY4MGgyYnJh"}]]},
       {"t":"Raffine","m":[["Role","DOP"]],"f":[["work/raffine.jpg",0.562,{"c":1,"yt":"5ebH6K2cfd8","u":"https://www.youtube.com/shorts/5ebH6K2cfd8"}]]},
     ]},
-    {"name":"Studios, Media Houses & Agencies","short":"Studios & Agencies","items":[
-      {"t":"Notice Period","m":[["Role","DOP"],["Director","Farhan Zamma"],["Production","Salt Media"],["Format","Vertical Drama"]],"f":[["work/notice-period.jpg",0.562,{"c":1,"v":"work/notice-period.mp4","u":"https://www.instagram.com/reel/DTkomvaDD78/"}]]},
-      {"t":"Boss Baby aur Tamasha","m":[["Role","1st AC & Cam-Op"],["Platform","Kuku"],["DOP","Samrat Das"],["Format","Vertical Drama"]],"f":[["work/boss-baby.jpg",1,{"c":1,"u":"https://kukutv.app/show/boss-baby-aur-tamasha"}]]},
+    {"name":"Studio & Social","short":"Studio & Social","items":[
       {"t":"Every Story Starts Somewhere","m":[["Role","Shot & Edited"],["Studio","TheGreydot Studio"]],"f":[["work/greydot-story.jpg",0.562,{"c":1,"v":"work/greydot-story.mp4","u":"https://www.instagram.com/p/DLjr0tHNm_S/"}]]},
-      {"t":"Batman × BMW Bike","m":[["Role","2nd Cam & Editor"],["Studio","TheGreydot Studio"]],"f":[["work/greydot-batman.jpg",0.562,{"c":1,"v":"work/greydot-batman-preview.mp4","u":"https://drive.google.com/file/d/1RIA6BFwR9IG9iViZN0T6fabx-RnxnuaR/view"}]]},
-      {"t":"MMT Malish","f":[["work/mmt-maalish.jpg",0.8,{"c":1,"u":"https://www.instagram.com/reel/DgU1L8iy8ti/"}]],"m":[["Role","Social Media BTS + Intro"]]},
-      {"t":"Tist × Vaseline","f":[["work/tist-vaseline.jpg",0.562,{"c":1,"u":"https://www.instagram.com/reel/DePSXTmqIet/?evlk=MWFsNmx0azV2aTl4Zg=="}]],"m":[["Role","2nd Cam"],["Studio","2383 Studios"]]},
-      {"t":"BMW Bike on Road BTS","m":[["Role","AC and BTS"],["Studio","TheGreydot Studio"]],"f":[["work/greydot-bts.jpg",0.562,{"c":1,"v":"work/greydot-bts.mp4","u":"https://www.instagram.com/reel/DPoGO75k3pC/"}]]},
       {"t":"Faizu Shaikh","m":[["Production","Quiki Media"]],"f":[["work/faizu.jpg",0.562,{"c":1,"v":"work/faizu.mp4","u":"https://www.instagram.com/reel/DQJMG8jDOID/?fqnt=MXI1eWw5OTA4Ymd4aQ=="}]]},
     ]},
-    {"name":"Fashion Films","items":[
-      {"t":"In Silence, In Chaos","m":[["Role","DOP"]],"f":[["work/in-silence.jpg",0.562,{"c":1,"v":"work/in-silence.mp4","u":"https://www.instagram.com/reel/C8PIO-fvhNK/"}]]},
-      {"t":"Ishaaron","m":[["Role","DOP"]],"f":[["work/isharon.jpg",0.562,{"c":1,"v":"work/isharon.mp4","u":"https://instagram.com/reel/C4xuk2nPvGZ/"}]]},
+    {"name":"Vertical Drama","items":[
+      {"t":"Notice Period","m":[["Role","DOP"],["Director","Farhan Zamma"],["Production","Salt Media"],["Format","Vertical Drama"]],"f":[["work/notice-period.jpg",0.562,{"c":1,"v":"work/notice-period.mp4","u":"https://www.instagram.com/reel/DTkomvaDD78/"}]]},
     ]},
   ]},
-  {"name":"Cam-Op","heading":"Cam-Op","pre":"Zone 03 · Camera operator","groups":[
-    {"name":"","items":[
+  {"name":"Selected Crew Credits","heading":"Selected\nCrew Credits","pre":"Camera & Lighting Department","groups":[
+    {"name":"Camera & BTS","short":"Camera","slug":"verticals-studios-media-houses-agencies","items":[
       {"t":"India’s Got Latent · Season 2","m":[["Role","Cam-Op"]],"f":[["work/latent.jpg",1.778,{"c":1,"yt":"B6NVvtIz9_Q","start":2957,"u":"https://www.youtube.com/watch?v=B6NVvtIz9_Q&t=2957s"}]]},
       {"t":"Mehfilz","m":[["Role","Cam-Op"],["Featuring","Pappon × Irshad Kamel"]],"f":[["work/mehfil.jpg",0.562,{"c":1,"v":"work/mehfil.mp4","u":"https://www.instagram.com/reel/DYwxDgVs5v7/"}]]},
+      {"t":"Boss Baby aur Tamasha","m":[["Role","1st AC & Cam-Op"],["Platform","Kuku"],["DOP","Samrat Das"],["Format","Vertical Drama"]],"f":[["work/boss-baby.jpg",1,{"c":1,"u":"https://kukutv.app/show/boss-baby-aur-tamasha"}]]},
+      {"t":"Batman × BMW Bike","m":[["Role","2nd Cam & Editor"],["Studio","TheGreydot Studio"]],"f":[["work/greydot-batman.jpg",0.562,{"c":1,"v":"work/greydot-batman-preview.mp4","u":"https://drive.google.com/file/d/1RIA6BFwR9IG9iViZN0T6fabx-RnxnuaR/view"}]]},
+      {"t":"Tist × Vaseline","f":[["work/tist-vaseline.jpg",0.562,{"c":1,"u":"https://www.instagram.com/reel/DePSXTmqIet/?evlk=MWFsNmx0azV2aTl4Zg=="}]],"m":[["Role","2nd Cam"],["Studio","2383 Studios"]]},
+      {"t":"BMW Bike on Road BTS","m":[["Role","AC and BTS"],["Studio","TheGreydot Studio"]],"f":[["work/greydot-bts.jpg",0.562,{"c":1,"v":"work/greydot-bts.mp4","u":"https://www.instagram.com/reel/DPoGO75k3pC/"}]]},
+      {"t":"MMT Malish","f":[["work/mmt-maalish.jpg",0.8,{"c":1,"u":"https://www.instagram.com/reel/DgU1L8iy8ti/"}]],"m":[["Role","Social Media BTS + Intro"]]},
     ]},
-  ]},
-  {"name":"Assistant Cinematographer","heading":"Assistant\nCinematographer","pre":"Zone 04","groups":[
-    {"name":"Short Films","items":[
+    {"name":"Narrative Camera","short":"Narrative","slug":"assistant-cinematographer-short-films","items":[
       {"t":"The Silent Applause","m":[["Role","1st AC"],["Director","Abhimanyu Kanodia"],["DOP","Vishnu Tenkayala"]],"f":[["work/yt-PrIuXq5MSAc.jpg",1.778,{"c":1,"yt":"PrIuXq5MSAc","u":"https://www.youtube.com/watch?v=PrIuXq5MSAc"}]]},
       {"t":"The First Break","m":[["Role","1st AC"],["Director","Abhimanyu Kanodia"],["DOP","Vishnu Tenkayala"]],"f":[["work/yt-jV8gXrE3Soc.jpg",1.778,{"c":1,"yt":"jV8gXrE3Soc","u":"https://www.youtube.com/watch?v=jV8gXrE3Soc"}]]},
       {"t":"REDACT","m":[["Role","1st AC"],["Director","Abhijeet"],["DOP","Tejas Teware"]],"f":[["work/redact.jpg",1.778,{"c":1,"u":"https://drive.google.com/file/d/1tFFEKwx9ID3fw-L0z_llXItshV9P3D_D/view"}]]},
@@ -543,7 +532,7 @@ const WORK = [
       {"t":"Abhav","m":[["Role","2nd AC"]],"f":[["work/yt-zsyonFU50fg.jpg",1.778,{"c":1,"yt":"zsyonFU50fg","u":"https://www.youtube.com/watch?v=zsyonFU50fg"}]]},
       {"t":"Love Ride","f":[["work/love-ride.jpg",2.381,{"c":1,"u":"https://drive.google.com/file/d/1rScDiRHJOPSx5TSQwUZ-T89DN0yZcxhh/view"}]],"m":[["Role","Focus Puller"]]},
     ]},
-    {"name":"TVC & DVC","items":[
+    {"name":"Commercial Camera","short":"Commercial","slug":"assistant-cinematographer-tvc-dvc","items":[
       {"t":"Under Armour","m":[["Role","1st AC"],["Director & DOP","Suraj Vaishya"],["2nd unit DOP","Nirupam"],["Production","Karta Lucia & Hanji Production"]],"f":[["work/yt-A40JnjXz7xI.jpg",1.778,{"c":1,"yt":"A40JnjXz7xI","u":"https://www.youtube.com/watch?v=A40JnjXz7xI"}]]},
       {"t":"ASUS","m":[["Role","1st AC & Gaffer"],["Director","Sarthak Cheema"],["DOP","Suraj Vaishya"]],"f":[["work/asus.jpg",1.778,{"c":1,"v":"work/asus.mp4","u":"https://www.instagram.com/reel/DeJCVYgBwip/"}]]},
       {"t":"Don Julio","m":[["Role","1st AC & Gaffer"],["Director","Sarthak Cheema"],["DOP","Suraj Vaishya"]],"f":[["work/don-julio.jpg",1.333,{"c":1,"v":"work/don-julio.mp4","u":"https://www.instagram.com/p/DXg2NDDjNIS/"}]]},
@@ -555,6 +544,10 @@ const WORK = [
       {"t":"Mochi","m":[["Role","1st AC & Gaffer"],["DOP","Suraj Vaishya"]],"f":[["work/mochi-1.jpg",0.562,{"c":1,"v":"work/mochi-1.mp4","u":"https://www.instagram.com/reel/DZ4nnkNI6si/"}],["work/mochi-2.jpg",0.562,{"c":1,"v":"work/mochi-2.mp4","u":"https://www.instagram.com/reel/Dafh69HI6ad/"}]]},
       {"t":"Veronica’s","m":[["Role","1st AC & Gaffer"],["Director","Vedant"],["DOP","Suraj Vaishya"]],"f":[["work/veronicas-1.jpg",0.562,{"c":1,"v":"work/veronicas-1.mp4","u":"https://www.instagram.com/reel/DY4M0KTNr6p/"}],["work/veronicas-2.jpg",0.562,{"c":1,"v":"work/veronicas-2.mp4","u":"https://www.instagram.com/p/DY7PlDwNjSc/"}]]},
       {"t":"Smart Bazaar","m":[["Role","1st AC"],["DOP","Writuraj"]],"f":[["work/smart-bazaar-1.jpg",0.562,{"c":1,"v":"work/smart-bazaar-1.mp4","u":"https://www.instagram.com/reel/DMAsAWBPtyx/"}],["work/smart-bazaar-2.jpg",0.562,{"c":1,"v":"work/smart-bazaar-2.mp4","u":"https://www.instagram.com/reel/DMCUp_-saGF/"}]]},
+    ]},
+    {"name":"Lighting & Music Videos","short":"Lighting & Music","items":[
+      {"t":"Untamed Euphoria","m":[["Role","Asst Gaffer"],["Director","Vedant"],["DOP","Suraj Vaishya"]],"f":[["work/yt-3jpbquQnDmI.jpg",1.778,{"c":1,"yt":"3jpbquQnDmI","u":"https://www.youtube.com/watch?v=3jpbquQnDmI"}]]},
+      {"t":"Snakes & Ladders","m":[["Role","2nd AC"],["DOP","Paul Varghese"]],"f":[["work/yt-KR-jtSEb_wQ.jpg",1.778,{"c":1,"yt":"KR-jtSEb_wQ","u":"https://www.youtube.com/watch?v=KR-jtSEb_wQ&list=RDKR-jtSEb_wQ&start_radio=1"}]]},
     ]},
   ]},
 ];
@@ -637,7 +630,7 @@ for (const section of WORK) {
     stage.appendChild(panel);
     const g = {
       chapter, el, panel, name: group.name || section.name, rail: panel.firstChild,
-      slug: [section.name, group.name].filter(Boolean).join('-').toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+      slug: group.slug || [section.name, group.name].filter(Boolean).join('-').toLowerCase().replace(/[^a-z0-9]+/g, '-'),
       first: n, count: group.items.length, index: 0, loop: false, key: segs.length
     };
     if (hasTabs) {
@@ -766,7 +759,7 @@ function jump(g) {
 
   const touch = matchMedia('(pointer:coarse), (hover:none)');
   const guide = document.getElementById('guide');
-  const hint = document.querySelector('.intro .hint');
+
   const fanUp = matchMedia('(orientation:portrait) and (max-width:960px) and (min-height:470px)');
   function gestureLabel(g) {
     if (g.slug === 'featured' && fanUp.matches) {
@@ -1202,7 +1195,8 @@ function jump(g) {
 
     // intro
     const ip = clamp(y / (vh * 1.2));
-    guide.style.opacity = hint.style.opacity = clamp(1 - ip * 2);
+    guide.style.opacity = clamp(1 - ip * 2);
+    guide.style.visibility = ip < .5 ? "visible" : "hidden";
     if (ip < 1) {
       if (!reduce) {
         hero.style.transform = `translate3d(${mx * -8}px,${my * -1.2 - ip * 16}vh,0) scale(${1 - ip * .16})`;
@@ -1319,7 +1313,8 @@ function jump(g) {
   // Direct links can include a one-based position in the chosen deck.
   function followDeckLink() {
     const [slug, card] = location.hash.slice(1).split('/');
-    const g = segs.find(deck => deck.slug === slug);
+    const target = slug === "cam-op" ? "verticals-studios-media-houses-agencies" : slug;
+    const g = segs.find(deck => deck.slug === target);
     if (!g) return;
     jump(g);
     if (Number.isInteger(+card) && +card >= 1 && +card <= g.count) {
