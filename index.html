@@ -538,6 +538,13 @@ body{font-weight:400}
 
 .intro .role-primary{color:var(--red)}
 .intro .role-secondary{line-height:1.35}
+
+/* Preserve the original monochrome photograph; float the guide over it. */
+.intro .bgimg{filter:grayscale(1) contrast(1.18) blur(var(--hero-defocus,0px));mask-image:none}
+.intro .bgimg::after{background:linear-gradient(90deg,rgba(0,0,0,.24),transparent 62%),linear-gradient(0deg,rgba(0,0,0,.20),transparent 24%)}
+.intro .guide{background:transparent;color:rgba(229,226,218,.78);font-weight:400;text-shadow:0 1px 6px #000,0 0 12px #0008}
+@media(max-aspect-ratio:11/10){.intro .bgimg::after{background:linear-gradient(0deg,rgba(0,0,0,.28),transparent 50%)}}
+
 </style>
 </head>
 <body>
