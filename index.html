@@ -615,6 +615,17 @@ body{font-weight:400}
 .caught-looking-note{margin:clamp(14px,2.5vh,26px) auto 0;padding:0 20px;max-width:90vw;color:var(--red);font-size:clamp(12px,1.25vw,16px);font-weight:500;line-height:1.6;text-shadow:0 1px 6px #000}
 .caught-looking-note a{display:block;width:fit-content;margin:5px auto 0;color:inherit;border-bottom:1px solid currentColor;cursor:pointer}
 .caught-looking-note a:hover,.caught-looking-note a:focus-visible{color:var(--fg)}
+
+/* One continuous, scroll-linked subtitle-to-tab handoff. */
+.handoff-anchor{visibility:hidden!important;pointer-events:none!important}
+.chapter-handoff.gallery{position:fixed;inset:0;height:auto;z-index:12;pointer-events:none;visibility:hidden;overflow:visible}
+.chapter-handoff .tabs{transform-origin:center center;will-change:transform,opacity;pointer-events:none;transition:none;text-shadow:0 1px 8px #000b}
+.chapter-handoff .tabs button{pointer-events:auto}
+.chapter-handoff .tabs[style*="visibility: hidden"] button{pointer-events:none}
+.chapter-handoff .handoff-single{display:flex;justify-content:center;align-items:center;min-height:36px;color:var(--red);font:500 clamp(16px,1.55vw,23px)/1.25 var(--font);letter-spacing:.035em}
+@media(max-width:760px){.chapter-handoff .handoff-single{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.chapter-handoff .tabs{will-change:auto}}
+
 </style>
 </head>
 <body>
@@ -809,6 +820,13 @@ for (const section of WORK) {
       divider.querySelector('h2').after(note);
     }
     main.appendChild(divider);
+    chapter.divider = divider;
+    // Keep the title-page labels as invisible layout anchors. The visible
+    // controls live in one viewport-level layer throughout the handoff.
+    const overlay = document.createElement('div');
+    overlay.className = 'gallery chapter-handoff' + (hasTabs ? ' grouped' : '');
+    document.body.appendChild(overlay);
+    chapter.handoff = overlay;
     if (hasTabs) {
       chapter.shortcuts = document.createElement('div');
       chapter.shortcuts.className = 'choices shortcuts';
@@ -817,7 +835,21 @@ for (const section of WORK) {
       chapter.tabs.className = 'choices tabs';
       chapter.tabs.setAttribute('role', 'tablist');
       chapter.tabs.setAttribute('aria-label', section.name);
-      stage.appendChild(chapter.tabs);
+      chapter.shortcuts.classList.add('handoff-anchor');
+      chapter.shortcuts.setAttribute('aria-hidden','true');
+      chapter.shortcuts.inert = true;
+      overlay.appendChild(chapter.tabs);
+      chapter.anchor = chapter.shortcuts;
+      chapter.moving = chapter.tabs;
+    } else {
+      chapter.anchor = divider.querySelector('.label');
+      chapter.anchor.classList.add('handoff-anchor');
+      chapter.anchor.setAttribute('aria-hidden','true');
+      const label = document.createElement('div');
+      label.className = 'choices tabs handoff-single';
+      label.innerHTML = '<span>'+esc(section.pre)+'</span>';
+      overlay.appendChild(label);
+      chapter.moving = label;
     }
   }
   if (section.heading) main.appendChild(el);
@@ -847,7 +879,7 @@ for (const section of WORK) {
       tab.id = panel.id + '-tab';
       tab.setAttribute('role', 'tab');
       tab.setAttribute('aria-controls', panel.id);
-      tab.addEventListener('click', () => selectDeck(g));
+      tab.addEventListener('click', () => chapter.handoffOnTitle ? jump(g) : selectDeck(g));
       panel.setAttribute('role', 'tabpanel');
       panel.setAttribute('aria-labelledby', tab.id);
       chapter.tabs.appendChild(tab);
@@ -1300,6 +1332,37 @@ function jump(g) {
   const chaps = [...document.querySelectorAll('.chap')].map(el => ({
     el, plane: el.querySelector('.stick > div')
   }));
+  const handoffs = [...new Set(segs.map(g=>g.chapter))].filter(c=>c.moving);
+  function animateHandoff(chapter,y,vh){
+    const top=chapter.divider.offsetTop, height=chapter.divider.offsetHeight;
+    const gp=clamp((y-chapter.el.offsetTop+vh)/chapter.el.offsetHeight);
+    const cp=(y-top+vh)/height;
+    // Start at the small subtitle; finish at the normal sticky tab position
+    // before the foreground card reaches its full size.
+    const travel=ramp(y,top+height*.60-vh,chapter.el.offsetTop-vh*.45);
+    const alpha=ramp(cp,.26,.48)*(1-ramp(gp,.80,.92));
+    const visible=cp>.26&&gp<.92&&alpha>.002;
+    const bar=chapter.moving;
+    chapter.handoffOnTitle=gp<.10;
+    bar.style.visibility=visible?'visible':'hidden';
+    bar.style.opacity=visible?String(alpha):'0';
+    bar.style.pointerEvents=visible&&alpha>.45&&chapter.tabs?'auto':'none';
+    chapter.handoff.style.visibility=visible?'visible':'hidden';
+    if(!visible)return;
+    const anchor=chapter.anchor.getBoundingClientRect();
+    const normalCenter=bar.offsetTop+bar.offsetHeight/2;
+    const sourceCenter=anchor.top+anchor.height/2;
+    const small=chapter.tabs?(innerWidth<=760?.78:.66):.68;
+    const scale=reduce?1:lerp(small,1,travel);
+    const shift=reduce?0:(sourceCenter-normalCenter)*(1-travel);
+    if(reduce && travel<.5){
+      // Reduced-motion mode keeps the labels at their title position, then
+      // changes to the gallery position without a sweeping animation.
+      bar.style.transform='translateY('+(sourceCenter-normalCenter)+'px)';
+    }else{
+      bar.style.transform='translateY('+shift+'px) scale('+scale+')';
+    }
+  }
   document.getElementById('tot').textContent = String(posts.length).padStart(2, '0');
 
   // Keep each group together. On narrow phones, use two rows for wide groups.
@@ -1327,7 +1390,7 @@ function jump(g) {
         p.shift = (top - bottom) / 2;
         return innerHeight - top - bottom;
       }
-      const headroom = !p.grouped ? 54 : innerHeight <= 550 ? (compactGalleryTabs.matches ? 94 : 79) : innerWidth <= 1130 ? 103 : 80;
+      const headroom = innerHeight <= 550 ? (compactGalleryTabs.matches ? 94 : 79) : innerWidth <= 1130 ? 103 : 80;
       return innerHeight - 2 * Math.max(above + headroom, below + bottomSpace);
     });
     for (const p of posts) {
@@ -1507,6 +1570,8 @@ function jump(g) {
       }
     }
 
+    for(const chapter of handoffs) animateHandoff(chapter,y,vh);
+
     let active = 0, activeChap = '';
     activeGallery = null;
     for (const g of segs) {
@@ -1514,11 +1579,6 @@ function jump(g) {
       const prog = clamp((y - g.el.offsetTop + vh) / g.el.offsetHeight);
       const selected = g.chapter.selected === g;
       const visible = selected && prog > 0 && prog < 1;
-      if (selected && g.tab) {
-        const alpha = clamp((prog - .12) / .12) * (1 - clamp((prog - .80) / .12));
-        g.chapter.tabs.style.opacity = alpha;
-        g.chapter.tabs.style.visibility = alpha > 0 ? 'visible' : 'hidden';
-      }
       if (!visible && !g.visible) continue;
       g.visible = visible;
       const stop = g.rail.scrollLeft / g.rail.clientWidth;
