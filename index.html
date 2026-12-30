@@ -622,8 +622,6 @@ body{font-weight:400}
 .chapter-handoff .tabs{transform-origin:center center;will-change:transform,opacity;pointer-events:none;transition:none;text-shadow:0 1px 8px #000b}
 .chapter-handoff .tabs button{pointer-events:auto}
 .chapter-handoff .tabs[style*="visibility: hidden"] button{pointer-events:none}
-.chapter-handoff .handoff-single{display:flex;justify-content:center;align-items:center;min-height:36px;color:var(--red);font:500 clamp(16px,1.55vw,23px)/1.25 var(--font);letter-spacing:.035em}
-@media(max-width:760px){.chapter-handoff .handoff-single{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.chapter-handoff .tabs{will-change:auto}}
 
 .bombay-deliverables .campaign-list{gap:0;margin-top:4px;border-top:1px solid var(--line)}
@@ -634,6 +632,11 @@ body{font-weight:400}
 .bombay-deliverables .reel-text small{font-size:11px;color:var(--mid)}
 .bombay-deliverables .reel-arrow{color:var(--red);font-size:18px}
 .bombay-deliverables .campaign-reel-row:hover .reel-title,.bombay-deliverables .campaign-reel-row:focus-visible .reel-title{color:var(--red)}
+/* Non-DOP chapter labels reappear in place, never travel or scale. */
+.static-gallery-label{position:absolute;top:37px;left:0;right:0;text-align:center;z-index:5;pointer-events:none;visibility:hidden;opacity:0;color:var(--red);font:500 clamp(14px,1.5vw,19px)/1.3 var(--font);letter-spacing:.045em;text-shadow:0 1px 8px #000b;padding:7px 18px;transform:none}
+@media(max-width:1130px){.static-gallery-label{top:64px}}
+@media(max-width:760px){.static-gallery-label{top:58px;font-size:15px}}
+@media(max-height:550px){.static-gallery-label{top:48px;font-size:14px}}
 </style>
 </head>
 <body>
@@ -848,6 +851,14 @@ for (const section of WORK) {
       overlay.appendChild(chapter.tabs);
       chapter.anchor = chapter.shortcuts;
       chapter.moving = chapter.tabs;
+    } else if (!hasTabs) {
+      // Ordinary chapters retain the title-page label, and use a separate
+      // stationary gallery label. No moving clone or viewport overlay.
+      const label = document.createElement('div');
+      label.className = 'static-gallery-label';
+      label.textContent = section.pre;
+      stage.appendChild(label);
+      chapter.staticLabel = label;
     }
   }
   if (section.heading) main.appendChild(el);
@@ -953,7 +964,7 @@ const creditName=p=>p.t==='Her Eyes'?'Her Eyes â€” NPJX':p.t==='Pagal'?'Pagal â€
 const indexSection=document.createElement('section');indexSection.id='work-index';indexSection.className='work-index';
 indexSection.innerHTML='<div class="wrap"><details id="credit-fold"><summary><div><span class="label">Complete filmography</span><h2>Work Index</h2></div><span class="credit-toggle"><span id="credit-total"></span> <span class="credit-arrow">+</span></span></summary><div class="credit-tools"><input type="search" id="credit-search" placeholder="Search project, role or studio" aria-label="Search work index"><select id="credit-role" aria-label="Filter by role"><option value="">All roles</option><option value="dop">DOP / Co-DP</option><option value="camera">Camera & lighting</option><option value="other">Other credits</option></select></div><div class="credit-scroll"><table class="credit-table"><thead><tr><th>Project</th><th>Role</th><th>Category</th><th>Production / Studio</th><th>Watch</th></tr></thead><tbody></tbody></table></div><p id="credit-count" class="label"></p></details></div>';
 const aboutEl=document.getElementById('about');
-main.insertBefore(aboutEl,[...main.querySelectorAll('section.chap')].find(e=>e.id==='chapter-caught-looking-')||[...main.querySelectorAll('section.chap')].find(e=>e.textContent.includes('Caught Looking'))||null);
+main.insertBefore(aboutEl,document.getElementById('chapter-dop-work'));
 main.append(indexSection);
 const fold=document.getElementById('credit-fold'), tbody=indexSection.querySelector('tbody'),search=indexSection.querySelector('input'),filter=indexSection.querySelector('select');
 indexSection.querySelector('#credit-total').textContent=CREDIT_INDEX.length+' credits';
@@ -1335,7 +1346,7 @@ function jump(g) {
   const chaps = [...document.querySelectorAll('.chap')].map(el => ({
     el, plane: el.querySelector('.stick > div')
   }));
-  const handoffs = [...new Set(segs.map(g=>g.chapter))].filter(c=>c.moving);
+  const handoffs = [...new Set(segs.map(g=>g.chapter))].filter(c=>c.name==='DOP Work' && c.moving && c.tabs);
   function animateHandoff(chapter,y,vh){
     const top=chapter.divider.offsetTop, height=chapter.divider.offsetHeight;
     const gp=clamp((y-chapter.el.offsetTop+vh)/chapter.el.offsetHeight);
@@ -1393,7 +1404,7 @@ function jump(g) {
         p.shift = (top - bottom) / 2;
         return innerHeight - top - bottom;
       }
-      const headroom = !p.grouped ? 54 : innerHeight <= 550 ? (compactGalleryTabs.matches ? 94 : 79) : innerWidth <= 1130 ? 103 : 80;
+      const headroom = innerHeight <= 550 ? (p.grouped && compactGalleryTabs.matches ? 94 : 79) : innerWidth <= 1130 ? 103 : 80;
       return innerHeight - 2 * Math.max(above + headroom, below + bottomSpace);
     });
     for (const p of posts) {
@@ -1582,6 +1593,11 @@ function jump(g) {
       const prog = clamp((y - g.el.offsetTop + vh) / g.el.offsetHeight);
       const selected = g.chapter.selected === g;
       const visible = selected && prog > 0 && prog < 1;
+      if (selected && g.chapter.staticLabel) {
+        const alpha = ramp(prog,.12,.23)*(1-ramp(prog,.80,.92));
+        g.chapter.staticLabel.style.opacity = String(alpha);
+        g.chapter.staticLabel.style.visibility = alpha>.002?'visible':'hidden';
+      }
       if (!visible && !g.visible) continue;
       g.visible = visible;
       const stop = g.rail.scrollLeft / g.rail.clientWidth;
