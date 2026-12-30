@@ -539,37 +539,6 @@ body{font-weight:400}
 .intro .role-primary{color:var(--red)}
 .intro .role-secondary{line-height:1.35}
 
-/* Hero only: feather the two edges in pure black, leaving the central exposure intact. */
-.intro .bgimg{filter:grayscale(1) contrast(1.18) blur(var(--hero-defocus,0px));mask-image:none}
-.intro .bgimg::after{
-  pointer-events:none;
-  background:
-    linear-gradient(to right,rgba(0,0,0,.76) 0%,rgba(0,0,0,.65) 12%,rgba(0,0,0,.39) 27%,rgba(0,0,0,.12) 38%,transparent 46%),
-    linear-gradient(to left,rgba(0,0,0,.48) 0%,rgba(0,0,0,.27) 9%,rgba(0,0,0,.08) 18%,transparent 25%);
-  -webkit-mask-image:radial-gradient(ellipse 38% 42% at 60% 55%,transparent 0%,transparent 60%,#000 100%);
-  mask-image:radial-gradient(ellipse 38% 42% at 60% 55%,transparent 0%,transparent 60%,#000 100%);
-}
-.intro h1{text-shadow:0 2px 5px #000a,0 0 12px #0006}
-.intro .eyebrow,.intro .tag,.intro .roles{text-shadow:0 1px 5px #000b,0 0 9px #0006}
-.intro .guide{background:transparent;color:rgba(229,226,218,.78);font-weight:400;text-shadow:0 1px 6px #000,0 0 12px #0008}
-@media(max-aspect-ratio:11/10){
-  .intro .bgimg::after{
-    background:
-      linear-gradient(to right,rgba(0,0,0,.71) 0%,rgba(0,0,0,.52) 14%,rgba(0,0,0,.27) 28%,rgba(0,0,0,.07) 40%,transparent 48%),
-      linear-gradient(to left,rgba(0,0,0,.50) 0%,rgba(0,0,0,.24) 9%,rgba(0,0,0,.06) 18%,transparent 26%);
-    -webkit-mask-image:radial-gradient(ellipse 56% 39% at 64% 55%,transparent 0%,transparent 65%,#000 100%);
-    mask-image:radial-gradient(ellipse 56% 39% at 64% 55%,transparent 0%,transparent 65%,#000 100%);
-  }
-}
-@media(max-width:760px) and (max-aspect-ratio:11/10){
-  /* Portrait crop moves the camera operator toward the right. Keep the face and torso clear. */
-  .intro .bgimg::after{
-    -webkit-mask-image:radial-gradient(ellipse 62% 39% at 70% 55%,transparent 0%,transparent 69%,#000 100%);
-    mask-image:radial-gradient(ellipse 62% 39% at 70% 55%,transparent 0%,transparent 69%,#000 100%);
-  }
-}
-
-
 /* Restored original decks, with compact campaign controls and credit archive. */
 .intro{height:250vh}
 .gallery.big{height:240vh}
@@ -638,64 +607,49 @@ body{font-weight:400}
 @media(max-width:760px){.static-gallery-label{top:58px;font-size:15px}}
 @media(max-height:550px){.static-gallery-label{top:48px;font-size:14px}}
 
-/* Hero only — natural monochrome, matte blacks, typography in negative space.
-   Keep the original photograph untouched; no contrast boost or sharpening. */
-.intro .stick{background:#050505;isolation:isolate;padding-inline:clamp(26px,6vw,110px)}
-.intro .bgimg{
-  inset:0 0 0 12%;
-  background-position:58% 56%;
-  background-size:cover;
-  filter:brightness(.94) blur(var(--hero-defocus,0px));
-  mask-image:none;-webkit-mask-image:none;
-}
-.intro .bgimg::after{
-  background:linear-gradient(90deg,#050505 0%,rgba(5,5,5,.86) 8%,rgba(5,5,5,.34) 26%,transparent 44%),
-             linear-gradient(0deg,rgba(0,0,0,.42),transparent 17%);
-  mask-image:none;-webkit-mask-image:none;
-}
-.intro .txt{z-index:1;width:max-content;max-width:88vw;transform-origin:left center}
-.intro .eyebrow{color:#c18185;font-size:clamp(11px,1.05vw,15px);letter-spacing:.15em;margin:0 0 clamp(14px,2.5vh,30px)}
+
+/* Hero only — an inset photographic print, with separate text and image.
+   A fixed source crop removes the focus puller's face on every screen.
+   The source JPEG is untouched; the SVG tone curve compresses highlights. */
+.intro .stick{background:transparent;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);grid-template-rows:minmax(0,1fr);gap:clamp(18px,3vw,60px);padding:clamp(64px,9vh,100px) clamp(26px,6vw,110px) clamp(60px,9vh,100px);align-items:center}
+.intro .bgimg{position:relative;inset:auto;grid-column:2;grid-row:1;align-self:center;justify-self:center;width:100%;height:min(76dvh,760px);min-height:0;overflow:hidden;background:transparent;filter:blur(var(--hero-defocus,0px));mask-image:none;-webkit-mask-image:none}
+.intro .bgimg::after{display:none;content:none}
+.intro .hero-print{display:block;width:100%;height:100%;overflow:hidden}
+.intro .txt{grid-column:1;grid-row:1;align-self:center;justify-self:start;z-index:1;width:100%;max-width:100%;transform-origin:left center}
+.intro .eyebrow{color:#c18185;font-size:clamp(11px,1.05vw,15px);letter-spacing:.15em;margin:0 0 clamp(12px,2.3vh,26px);text-shadow:none}
 .intro .eyebrow::before{background:#b96a71}
-.intro h1{font-size:clamp(76px,10vw,166px);font-weight:500;line-height:.99;letter-spacing:-.055em;color:#f0ede7;text-shadow:0 2px 8px #0008}
-.intro .roles{margin:clamp(18px,3vh,30px) 0 0;text-shadow:0 1px 5px #000b}
-.intro .role-primary{font-size:clamp(23px,2.3vw,36px);line-height:1.25;letter-spacing:-.02em;color:#d18b90;font-weight:500}
-.intro .role-secondary{font-size:clamp(14px,1.25vw,20px);line-height:1.5;color:#e1ded8;margin:9px 0 0;font-weight:400}
-.intro .tag{font-size:clamp(15px,1.35vw,21px);line-height:1.45;color:#d1cec8;margin:clamp(16px,2.5vh,28px) 0 0;font-weight:400}
-.intro .guide{z-index:2;color:#e3dfd8;font-size:clamp(10px,.9vw,13px);letter-spacing:.13em;font-weight:400;background:transparent;text-shadow:0 1px 6px #000}
+.intro h1{font-size:clamp(54px,7.3vw,142px);font-weight:500;line-height:.98;letter-spacing:-.05em;color:#f0ede7;text-shadow:none}
+.intro .roles{margin:clamp(16px,2.7vh,28px) 0 0;max-width:100%;text-shadow:none}
+.intro .role-primary{font-size:clamp(21px,2.25vw,34px);line-height:1.25;letter-spacing:-.02em;color:#d18b90;font-weight:500}
+.intro .role-secondary{font-size:clamp(14px,1.25vw,20px);line-height:1.5;color:#e1ded8;margin:8px 0 0;font-weight:400;text-wrap:wrap}
+.intro .tag{font-size:clamp(14px,1.3vw,20px);line-height:1.45;color:#d1cec8;margin:clamp(14px,2.2vh,24px) 0 0;text-shadow:none}
+.intro .guide{z-index:2;color:#e3dfd8;font-size:clamp(10px,.9vw,13px);letter-spacing:.13em;font-weight:400;background:transparent;text-shadow:none}
 .intro .featured-lead{z-index:3}
-@media(max-width:760px) and (orientation:portrait){
-  /* Text sits in the original black negative space above the subjects. */
-  .intro .stick{align-items:start;padding:clamp(74px,12svh,125px) clamp(21px,6vw,42px) 0}
-  .intro .bgimg{inset:24% 0 0;background-position:60% 64%;background-size:cover}
-  .intro .bgimg::after{background:linear-gradient(180deg,#050505 0%,rgba(5,5,5,.87) 5%,rgba(5,5,5,.2) 20%,transparent 35%),linear-gradient(0deg,rgba(0,0,0,.53),transparent 17%);mask-image:none;-webkit-mask-image:none}
-  .intro .txt{max-width:100%;width:100%}
-  .intro .eyebrow{font-size:10px;letter-spacing:.16em;margin-bottom:12px}
-  .intro h1{font-size:clamp(42px,13.7vw,82px);line-height:1.02;letter-spacing:-.045em;text-shadow:0 1px 5px #0007}
-  .intro .roles{margin-top:15px;max-inline-size:100%}
-  .intro .role-primary{font-size:clamp(18px,5.2vw,27px);line-height:1.3;font-weight:500}
-  .intro .role-secondary{font-size:clamp(13px,3.65vw,18px);line-height:1.5;margin-top:6px;color:#dedbd5}
-  .intro .tag{font-size:clamp(12px,3.6vw,17px);line-height:1.4;margin-top:13px;color:#d1cec8}
-  .intro .guide{font-size:10px;letter-spacing:.12em;padding-inline:26px}
+@media(max-aspect-ratio:11/10){
+  .intro .stick{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:clamp(12px,2vh,24px);align-items:start;padding:clamp(64px,10svh,100px) clamp(21px,6vw,64px) clamp(62px,10svh,96px)}
+  .intro .txt{grid-column:1;grid-row:1;align-self:start}
+  .intro .bgimg{grid-column:1;grid-row:2;width:100%;height:100%;align-self:stretch;min-height:0}
+  .intro .eyebrow{font-size:clamp(10px,2.4vw,13px);margin-bottom:10px}
+  .intro h1{font-size:clamp(42px,12.4vw,105px);line-height:1.01;letter-spacing:-.045em}
+  .intro .roles{margin-top:12px}
+  .intro .role-primary{font-size:clamp(18px,4.8vw,29px)}
+  .intro .role-secondary{font-size:clamp(13px,3.45vw,19px);margin-top:5px;line-height:1.4}
+  .intro .tag{font-size:clamp(12px,3.3vw,17px);margin-top:10px}
+  .intro .guide{font-size:10px;letter-spacing:.12em;padding-inline:22px}
 }
 @media(max-width:760px) and (orientation:portrait) and (max-height:650px){
-  .intro .stick{padding-top:clamp(63px,10svh,78px)}
-  .intro h1{font-size:clamp(38px,11.6vw,64px)}
-  .intro .eyebrow{margin-bottom:8px}.intro .roles{margin-top:10px}.intro .tag{margin-top:8px}
-  .intro .bgimg{inset:29% 0 0}
-}
-@media(min-width:761px) and (max-aspect-ratio:11/10){
-  .intro .stick{align-items:start;padding-top:clamp(90px,13svh,180px)}
-  .intro .bgimg{inset:24% 0 0;background-position:60% 62%}
-  .intro .bgimg::after{background:linear-gradient(180deg,#050505,transparent 32%),linear-gradient(0deg,#0006,transparent 15%);mask-image:none;-webkit-mask-image:none}
-  .intro h1{font-size:clamp(75px,11vw,135px)}
+  .intro .stick{padding-top:60px;padding-bottom:58px;gap:8px}
+  .intro h1{font-size:clamp(35px,10.5vw,62px)}
+  .intro .eyebrow{margin-bottom:6px}.intro .roles{margin-top:8px}.intro .tag{margin-top:6px}
+  .intro .role-primary{font-size:17px}.intro .role-secondary{font-size:12px}
 }
 @media(max-height:550px) and (orientation:landscape){
-  .intro .stick{align-items:center;padding-top:0}
-  .intro .bgimg{inset:0 0 0 12%;background-position:58% 56%}
-  .intro h1{font-size:clamp(38px,13vh,76px)}
-  .intro .eyebrow{font-size:10px;margin-bottom:8px}.intro .roles{margin-top:10px}
-  .intro .role-primary{font-size:clamp(17px,4.7vh,24px)}.intro .role-secondary{font-size:12px;margin-top:4px}
-  .intro .tag{font-size:12px;margin-top:8px}
+  .intro .stick{padding:52px 5vw 44px;gap:14px}
+  .intro .bgimg{height:100%}
+  .intro h1{font-size:clamp(32px,10vh,65px)}
+  .intro .eyebrow{font-size:10px;margin-bottom:7px}.intro .roles{margin-top:9px}
+  .intro .role-primary{font-size:clamp(16px,4.3vh,23px)}.intro .role-secondary{font-size:12px;margin-top:4px}
+  .intro .tag{font-size:12px;margin-top:7px}
 }
 
 </style>
@@ -714,7 +668,25 @@ body{font-weight:400}
 
 <header class="intro" id="top">
   <div class="stick">
-    <div class="bgimg" id="herobg" style="background-image:url(media/00.jpg)"></div>
+    <div class="bgimg" id="herobg">
+      <svg class="hero-print" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 595" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Agnish Chatterjee working behind the camera">
+        <defs>
+          <filter id="hero-tone" color-interpolation-filters="sRGB">
+            <feComponentTransfer>
+              <feFuncR type="table" tableValues="0 .115 .23 .34 .45 .55 .64 .71 .77"/>
+              <feFuncG type="table" tableValues="0 .115 .23 .34 .45 .55 .64 .71 .77"/>
+              <feFuncB type="table" tableValues="0 .115 .23 .34 .45 .55 .64 .71 .77"/>
+            </feComponentTransfer>
+          </filter>
+          <clipPath id="hero-print-crop"><rect x="10" y="10" width="540" height="575"/></clipPath>
+        </defs>
+        <rect width="560" height="595" fill="#030303"/>
+        <g clip-path="url(#hero-print-crop)">
+          <image href="media/00.jpg" x="-340" y="-325" width="1408" height="1056" preserveAspectRatio="none" filter="url(#hero-tone)"/>
+        </g>
+        <rect x="10" y="10" width="540" height="575" fill="none" stroke="#171717" stroke-width="1"/>
+      </svg>
+    </div>
     <div class="txt" id="hero">
       <p class="eyebrow">A visual journal</p>
       <h1><span>Agnish</span><span>Chatterjee</span></h1>
@@ -1624,7 +1596,7 @@ function jump(g) {
     if (!reduce && ip < 1) {
       hero.style.transform = `translate3d(${mx * -8}px,${my * -1.2 - 3 * heroExit}vh,0) scale(${1 - heroExit * .035})`;
       hero.style.filter = `blur(${heroExit * 5}px)`;
-      herobg.style.transform = `translate3d(${mx * 12}px,${my * 9}px,0) scale(${1 + ip * .06})`;
+      herobg.style.transform = `translate3d(${mx * 3 * ip}px,${my * 3 * ip}px,0) scale(${1 + ip * .025})`;
       herobg.style.setProperty('--hero-defocus', (14 * heroRecede) + 'px');
     }
     hero.style.opacity = 1 - heroExit;
