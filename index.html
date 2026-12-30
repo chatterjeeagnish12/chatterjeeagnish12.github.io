@@ -615,19 +615,19 @@ body{font-weight:400}
 .intro .bgimg{position:relative;inset:auto;grid-column:2;grid-row:1;align-self:center;justify-self:center;width:100%;height:min(76dvh,760px);min-height:0;overflow:hidden;background:transparent;filter:blur(var(--hero-defocus,0px));mask-image:none;-webkit-mask-image:none}
 .intro .bgimg::after{display:none;content:none}
 .intro .bgimg{display:grid;place-items:center;container-type:size}
-.intro .hero-print{position:relative;display:block;width:min(100%,66dvh);width:min(100cqw,88cqh);aspect-ratio:440/500;overflow:hidden;background:#050505;box-shadow:0 0 0 8px #050505,0 0 0 9px #191919}
-.intro .hero-print img{position:absolute;display:block;max-width:none;width:320%;height:auto;left:-103.4091%;top:-68%;filter:brightness(.79);object-fit:initial}
+.intro .hero-print{position:relative;display:block;width:min(100%,66dvh);width:min(100cqw,88cqh);aspect-ratio:440/500;overflow:hidden;background:var(--bg);box-shadow:0 0 0 6px var(--bg)}
+.intro .hero-print img{position:absolute;display:block;max-width:none;width:347.6543%;height:auto;left:-122.2222%;top:-76.0494%;filter:brightness(.79);object-fit:initial}
 .intro .featured-title-still{position:absolute;inset:0;z-index:0;opacity:0;pointer-events:none;background:linear-gradient(to bottom,#06060855,#06060830 40%,#060608a6),url(media/stills/10.webp) 47% 48%/cover no-repeat}
 @media(max-width:760px),(max-height:550px){.intro .featured-title-still{background-image:linear-gradient(to bottom,#06060855,#06060830 40%,#060608a6),url(media/stills/10-s.webp)}}
 .intro .bgimg{z-index:1}
 .intro .txt{font-family:var(--font);z-index:2}
 
 .intro .txt{grid-column:1;grid-row:1;align-self:center;justify-self:start;z-index:1;width:100%;max-width:100%;transform-origin:left center}
-.intro .eyebrow{font-family:var(--font);color:#c18185;font-size:clamp(11px,1.05vw,15px);letter-spacing:.17em;margin:0 0 clamp(12px,2.3vh,26px);text-shadow:none}
-.intro .eyebrow::before{background:#b96a71}
+.intro .eyebrow{font-family:var(--font);color:var(--red);font-size:clamp(11px,1.05vw,15px);letter-spacing:.17em;margin:0 0 clamp(12px,2.3vh,26px);text-shadow:none}
+.intro .eyebrow::before{background:var(--red)}
 .intro h1{font-family:var(--font);font-size:clamp(54px,8vw,145px);font-weight:500;line-height:.88;letter-spacing:-.075em;color:var(--fg);margin:0;text-shadow:none}
 .intro .roles{margin:clamp(16px,2.7vh,28px) 0 0;max-width:100%;text-shadow:none}
-.intro .role-primary{font-family:var(--font);font-size:clamp(21px,2.25vw,34px);line-height:1.25;letter-spacing:-.025em;color:#c18185;font-weight:400}
+.intro .role-primary{font-family:var(--font);font-size:clamp(21px,2.25vw,34px);line-height:1.25;letter-spacing:-.025em;color:var(--red);font-weight:400}
 .intro .role-secondary{font-size:clamp(14px,1.25vw,20px);line-height:1.5;color:#e1ded8;margin:8px 0 0;font-weight:400;text-wrap:wrap}
 .intro .tag{font-size:clamp(14px,1.3vw,20px);line-height:1.45;color:#d1cec8;margin:clamp(14px,2.2vh,24px) 0 0;text-shadow:none}
 .intro .guide{z-index:2;color:#e3dfd8;font-size:clamp(10px,.9vw,13px);letter-spacing:.13em;font-weight:400;background:transparent;text-shadow:none}
