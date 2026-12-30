@@ -612,6 +612,9 @@ body{font-weight:400}
 .credit-table a:hover{color:var(--red)}
 @media(max-width:760px){.credit-table{font-size:11px}.credit-table th:nth-child(4),.credit-table td:nth-child(4){display:none}.credit-table td,.credit-table th{padding-right:6px;overflow-wrap:anywhere}}
 
+.caught-looking-note{margin:clamp(14px,2.5vh,26px) auto 0;padding:0 20px;max-width:90vw;color:var(--red);font-size:clamp(12px,1.25vw,16px);font-weight:500;line-height:1.6;text-shadow:0 1px 6px #000}
+.caught-looking-note a{display:block;width:fit-content;margin:5px auto 0;color:inherit;border-bottom:1px solid currentColor;cursor:pointer}
+.caught-looking-note a:hover,.caught-looking-note a:focus-visible{color:var(--fg)}
 </style>
 </head>
 <body>
@@ -798,6 +801,13 @@ for (const section of WORK) {
     divider.className = 'chap' + (section.heading.length > 20 ? ' long' : '');
     divider.innerHTML = `<div class="stick"><div><span class="label">${esc(section.pre)}</span><h2></h2></div></div>`;
     setTitle(divider.querySelector('h2'), section.heading);
+    if (section.name === 'Caught Looking.') {
+      const note = document.createElement('p');
+      note.className = 'caught-looking-note';
+      note.innerHTML = 'Not everything I see becomes a film. <a href="#caught-looking">Explore Photographs ↗</a>';
+      note.querySelector('a').addEventListener('click', e => { e.preventDefault(); jump(chapter.decks[0]); });
+      divider.querySelector('h2').after(note);
+    }
     main.appendChild(divider);
     if (hasTabs) {
       chapter.shortcuts = document.createElement('div');
