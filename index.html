@@ -482,13 +482,65 @@ a.frame{cursor:none}
   .gallery.grouped .tabs > button:last-child{margin-inline-end:auto}
 }
 
+
+/* Approved cinematic minimalism — typography and reading sections only. */
+:root{--bg:#0c0c0c;--fg:#e5e2da;--mid:#a09e99;--ochre:#9b4a50;--red:#9b4a50;--line:#292825;--dim:#706e69}
+body{font-weight:400}
+.hud{mix-blend-mode:normal;color:var(--fg)}
+.hud .name{font-size:19px;font-weight:650;letter-spacing:-.05em;left:clamp(22px,6vw,100px);top:23px}
+.hud .name b{color:var(--red)}
+.hud nav{right:clamp(22px,6vw,100px);gap:clamp(16px,3vw,44px);top:26px}
+.hud nav a,.hud nav button{font-size:13px;letter-spacing:0;text-transform:none;font-weight:400;opacity:1;color:var(--fg)}
+.intro .stick{padding:0 clamp(22px,6vw,100px);align-items:center}
+.intro .bgimg{inset:0;background-position:center 30%;mask-image:linear-gradient(90deg,transparent,#000 45%,#000 73%,transparent);filter:grayscale(1) brightness(.86) blur(var(--hero-defocus,0px))}
+.intro .bgimg::after{background:linear-gradient(90deg,#0c0c0c66,transparent 65%),linear-gradient(0deg,#0c0c0cbd,transparent 68%)}
+.intro h1{font-size:clamp(58px,9.8vw,145px);line-height:.88;letter-spacing:-.075em;font-weight:500;color:var(--fg);margin:0;text-shadow:0 3px 24px #0005}
+.intro .eyebrow,.section-eyebrow,.chap .label{font:500 11px/1.5 var(--font);letter-spacing:.17em;text-transform:uppercase;color:var(--red)}
+.intro .eyebrow{margin:0 0 25px}
+.intro .eyebrow::before,.section-eyebrow::before,.chap .label::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--red);margin-right:9px;vertical-align:2px}
+.intro .roles{margin-top:23px;color:var(--fg)}
+.intro .role-primary{font-size:clamp(18px,2vw,25px);font-weight:400;letter-spacing:-.025em;line-height:1.25}
+.intro .role-secondary{font-size:13px;font-weight:400;color:var(--mid);max-width:none;margin:8px 0 0}
+.intro .tag{display:block;margin:24px 0 0;font-size:15px;color:#c8c4bc;font-weight:400}
+.intro .tag::before{display:none}
+.intro .featured-lead,.chap h2,.chap.long h2{font-size:clamp(45px,8vw,110px);font-weight:500;letter-spacing:-.065em;line-height:1;color:var(--fg)}
+.title,.post.top .title,.post.top .title.long,.gallery.big .post.top .title,.gallery.fan-up .post.top .title{font-weight:500;letter-spacing:-.045em;color:var(--fg)}
+.meta dt,.kind,.num,.post.top .title .sub{color:var(--red);font-weight:500;letter-spacing:.14em}
+.meta dd{color:var(--fg);font-weight:400}
+.choices button,.tabs button,.gallery.grouped .tabs>button{color:var(--fg);font-weight:500}
+.choices button[aria-selected="true"],.tabs button[aria-selected="true"],.gallery.grouped .tabs>button[aria-selected="true"]{color:var(--red);transform:scale(1.12)}
+.choices button::after{background:var(--red)}
+.choices button[aria-selected="true"] small{color:var(--red)}
+.choices button:not([aria-selected="true"]):hover{color:var(--fg);transform:none}
+.about .wrap,.contact .wrap{max-width:1420px;padding-inline:clamp(22px,6vw,100px)}
+.about .grid{gap:clamp(40px,9vw,135px)}
+.about h2,.edu h3,.brand-reel h3{color:var(--red);font-weight:500}
+.about h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:18px;line-height:1.5}
+.about p.big{font-size:clamp(18px,1.8vw,25px);font-weight:400;line-height:1.5;letter-spacing:-.02em}
+.about .portrait{aspect-ratio:auto;overflow:visible}
+.about .portrait img{aspect-ratio:4/5;object-fit:cover;height:auto}
+.about .portrait .portrait-heading{font-size:clamp(36px,5.4vw,76px);font-weight:500;letter-spacing:-.055em;line-height:1.04;color:var(--fg);text-transform:none;margin:0 0 28px}
+.contact{padding:clamp(100px,15vw,220px) 0 0}
+.contact .grid{grid-template-columns:1.4fr .6fr;align-items:start;gap:60px}
+.contact h2{font-size:clamp(48px,7.5vw,110px);font-weight:500;letter-spacing:-.065em;line-height:1.04;margin:0 0 40px;color:var(--fg)}
+.contact .rows a{padding:16px 0;align-items:center;gap:15px}
+.contact .rows a::before{display:none}
+.contact .rows a:hover{padding:16px 0;color:var(--red)}
+.contact .t{font-size:clamp(15px,2vw,22px);overflow-wrap:anywhere}
+.contact .r{color:var(--mid);letter-spacing:.12em;white-space:nowrap}
+.contact .shot{max-width:350px;justify-self:end}
+.contact .shot img{filter:grayscale(1)}
+.brand-sequence a.reel-card:hover img,.brand-sequence a.reel-card:focus-visible img{outline-color:var(--red)}
+@media(max-width:760px){.hud .name{left:22px;top:19px}.hud nav{right:22px;top:22px;gap:16px}.intro .stick{align-items:end;padding:0 clamp(22px,6vw,100px) 17vh}.intro .bgimg{inset:0;background-position:50% 24%;mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}.intro h1{font-size:clamp(49px,15.2vw,92px)}.intro .role-primary{font-size:clamp(18px,5.4vw,24px)}.intro .tag{font-size:14px}.intro .featured-lead,.chap h2,.chap.long h2{font-size:clamp(40px,11vw,76px)}.intro .featured-lead{padding:0 22px}.contact .grid,.about .grid{grid-template-columns:1fr;gap:35px}.contact .shot{justify-self:start;max-width:200px}.about .portrait{max-width:420px}.about .portrait .portrait-heading{margin-bottom:22px}.contact .rows a{gap:10px}.contact .r{font-size:10px}.contact h2{font-size:clamp(48px,10vw,76px)}}
+@media(max-height:550px) and (orientation:landscape){.intro h1{font-size:clamp(42px,11vh,80px)}.intro .eyebrow{margin-bottom:10px}.intro .roles,.intro .tag{margin-top:10px}}
+
 </style>
 </head>
 <body>
 <div class="stills" id="stills" aria-hidden="true"></div>
 
 <div class="hud">
-  <a class="name" href="#top">Agnish Chatterjee</a>
+  <a class="name" href="#top" aria-label="Agnish Chatterjee — home">AC<b>.</b></a>
   <nav><button type="button" id="workbtn" aria-haspopup="true" aria-expanded="false" aria-controls="segmenu">Work</button><a href="#about">About</a><a href="#contact">Contact</a></nav>
   <div class="count" aria-hidden="true"><span><b id="cur">00</b> / <span id="tot">00</span></span><span class="chapname" id="chapname"></span></div>
   <div class="bar" aria-hidden="true"><i id="bar"></i></div>
@@ -500,14 +552,15 @@ a.frame{cursor:none}
   <div class="stick">
     <div class="bgimg" id="herobg" style="background-image:url(media/00.jpg)"></div>
     <div class="txt" id="hero">
-      <p class="tag">“From the shadow side of life”</p>
+      <p class="eyebrow">Cinematography</p>
       <h1><span>Agnish</span><span>Chatterjee</span></h1>
       <div class="roles">
         <p class="role-primary">Cinematographer (DOP)</p>
-        <p class="role-secondary">Associate Cinematographer, WICA<br>Bombay &amp; Calcutta</p>
+        <p class="role-secondary">Associate Cinematographer, WICA &nbsp;·&nbsp; Bombay &amp; Calcutta</p>
       </div>
+      <p class="tag">“From the shadow side of life”</p>
     </div>
-    <h2 class="featured-lead" id="featured-lead">Featured Work</h2>
+    <h2 class="featured-lead" id="featured-lead">Featured work.</h2>
     <a id="guide" class="guide" href="#featured">Scroll down for featured work</a>
   </div>
 </header>
@@ -515,7 +568,7 @@ a.frame{cursor:none}
 <main id="work">
 <section class="about" id="about">
   <div class="wrap grid">
-    <div class="portrait reveal"><img id="portrait" src="media/agnish-about-portrait.jpg" alt="Portrait of Agnish Chatterjee"></div>
+    <div class="portrait reveal"><h2 class="portrait-heading">Behind the frame.</h2><img id="portrait" src="media/agnish-about-portrait.jpg" alt="Portrait of Agnish Chatterjee"></div>
     <div>
       <h2 class="reveal">Bio</h2>
       <p class="big reveal">I am a cinematographer who is a photographer at heart, rooted in Bombay and Calcutta. My work moves across fiction, non-fiction, fashion films, music videos, and commercials, with a fascination for light, shadow, texture and composition, I’m constantly looking for new ways to see—and to translate what I see into images.</p>
@@ -584,8 +637,7 @@ a.frame{cursor:none}
   <div class="wrap">
     <div class="grid">
       <div>
-        <p class="label reveal">Contact</p>
-        <h2 class="reveal">Agnish<br>Chatterjee</h2>
+        <h2 class="reveal">Let’s create<br>something.</h2>
         <ul class="rows">
           <li class="reveal"><a href="tel:+918240336944"><span class="t">+91 82403 36944</span><span class="r">Phone ↗</span></a></li>
           <li class="reveal"><a href="mailto:work.agnish98@gmail.com"><span class="t">work.agnish98@gmail.com</span><span class="r">Email ↗</span></a></li>
