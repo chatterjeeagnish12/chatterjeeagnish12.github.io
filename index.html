@@ -539,11 +539,35 @@ body{font-weight:400}
 .intro .role-primary{color:var(--red)}
 .intro .role-secondary{line-height:1.35}
 
-/* Preserve the original monochrome photograph; float the guide over it. */
+/* Hero only: feather the two edges in pure black, leaving the central exposure intact. */
 .intro .bgimg{filter:grayscale(1) contrast(1.18) blur(var(--hero-defocus,0px));mask-image:none}
-.intro .bgimg::after{background:linear-gradient(90deg,rgba(0,0,0,.24),transparent 62%),linear-gradient(0deg,rgba(0,0,0,.20),transparent 24%)}
+.intro .bgimg::after{
+  pointer-events:none;
+  background:
+    linear-gradient(to right,rgba(0,0,0,.76) 0%,rgba(0,0,0,.65) 12%,rgba(0,0,0,.39) 27%,rgba(0,0,0,.12) 38%,transparent 46%),
+    linear-gradient(to left,rgba(0,0,0,.48) 0%,rgba(0,0,0,.27) 9%,rgba(0,0,0,.08) 18%,transparent 25%);
+  -webkit-mask-image:radial-gradient(ellipse 38% 42% at 60% 55%,transparent 0%,transparent 60%,#000 100%);
+  mask-image:radial-gradient(ellipse 38% 42% at 60% 55%,transparent 0%,transparent 60%,#000 100%);
+}
+.intro h1{text-shadow:0 2px 5px #000a,0 0 12px #0006}
+.intro .eyebrow,.intro .tag,.intro .roles{text-shadow:0 1px 5px #000b,0 0 9px #0006}
 .intro .guide{background:transparent;color:rgba(229,226,218,.78);font-weight:400;text-shadow:0 1px 6px #000,0 0 12px #0008}
-@media(max-aspect-ratio:11/10){.intro .bgimg::after{background:linear-gradient(0deg,rgba(0,0,0,.28),transparent 50%)}}
+@media(max-aspect-ratio:11/10){
+  .intro .bgimg::after{
+    background:
+      linear-gradient(to right,rgba(0,0,0,.71) 0%,rgba(0,0,0,.52) 14%,rgba(0,0,0,.27) 28%,rgba(0,0,0,.07) 40%,transparent 48%),
+      linear-gradient(to left,rgba(0,0,0,.50) 0%,rgba(0,0,0,.24) 9%,rgba(0,0,0,.06) 18%,transparent 26%);
+    -webkit-mask-image:radial-gradient(ellipse 56% 39% at 64% 55%,transparent 0%,transparent 65%,#000 100%);
+    mask-image:radial-gradient(ellipse 56% 39% at 64% 55%,transparent 0%,transparent 65%,#000 100%);
+  }
+}
+@media(max-width:760px) and (max-aspect-ratio:11/10){
+  /* Portrait crop moves the camera operator toward the right. Keep the face and torso clear. */
+  .intro .bgimg::after{
+    -webkit-mask-image:radial-gradient(ellipse 62% 39% at 70% 55%,transparent 0%,transparent 69%,#000 100%);
+    mask-image:radial-gradient(ellipse 62% 39% at 70% 55%,transparent 0%,transparent 69%,#000 100%);
+  }
+}
 
 </style>
 </head>
