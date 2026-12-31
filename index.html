@@ -575,6 +575,7 @@ body{font-weight:400}
 .work-index details[open] .credit-arrow{transform:rotate(45deg)}
 .credit-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0}
 .credit-tools input,.credit-tools select{background:transparent;color:var(--fg);border:1px solid var(--line);padding:9px 11px;font:inherit;font-size:13px;max-width:100%;border-radius:0}
+@media(max-width:650px){.credit-tools input{width:100%}.credit-tools select{flex:1 1 135px;min-width:0}}
 .credit-tools select option{background:var(--bg)}
 .credit-scroll{overflow-x:auto}
 .credit-table{border-collapse:collapse;width:100%;font-size:13px;text-align:left}
@@ -1050,20 +1051,25 @@ const creditRole=p=>p.m.find(([k])=>k==='Role')?.[1]||p.m.find(([k])=>k==='Shot 
 const creditProd=p=>p.m.find(([k])=>['Production','Studio','Co-production'].includes(k))?.[1]||'';
 const creditName=p=>p.t==='Her Eyes'?'Her Eyes — NPJX':p.t==='Pagal'?'Pagal — Zephyrtone':p.t;
 const indexSection=document.createElement('section');indexSection.id='work-index';indexSection.className='work-index';
-indexSection.innerHTML='<div class="wrap"><details id="credit-fold"><summary><div><span class="label">Complete filmography</span><h2>Work Index</h2></div><span class="credit-toggle"><span id="credit-total"></span> <span class="credit-arrow">+</span></span></summary><div class="credit-tools"><input type="search" id="credit-search" placeholder="Search project, role or studio" aria-label="Search work index"><select id="credit-role" aria-label="Filter by role"><option value="">All roles</option><option value="dop">DOP / Co-DP</option><option value="camera">Camera & lighting</option><option value="other">Other credits</option></select></div><div class="credit-scroll"><table class="credit-table"><thead><tr><th>Project</th><th>Role</th><th>Category</th><th>Production / Studio</th><th>Watch</th></tr></thead><tbody></tbody></table></div><p id="credit-count" class="label"></p></details></div>';
+indexSection.innerHTML='<div class="wrap"><details id="credit-fold"><summary><div><span class="label">Complete filmography</span><h2>Work Index</h2></div><span class="credit-toggle"><span id="credit-total"></span> <span class="credit-arrow">+</span></span></summary><div class="credit-tools"><input type="search" id="credit-search" placeholder="Search project, role or studio" aria-label="Search work index"><select id="credit-role" aria-label="Filter by role"><option value="">All roles</option><option value="dop">DOP / Co-DP</option><option value="camera">Camera & lighting</option><option value="other">Other credits</option></select><select id="credit-category" aria-label="Filter by category"><option value="">All categories</option></select></div><div class="credit-scroll"><table class="credit-table"><thead><tr><th>Project</th><th>Role</th><th>Category</th><th>Production / Studio</th><th>Watch</th></tr></thead><tbody></tbody></table></div><p id="credit-count" class="label"></p></details></div>';
 const aboutEl=document.getElementById('about');
 main.insertBefore(aboutEl,document.getElementById('chapter-dop-work'));
 main.append(indexSection);
-const fold=document.getElementById('credit-fold'), tbody=indexSection.querySelector('tbody'),search=indexSection.querySelector('input'),filter=indexSection.querySelector('select');
+const fold=document.getElementById('credit-fold'), tbody=indexSection.querySelector('tbody'),search=indexSection.querySelector('input'),filter=indexSection.querySelector('#credit-role');
+const categoryFilter=indexSection.querySelector('#credit-category');
+const creditCategory=p=>p.m.find(([k])=>k==='Format')?.[1]||p.group;
+for(const label of [...new Set(CREDIT_INDEX.map(creditCategory))].sort((a,b)=>a.localeCompare(b))){
+ categoryFilter.add(new Option(label,label));
+}
 indexSection.querySelector('#credit-total').textContent=CREDIT_INDEX.length+' credits';
 const creditClass=p=>/^(DOP|Co-DP)/i.test(creditRole(p))?'dop':/AC|Cam|Gaffer|Focus Puller|Associate DOP/i.test(creditRole(p))?'camera':'other';
 function renderIndex(){
  const q=search.value.trim().toLowerCase(),r=filter.value;
- const rows=CREDIT_INDEX.filter(p=>(!r||creditClass(p)===r)&&(!q||[p.t,p.group,...p.m.flat()].join(' ').toLowerCase().includes(q)));
- tbody.innerHTML=rows.map(p=>'<tr id="credit-'+creditSlug(p.t)+'"><td>'+esc(creditName(p))+'</td><td>'+esc(creditRole(p)||'—')+'</td><td>'+esc(p.m.find(([k])=>k==='Format')?.[1]||p.group)+'</td><td>'+esc(creditProd(p)||'—')+'</td><td>'+p.f.map(([, ,x],i)=>'<a href="'+esc(x.u)+'" target="_blank" rel="noopener" aria-label="Watch '+esc(creditName(p))+' film '+(i+1)+'">'+(p.f.length>1?i+1:'View')+' ↗</a>').join(' ')+'</td></tr>').join('');
+ const rows=CREDIT_INDEX.filter(p=>(!categoryFilter.value||creditCategory(p)===categoryFilter.value)&&(!r||creditClass(p)===r)&&(!q||[p.t,p.group,...p.m.flat()].join(' ').toLowerCase().includes(q)));
+ tbody.innerHTML=rows.map(p=>'<tr id="credit-'+creditSlug(p.t)+'"><td>'+esc(creditName(p))+'</td><td>'+esc(creditRole(p)||'—')+'</td><td>'+esc(creditCategory(p))+'</td><td>'+esc(creditProd(p)||'—')+'</td><td>'+p.f.map(([, ,x],i)=>'<a href="'+esc(x.u)+'" target="_blank" rel="noopener" aria-label="Watch '+esc(creditName(p))+' film '+(i+1)+'">'+(p.f.length>1?i+1:'View')+' ↗</a>').join(' ')+'</td></tr>').join('');
  indexSection.querySelector('#credit-count').textContent=rows.length+' / '+CREDIT_INDEX.length+' credits';
 }
-search.addEventListener('input',renderIndex);filter.addEventListener('change',renderIndex);renderIndex();
+search.addEventListener('input',renderIndex);filter.addEventListener('change',renderIndex);categoryFilter.addEventListener('change',renderIndex);renderIndex();
 
 function centerGalleryTab(g, animate = false) {
   const bar = g.chapter.tabs;
@@ -1519,7 +1525,7 @@ function jump(g) {
       p.frames.forEach((f, k) => { f.style.width = H * rs[k] + 'px'; f.style.height = H + 'px'; });
     }
   }
-  layout(); document.fonts.ready.then(layout); addEventListener('resize', layout); fold.addEventListener('toggle',()=>requestAnimationFrame(layout)); search.addEventListener('input',()=>requestAnimationFrame(layout)); filter.addEventListener('change',()=>requestAnimationFrame(layout));
+  layout(); document.fonts.ready.then(layout); addEventListener('resize', layout); fold.addEventListener('toggle',()=>requestAnimationFrame(layout)); search.addEventListener('input',()=>requestAnimationFrame(layout)); filter.addEventListener('change',()=>requestAnimationFrame(layout));categoryFilter.addEventListener('change',()=>requestAnimationFrame(layout));
 
   let tx = 0, ty = 0, mx = 0, my = 0, cx = innerWidth / 2, cy = innerHeight / 2, pcx = cx, pcy = cy;
   addEventListener('pointermove', e => { tx = 0; ty = 0; cx = e.clientX; cy = e.clientY; }, { passive: true });
@@ -1770,7 +1776,7 @@ function jump(g) {
   // Direct links can include a one-based position in the chosen deck.
   function followDeckLink() {
     const key=location.hash.slice(1),dest=OLD_LINKS[key]||key;
-    if(dest.startsWith('credit-')){fold.open=true;search.value='';filter.value='';renderIndex();requestAnimationFrame(()=>{layout();document.getElementById(dest)?.scrollIntoView({block:'center'})});return;}
+    if(dest.startsWith('credit-')){fold.open=true;search.value='';filter.value='';categoryFilter.value='';renderIndex();requestAnimationFrame(()=>{layout();document.getElementById(dest)?.scrollIntoView({block:'center'})});return;}
     const [slug, card] = dest.split('/');
     const g = segs.find(deck => deck.slug === slug);
     if (!g) return;
