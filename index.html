@@ -667,6 +667,15 @@ body{font-weight:400}
 .brand-sequence .netflix-wordmark{color:#e50914;font:850 clamp(16px,2vw,25px)/1 var(--font);letter-spacing:-.035em}
 .brand-sequence a.reel-card:hover .netflix-wordmark,.brand-sequence a.reel-card:focus-visible .netflix-wordmark{color:#ff4048}
 .platform-link{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--red)}
+
+/* Keep hover feedback stationary; preserve scroll and deliberate navigation. */
+.pick:is(:hover,:focus-visible) img{scale:1}
+.pager button[aria-disabled="false"]:hover svg{transform:none}
+.contact .shot:hover img{transform:none}
+.tabs button:hover{transform:none}
+.frame:hover .shine{opacity:0}
+.cursor{display:none}
+a.frame{cursor:pointer}
 </style>
 </head>
 <body>
@@ -688,7 +697,7 @@ body{font-weight:400}
       
     </div>
     <div class="txt" id="hero">
-      <p class="eyebrow">A visual journal</p>
+      
       <h1><span>Agnish</span><span>Chatterjee</span></h1>
       <div class="roles">
         <p class="role-primary">Cinematographer (DOP)</p>
@@ -1465,7 +1474,7 @@ function jump(g) {
   layout(); document.fonts.ready.then(layout); addEventListener('resize', layout); fold.addEventListener('toggle',()=>requestAnimationFrame(layout)); search.addEventListener('input',()=>requestAnimationFrame(layout)); filter.addEventListener('change',()=>requestAnimationFrame(layout));
 
   let tx = 0, ty = 0, mx = 0, my = 0, cx = innerWidth / 2, cy = innerHeight / 2, pcx = cx, pcy = cy;
-  addEventListener('pointermove', e => { tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1; cx = e.clientX; cy = e.clientY; }, { passive: true });
+  addEventListener('pointermove', e => { tx = 0; ty = 0; cx = e.clientX; cy = e.clientY; }, { passive: true });
 
   const cursor = document.getElementById('cursor');
   document.querySelectorAll('.frame').forEach(f => {
@@ -1779,11 +1788,7 @@ document.querySelectorAll('.brand-reel').forEach(reel => {
   reflectPlayback();
 
   viewport.addEventListener('pointermove',e => {
-    if (e.pointerType === 'mouse') {
-      const bounds = viewport.getBoundingClientRect();
-      const side = (e.clientX - bounds.left) / bounds.width;
-      target = side < .46 ? -62 : side > .54 ? 62 : 0;
-    } else if (drag?.id === e.pointerId) {
+    if (e.pointerType !== 'mouse' && drag?.id === e.pointerId) {
       const dx = e.clientX - drag.x;
       const dy = e.clientY - drag.y;
       if (!drag.moved) {
