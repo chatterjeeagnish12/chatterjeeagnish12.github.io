@@ -1534,7 +1534,7 @@ function jump(g) {
     p.card.style.opacity = 1 - clamp((depth - .08) / .28);
     if (p.pick) {
       p.pick.style.opacity = clamp(depth / .08) * lerp(1, .36, behind);
-      p.pick.style.filter = `blur(${behind * 5}px) brightness(${lerp(1,.58,behind)})`;
+      p.pick.style.filter = `blur(${behind * 3}px) brightness(${lerp(1,.58,behind)})`;
       p.pick.classList.toggle('compact', height < 135);
       p.pick.style.setProperty('--depth', behind);
       p.pick.style.setProperty('--label', clamp((depth - .64) / .24));
