@@ -680,6 +680,23 @@ body{font-weight:400}
 .pager button[aria-disabled="false"]:hover svg{transform:none}
 .contact .shot:hover img{transform:none}
 .tabs button:hover{transform:none}
+/* DOP filters sit below the site navigation. */
+.chapter-handoff.gallery.grouped .tabs{
+  top:clamp(58px,8vh,76px);width:max-content;max-width:calc(100% - 24px);
+  margin-inline:auto;padding:4px;gap:3px;flex-wrap:nowrap;overflow-x:auto;
+  justify-content:flex-start;scrollbar-width:none;border:1px solid #ffffff29;
+  background:rgba(17,17,17,.94);border-radius:24px
+}
+.chapter-handoff.gallery.grouped .tabs>button{
+  flex:none;font-size:clamp(12px,1vw,15px);padding:7px 12px;
+  border-radius:20px;transform:none;white-space:nowrap;min-height:32px
+}
+.chapter-handoff.gallery.grouped .tabs>button[aria-selected="true"]{background:#ffffff14;transform:none;color:var(--red)}
+.chapter-handoff .tabs>button::after{display:none}
+.chapter-handoff .tabs>button:focus-visible{outline:1px solid var(--fg);outline-offset:-2px}
+@media(max-height:550px){.chapter-handoff.gallery.grouped .tabs{top:45px}}
+@media(max-width:760px){.chapter-handoff.gallery.grouped .tabs>button{padding-inline:9px;font-size:12px}}
+
 .frame:hover .shine{opacity:0}
 .cursor{display:none}
 a.frame{cursor:pointer}
@@ -838,7 +855,7 @@ const setTitle = (el, text) => {
 };
 const pad = n => String(n).padStart(2, '0');
 const segs = [];
-const compactGalleryTabs = matchMedia('(max-width:760px) and (pointer:coarse), (max-width:950px) and (max-height:550px) and (pointer:coarse)');
+const compactGalleryTabs = matchMedia('(max-width:760px), (max-width:950px) and (max-height:550px)');
 const tabReducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let n = 0;
 function addProject(item, gallery) {
@@ -898,6 +915,7 @@ for (const section of WORK) {
       overlay.className = 'gallery chapter-handoff grouped';
       document.body.appendChild(overlay);
       chapter.handoff = overlay;
+      chapter.stage = stage;
       chapter.shortcuts = document.createElement('div');
       chapter.shortcuts.className = 'choices shortcuts';
       divider.querySelector('h2').after(chapter.shortcuts);
@@ -978,7 +996,7 @@ for (const section of WORK) {
       suppressTap = true;
       const current = chapter.decks.indexOf(chapter.selected);
       const next = chapter.decks[current + Math.sign(dx)];
-      if (next) selectDeck(next);
+      if (next) chapter.handoffOnTitle ? jump(next) : selectDeck(next);
     });
     chapter.tabs.addEventListener('click', e => {
       if (!suppressTap || e.detail === 0) return;
@@ -994,7 +1012,7 @@ for (const section of WORK) {
     e.preventDefault();
     e.stopPropagation();
     const target = decks[(next + decks.length) % decks.length];
-    selectDeck(target);
+    chapter.handoffOnTitle ? jump(target) : selectDeck(target);
     target.tab.focus({ preventScroll: true });
   });
 }
@@ -1417,7 +1435,11 @@ function jump(g) {
     const alpha=ramp(cp,.26,.48)*(1-ramp(gp,.80,.92));
     const visible=cp>.26&&gp<.92&&alpha>.002;
     const bar=chapter.moving;
-    chapter.handoffOnTitle=gp<.10;
+    chapter.handoffOnTitle=gp<.49 || gp>.54;
+    // Offset the remaining distance to the sticky position as the selector docks.
+    const remaining=Math.max(0,chapter.el.offsetTop-y);
+    const lift=remaining*ramp(gp,.04,.275);
+    chapter.stage.style.transform=lift>0?'translateY('+(-lift)+'px)':'';
     bar.style.visibility=visible?'visible':'hidden';
     bar.style.opacity=visible?String(alpha):'0';
     bar.style.pointerEvents=visible&&alpha>.45&&chapter.tabs?'auto':'none';
@@ -1464,7 +1486,7 @@ function jump(g) {
         p.shift = (top - bottom) / 2;
         return innerHeight - top - bottom;
       }
-      const headroom = innerHeight <= 550 ? (p.grouped && compactGalleryTabs.matches ? 94 : 79) : innerWidth <= 1130 ? 103 : 80;
+      const headroom = p.grouped ? (innerHeight<=550?96:Math.max(110,Math.min(76,innerHeight*.08)+54)) : innerHeight <= 550 ? 79 : innerWidth <= 1130 ? 103 : 80;
       return innerHeight - 2 * Math.max(above + headroom, below + bottomSpace);
     });
     for (const p of posts) {
