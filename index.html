@@ -682,7 +682,7 @@ body{font-weight:400}
 .tabs button:hover{transform:none}
 /* DOP filters sit below the site navigation. */
 .chapter-handoff.gallery.grouped .tabs{
-  top:clamp(58px,8vh,76px);width:max-content;max-width:calc(100% - 24px);
+  top:clamp(78px,calc(8vh + 20px),96px);width:max-content;max-width:calc(100% - 24px);
   margin-inline:auto;padding:4px;gap:3px;flex-wrap:nowrap;overflow-x:auto;
   justify-content:flex-start;scrollbar-width:none;border:1px solid #ffffff29;
   background:rgba(17,17,17,.94);border-radius:24px
@@ -1486,7 +1486,7 @@ function jump(g) {
         p.shift = (top - bottom) / 2;
         return innerHeight - top - bottom;
       }
-      const headroom = p.grouped ? (innerHeight<=550?96:Math.max(110,Math.min(76,innerHeight*.08)+54)) : innerHeight <= 550 ? 79 : innerWidth <= 1130 ? 103 : 80;
+      const headroom = p.grouped ? (innerHeight<=550?96:Math.max(132,Math.min(76,innerHeight*.08)+74)) : innerHeight <= 550 ? 79 : innerWidth <= 1130 ? 103 : 80;
       return innerHeight - 2 * Math.max(above + headroom, below + bottomSpace);
     });
     for (const p of posts) {
