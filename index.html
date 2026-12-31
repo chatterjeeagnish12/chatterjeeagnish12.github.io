@@ -191,12 +191,6 @@ a.frame{cursor:none}
 .project-notes dl{margin:0}
 .project-notes dd{margin-top:2px}
 
-/* cursor */
-.cursor{position:fixed;left:0;top:0;z-index:30;pointer-events:none;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#fff;mix-blend-mode:difference;transition:width .35s cubic-bezier(.2,.8,.2,1),height .35s cubic-bezier(.2,.8,.2,1),margin .35s cubic-bezier(.2,.8,.2,1);display:grid;place-items:center}
-.cursor span{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#000;opacity:0;transition:opacity .2s}
-.cursor.big{width:86px;height:86px;margin:-43px 0 0 -43px}
-.cursor.big span{opacity:1}
-@media (hover:none){.cursor{display:none}a.frame{cursor:pointer}}
 
 /* about */
 .wrap{max-width:1100px;margin:0 auto;padding:0 28px}
@@ -700,6 +694,18 @@ body{font-weight:400}
 .frame:hover .shine{opacity:0}
 .cursor{display:none}
 a.frame{cursor:pointer}
+@media (hover:hover) and (pointer:fine){
+  a.frame{cursor:none}
+  .cursor.big{position:fixed;left:0;top:0;z-index:30;pointer-events:none;display:grid;place-items:center;
+    width:86px;height:86px;margin:-43px 0 0 -43px;border-radius:50%;box-sizing:border-box;
+    background:rgba(0,0,0,.36);border:1px solid #ffffffce;
+    -webkit-backdrop-filter:grayscale(1);backdrop-filter:grayscale(1)}
+  .cursor span{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:white;text-shadow:0 1px 4px #000}
+}
+@media (prefers-reduced-motion:no-preference){
+  .cursor.big{animation:playLens .28s cubic-bezier(.2,.8,.2,1)}
+  @keyframes playLens{from{scale:.3;opacity:0}to{scale:1;opacity:1}}
+}
 
 /* Recess adjacent cards; navigation remains sharp and stationary. */
 .pick:is(:hover,:focus-visible) img{opacity:calc(1 - .3 * var(--depth));scale:1}
@@ -1517,7 +1523,13 @@ function jump(g) {
   const cursor = document.getElementById('cursor');
   document.querySelectorAll('.frame').forEach(f => {
     if (f.tagName === 'A') {
-      f.addEventListener('pointerenter', () => cursor.classList.add('big'));
+      f.addEventListener('pointerenter', e => {
+        if (e.pointerType !== 'mouse') return;
+        pcx = cx = e.clientX; pcy = cy = e.clientY;
+        cursor.style.transform = `translate(${pcx}px,${pcy}px)`;
+        cursor.classList.add('big');
+      });
+      f.addEventListener('pointercancel', () => cursor.classList.remove('big'));
       f.addEventListener('pointerleave', () => cursor.classList.remove('big'));
     }
     const sh = f.querySelector('.shine');
@@ -1623,7 +1635,7 @@ function jump(g) {
 
   function frame() {
     mx = lerp(mx, tx, .08); my = lerp(my, ty, .08);
-    pcx = lerp(pcx, cx, .25); pcy = lerp(pcy, cy, .25);
+    pcx = cx; pcy = cy;
     cursor.style.transform = `translate(${pcx}px,${pcy}px)`;
     const vh = innerHeight, y = scrollY;
     bar.style.transform = `scaleX(${clamp(y / (document.documentElement.scrollHeight - vh))})`;
