@@ -697,14 +697,18 @@ a.frame{cursor:pointer}
 @media (hover:hover) and (pointer:fine){
   a.frame{cursor:none}
   .cursor.big{position:fixed;left:0;top:0;z-index:30;pointer-events:none;display:grid;place-items:center;
-    width:86px;height:86px;margin:-43px 0 0 -43px;border-radius:50%;box-sizing:border-box;
-    background:rgba(0,0,0,.36);border:1px solid #ffffffce;
-    -webkit-backdrop-filter:grayscale(1);backdrop-filter:grayscale(1)}
-  .cursor span{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:white;text-shadow:0 1px 4px #000}
+    width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;box-sizing:border-box;
+    background:radial-gradient(circle,#080808a8 0%,#08080880 44%,#08080842 75%);
+    box-shadow:inset 0 0 0 1px #ffffffdb,0 2px 10px #0004;
+    -webkit-backdrop-filter:grayscale(1) contrast(1.12);backdrop-filter:grayscale(1) contrast(1.12)}
+  .cursor svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  .cursor span{position:relative;padding-left:.16em;font:600 12px/1 var(--font);letter-spacing:.16em;text-transform:uppercase;color:#fff;text-shadow:0 1px 4px #0009}
 }
 @media (prefers-reduced-motion:no-preference){
-  .cursor.big{animation:playLens .28s cubic-bezier(.2,.8,.2,1)}
-  @keyframes playLens{from{scale:.3;opacity:0}to{scale:1;opacity:1}}
+  .cursor.big{animation:playLens .22s ease-out}
+  .cursor.big svg{animation:focusRing .38s cubic-bezier(.2,.8,.2,1)}
+  @keyframes focusRing{from{transform:rotate(-40deg)}to{transform:rotate(0)}}
+  @keyframes playLens{from{scale:.78;opacity:0}to{scale:1;opacity:1}}
 }
 
 /* Recess adjacent cards; navigation remains sharp and stationary. */
@@ -727,7 +731,7 @@ a.frame{cursor:pointer}
   <div class="bar" aria-hidden="true"><i id="bar"></i></div>
 </div>
 <nav class="segmenu" id="segmenu" aria-label="Jump to a segment"></nav>
-<div class="cursor" id="cursor" aria-hidden="true"><span>Play</span></div>
+<div class="cursor" id="cursor" aria-hidden="true"><svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><circle cx="48" cy="48" r="41" stroke="white" stroke-opacity=".65" pathLength="48" stroke-dasharray=".18 .82"/><path d="M48 5v8M48 83v8M5 48h8M83 48h8" stroke="white" stroke-width="1.5"/><path d="M35.58 1.64A48 48 0 0 1 60.42 1.64" stroke="#ff3939" stroke-width="3" stroke-linecap="round"/></svg><span>Play</span></div>
 
 <header class="intro" id="top">
   <div class="stick">
@@ -1526,7 +1530,7 @@ function jump(g) {
       f.addEventListener('pointerenter', e => {
         if (e.pointerType !== 'mouse') return;
         pcx = cx = e.clientX; pcy = cy = e.clientY;
-        cursor.style.transform = `translate(${pcx}px,${pcy}px)`;
+        cursor.style.transform = `translate(${Math.round(pcx)}px,${Math.round(pcy)}px)`;
         cursor.classList.add('big');
       });
       f.addEventListener('pointercancel', () => cursor.classList.remove('big'));
@@ -1636,7 +1640,7 @@ function jump(g) {
   function frame() {
     mx = lerp(mx, tx, .08); my = lerp(my, ty, .08);
     pcx = cx; pcy = cy;
-    cursor.style.transform = `translate(${pcx}px,${pcy}px)`;
+    cursor.style.transform = `translate(${Math.round(pcx)}px,${Math.round(pcy)}px)`;
     const vh = innerHeight, y = scrollY;
     bar.style.transform = `scaleX(${clamp(y / (document.documentElement.scrollHeight - vh))})`;
 
