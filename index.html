@@ -1765,8 +1765,9 @@ function jump(g) {
   // Work menu: jump straight to a segment
   const menu = document.getElementById('segmenu'), wbtn = document.getElementById('workbtn');
   menu.innerHTML = segs.map(g => {
-    const heading = g.tab && g.chapter.decks[0] === g ? `<span class="section-name">${esc(g.chapter.name)}</span>` : '';
-    return heading + `<a class="${g.tab ? 'child' : 'standalone'}" href="#${g.slug}" data-k="${g.key}">${esc(g.name)}<span>${pad(g.count)}</span></a>`;
+    const grouped = g.tab || g.chapter.name === 'Selected Crew Credits';
+    const heading = grouped && g.chapter.decks[0] === g ? `<span class="section-name">${esc(g.chapter.name)}</span>` : '';
+    return heading + `<a class="${grouped ? 'child' : 'standalone'}" href="#${g.slug}" data-k="${g.key}">${esc(g.name)}<span>${pad(g.count)}</span></a>`;
   }).join('') + '<a class="standalone" href="#work-index">Work Index<span>'+CREDIT_INDEX.length+'</span></a>';
   const setMenu = on => { menu.classList.toggle('open', on); wbtn.setAttribute('aria-expanded', on); };
   wbtn.addEventListener('click', e => { e.stopPropagation(); setMenu(!menu.classList.contains('open')); });
