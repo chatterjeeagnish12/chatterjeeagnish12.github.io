@@ -708,6 +708,31 @@ a.frame{cursor:pointer}
 .pager svg{width:36px;height:24px;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .pager button{min-width:48px;min-height:46px}
 .pager button[aria-disabled="false"]:hover{color:var(--red)}
+
+/* Hero artwork — theatre portrait dissolves into the same matte black as the page. */
+.intro .stick{background:var(--bg)}
+.intro .bgimg{
+  position:absolute;inset:auto 0 0 auto;width:min(72vw,84dvh);height:auto;
+  aspect-ratio:1122/1402;display:block;overflow:visible;container-type:normal;
+  background:transparent;transform-origin:bottom right;pointer-events:none;
+  filter:blur(var(--hero-defocus,0px));z-index:1;
+  -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 24%,#000 92%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 23%,#000 90%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right,transparent 0%,#000 24%,#000 92%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 23%,#000 90%,transparent 100%);
+  mask-composite:intersect;
+}
+.intro .bgimg .hero-theatre{display:block;width:100%;height:100%;object-fit:contain;filter:none}
+.intro .txt{z-index:2}
+.intro .guide{z-index:3;background:transparent}
+@media(max-aspect-ratio:11/10){
+  .intro .bgimg{inset:auto -2vw 0 auto;width:min(104vw,80dvh);height:auto;aspect-ratio:1122/1402;
+    -webkit-mask-image:linear-gradient(to right,transparent,#000 15%,#000 94%,transparent),linear-gradient(to bottom,transparent,#000 23%,#000 90%,transparent);
+    -webkit-mask-composite:source-in;
+    mask-image:linear-gradient(to right,transparent,#000 15%,#000 94%,transparent),linear-gradient(to bottom,transparent,#000 23%,#000 90%,transparent);mask-composite:intersect;
+  }
+}
+@media(max-height:550px) and (orientation:landscape){.intro .bgimg{width:min(56vw,84dvh)}}
+
 </style>
 </head>
 <body>
@@ -726,7 +751,7 @@ a.frame{cursor:pointer}
   <div class="stick">
     <div class="featured-title-still" id="featured-title-still" aria-hidden="true"></div>
     <div class="bgimg" id="herobg">
-      
+      <img class="hero-theatre" src="media/hero-theatre-documentary.webp" width="1122" height="1402" alt="Agnish Chatterjee preparing a cinema camera in a dark theatre" fetchpriority="high" decoding="async">
     </div>
     <div class="txt" id="hero">
       
