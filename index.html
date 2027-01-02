@@ -800,6 +800,15 @@ html:has(#reel-player[open]),html.browsing{overflow:hidden}
 @media(max-width:370px){.hud nav{gap:10px;right:12px}.hud .name{left:12px}.hud .display-nav{left:51px}}
 @media(max-height:550px){#reel-open{margin:0;padding:4px 0;font-size:13px}#reel-player{width:min(90vw,127dvh)}}
 
+#slow-offer{position:fixed;z-index:28;inset:auto auto calc(76px + env(safe-area-inset-bottom)) 5vw;width:min(368px,90vw);max-height:calc(100dvh - 100px);overflow:auto;background:#141414f7;border:1px solid #ffffff24;padding:18px 20px;box-sizing:border-box;box-shadow:0 10px 36px #0006;color:var(--fg);text-align:left;line-height:1.4}
+#slow-offer strong{font-size:17px;font-weight:500;letter-spacing:-.02em}
+#slow-offer p{margin:6px 0 12px;color:#cac7c3;font-size:14px}
+#slow-offer div{display:flex;gap:6px 16px;flex-wrap:wrap}
+#slow-offer button{background:none;color:var(--fg);border:none;cursor:pointer;font:500 14px var(--font);padding:10px 0}
+#slow-offer [data-switch]{color:#f19290}
+#slow-offer button:hover{text-decoration:underline}
+#slow-offer button:focus-visible{outline:1px solid currentColor}
+@media(max-height:480px){#slow-offer{bottom:12px;max-height:90dvh}}
 </style>
 </head>
 <body>
@@ -816,6 +825,11 @@ html:has(#reel-player[open]),html.browsing{overflow:hidden}
 <div class="cursor" id="cursor" aria-hidden="true"><span>Play</span></div>
 
 <div id="overview" role="region" aria-label="Project grid" tabindex="-1" hidden></div>
+<aside id="slow-offer" hidden aria-labelledby="slow-question" aria-live="polite">
+  <strong id="slow-question">Switch to Grid?</strong>
+  <p>Previews are taking a while to load. You can browse stills instead.</p>
+  <div><button type="button" data-switch>Switch to Grid</button><button type="button" data-stay>Stay in Carousel</button></div>
+</aside>
 <div id="copy-status" role="status"></div>
 <dialog id="reel-player" aria-labelledby="reel-title"><header><span id="reel-title">DOP Showreel</span><button id="reel-close" aria-label="Close showreel" autofocus>×</button></header><a href="https://www.youtube.com/watch?v=r3Ql_-9__jc" target="_blank" rel="noopener">Open on YouTube ↗</a></dialog>
 <header class="intro" id="top">
@@ -1199,6 +1213,60 @@ function jump(g) {
   }));
 
   // Keep clips quiet and inline. Retry when media becomes ready or the tab returns.
+  // Only sustained waits on two distinct visible films count. No connection fingerprinting.
+  const offer=document.getElementById('slow-offer');
+  const visitKey='portfolio:grid-offer:v1';
+  let offered=false,offerFrame=null;
+  try{offered=sessionStorage.getItem(visitKey)==='1'}catch{}
+  const delays=new Map(), waits=new Map();
+  function clearWait(f){
+    clearTimeout(waits.get(f));waits.delete(f);
+  }
+  function dismissOffer(){
+    offerFrame=null;offer.hidden=true;
+    waits.forEach(clearTimeoutId=>clearTimeout(clearTimeoutId));
+    waits.clear();delays.clear();
+  }
+  function canObserve(f){
+    if(offered||document.hidden||!grid.hidden||document.querySelector('dialog[open]')||
+       menu.classList.contains('open')||!list.hidden||!f.closest('.front'))return false;
+    const rect=f.getBoundingClientRect();
+    return rect.height>0 && rect.top>=0 && rect.bottom<=innerHeight &&
+      rect.left<innerWidth*.5 && rect.right>innerWidth*.5;
+  }
+  function observeWait(f){
+    if(waits.has(f)||!canObserve(f))return;
+    const v=f.querySelector('video');
+    const key=v?.dataset.src||f.dataset.yt;
+    if(!key)return;
+    waits.set(f,setTimeout(()=>{
+      waits.delete(f);
+      if(!canObserve(f))return;
+      if(v){
+        if(v.error||v.paused||v.readyState>=3||v.networkState!==2)return;
+      }else if(f.player?.getPlayerState?.()!==3)return;
+      const now=performance.now();
+      for(const [id,time] of delays)if(now-time>120000)delays.delete(id);
+      delays.set(key,now);
+      if(delays.size<2)return;
+      offered=true;
+      try{sessionStorage.setItem(visitKey,'1')}catch{}
+      offerFrame=f;offer.hidden=false;
+    },9000));
+  }
+  offer.querySelector('[data-switch]').onclick=()=>{dismissOffer();showGrid(true)};
+  offer.querySelector('[data-stay]').onclick=()=>{dismissOffer();display.focus({preventScroll:true})};
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&!offer.hidden)dismissOffer()});
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden){for(const f of waits.keys())clearWait(f)}
+  });
+  function watchPreview(p){
+    const f=p.frames[0],v=p.vids[0];
+    if(!p.on||!f||offered||waits.has(f))return;
+    if(v){
+      if(!v.error&&!v.paused&&v.readyState<3&&v.networkState===2)observeWait(f);
+    }else if(f.buffering)observeWait(f);
+  }
   function playLocal(p, v) {
     if (!p.on || !v.paused || v.error || v._starting) return;
     v.defaultMuted = true;
@@ -1212,23 +1280,39 @@ function jump(g) {
     }).finally(() => { v._starting = false; });
   }
   for (const p of posts) for (const v of p.vids) {
-    v.addEventListener('canplay', () => playLocal(p, v));
+    const f=v.closest('.frame');
+    v.addEventListener('canplay', () => {clearWait(f);playLocal(p, v)});
+    v.addEventListener('waiting',()=>{v.classList.remove('on');if(p.on)watchPreview(p)});
+    for(const event of ['pause','error','abort','emptied'])v.addEventListener(event,()=>{
+      clearWait(f);v.classList.remove('on');
+    });
     v.addEventListener('playing', () => {
+      clearWait(f);
       if (p.on) v.classList.add('on'); else v.pause();
     });
-    v.addEventListener('error', () => v.classList.remove('on'));
+
   }
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) for (const p of posts) if (p.on) p.vids.forEach(v => playLocal(p, v));
+    if (!document.hidden) for (const p of posts) if (p.on) p.vids.forEach(v => {if(v.hasAttribute('src'))playLocal(p, v)});
   });
   function setPlaying(p, on) {
     if (p.on === on || (!p.vids.length && !p.yts.length)) return;
     p.on = on;
+    clearTimeout(p.startDelay);
+    if(on){
+      // Avoid starting a player for every card passed during a fast swipe.
+      p.startDelay=setTimeout(()=>{if(p.on&&p.current&&p.vis)toggleMedia(p,true)},220);
+    }else{
+      p.frames.forEach(clearWait);
+      toggleMedia(p,false);
+    }
+  }
+  function toggleMedia(p,on){
     p.vids.forEach(v => {
       if (on) {
         if (!v.getAttribute('src')) v.src = v.dataset.src;
         playLocal(p, v);
-      } else v.pause();
+      } else {v.pause();v.classList.remove('on')}
     });
     p.yts.forEach(f => previewYouTube(f, on));
   }
@@ -1248,6 +1332,7 @@ function jump(g) {
 
   function previewYouTube(f, on) {
     if (!on) {
+      f.buffering=false;
       f.player?.destroy();
       f.player = null;
       f.querySelector('.yt')?.remove();
@@ -1267,13 +1352,16 @@ function jump(g) {
         },
         onStateChange({data, target}) {
           if (!ifr.isConnected) return;
-          if (data === YT.PlayerState.PLAYING) ifr.classList.add('on');
+          f.buffering=data===YT.PlayerState.BUFFERING;
+          if(!f.buffering)clearWait(f);
+          ifr.classList.toggle('on',data===YT.PlayerState.PLAYING);
           if (data === YT.PlayerState.ENDED) {
             target.seekTo(Number(f.dataset.start) || 0, true);
             target.playVideo();
           }
         },
-        onError() { ifr.classList.remove('on'); }
+        onAutoplayBlocked(){if(ifr.isConnected){f.buffering=false;clearWait(f)}},
+        onError() {if(ifr.isConnected){f.buffering=false;clearWait(f);ifr.classList.remove('on')}}
       }});
     });
   }
@@ -1651,6 +1739,7 @@ function jump(g) {
     const wing = !current && d < 1.5;
     if (current !== p.current || (wing && side !== p.side) || wing !== p.wing) {
       p.current = current;
+      if(current){p.imgs[0].fetchPriority='high';p.imgs[0].loading='eager'}
       p.wing = wing;
       p.side = side;
       p.el.className = 'post top ' + (current ? 'front' : side < 0 ? 'left' : 'right') + (wing ? ' side' : '');
@@ -1830,6 +1919,9 @@ function jump(g) {
       });
     }
 
+    const watching=activeGallery?.posts[activeGallery.index];
+    if(watching?.current)watchPreview(watching);
+    if(!offer.hidden&&(!watching?.current||!watching.on||watching.frames[0]!==offerFrame))dismissOffer();
     syncBackdrop(y, vh, ip);
     const c = active ? String(active).padStart(2, '0') : '00';
     if (c !== lastCur) { cur.textContent = c; lastCur = c; }
@@ -1877,6 +1969,7 @@ function jump(g) {
     else if(!grid.hidden){showGrid(false);display.focus()}
   });
   function showReel(){
+    dismissOffer();
     cursor.classList.remove("big");
     if(menu.classList.contains('open')){setMenu(false);wbtn.focus()}
     for(const p of posts)setPlaying(p,false);
@@ -1918,6 +2011,7 @@ function jump(g) {
     }
   }
   function showGrid(on){
+    dismissOffer();
     setDisplay(false);setMenu(false);
     if(on === (!grid.hidden))return;
     if(on){buildTiles();for(const p of posts)setPlaying(p,false)}
@@ -1939,7 +2033,7 @@ function jump(g) {
       if(u.searchParams.has('view')){u.searchParams.delete('view');history.replaceState(null,'',u)}
     }
   }
-  list.onclick=e=>{const b=e.target.closest('button');if(b){showGrid(b.value==='grid');if(grid.hidden)display.focus()}};
+  list.onclick=e=>{const b=e.target.closest('button');if(b){if(!offer.hidden||b.value==='grid'){offered=true;try{sessionStorage.setItem(visitKey,'1')}catch{}}showGrid(b.value==='grid');if(grid.hidden)display.focus()}};
   function openCard(g,i=g.index){
     jump(g);
     g.rail.scrollTo({left:(i+Number(g.loop))*g.rail.clientWidth,behavior:'instant'});
@@ -2016,7 +2110,7 @@ function jump(g) {
   function cancelMotion(){clearTimeout(settleTimer);motion=null}
   function excluded(e){
     return !grid.hidden||document.querySelector('dialog[open]')||menu.classList.contains('open')||
-      !list.hidden||e.target.closest?.('input,select,textarea,.credit-scroll,.segmenu,.brand-window')||
+      !list.hidden||e.target.closest?.('#slow-offer,input,select,textarea,.credit-scroll,.segmenu,.brand-window')||
       (window.visualViewport?.scale||1)>1.01;
   }
   function settleSoon(){
