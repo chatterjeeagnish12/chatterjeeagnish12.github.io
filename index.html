@@ -736,6 +736,70 @@ a.frame{cursor:pointer}
 }
 @media(max-height:550px) and (orientation:landscape){.intro .bgimg{width:min(56vw,84dvh)}}
 
+
+/* Navigation and stills browser */
+.hud .count{display:none}
+#overview:focus{outline:none}
+#work-index{scroll-margin-top:78px}
+.hud .display-nav button,.hud nav a,#workbtn{touch-action:manipulation}
+#display-btn,#workbtn{padding:8px 0;margin:-8px 0}
+@media(max-width:600px){.hud .bar{display:none}}
+
+.hud .display-nav{left:calc(clamp(22px,6vw,100px) + 54px);right:auto}
+#display-list{position:absolute;top:calc(100% + 12px);left:-12px;background:#111;border:1px solid var(--line);min-width:142px;padding:5px}
+#display-list button{display:flex;justify-content:space-between;width:100%;box-sizing:border-box;padding:10px 12px}
+#display-list button::after{content:none}
+#display-list button[aria-pressed=true]::after{content:'✓';color:#e87978;font-size:14px}
+#display-list button:hover,#display-list button:focus-visible{background:#222}
+.hud button:focus-visible,.segmenu button:focus-visible{outline:1px solid currentColor}
+.segmenu .section-name:first-child{border:0;margin-top:0;padding-top:8px}
+.segmenu a[aria-current],.segmenu a[aria-current] span{color:#ee9996;opacity:1;background:#211617}
+.segmenu a[aria-current]{box-shadow:inset 2px 0 var(--red)}
+.segmenu .child{padding-block:8px}
+#reel-open,.reel-menu,.section-next,.grid-card,.share-link,#reel-close{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+#reel-open{padding:10px 0;margin-top:12px;font-size:15px;color:var(--fg)}
+#reel-open::before,.reel-menu::before{content:'▶';color:#cf595b;margin-right:9px;font-size:.78em}
+#reel-open:hover,.reel-menu:hover,.section-next:hover{color:#ee9996}
+.reel-menu{display:block;padding:9px 26px;font-size:14px}
+#reel-player{margin:auto;padding:0 0 14px;border:0;color:var(--fg);background:#101010;width:min(94vw,135dvh,1120px);max-width:96vw;overflow:auto}
+#reel-player::backdrop{background:#050505ed}
+#reel-player iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
+#reel-player header{display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-size:14px}
+#reel-close{font-size:25px;padding:6px 10px}
+#reel-player a{display:inline-block;margin:12px 16px 0;font-size:13px;color:#ccc}
+html:has(#reel-player[open]),html.browsing{overflow:hidden}
+.browsing .hud{background:linear-gradient(var(--bg) 60px,transparent 84px)}
+.browsing .hud .bar,.browsing .cursor{display:none}
+#overview{position:fixed;inset:0;z-index:19;background:var(--bg);overflow:auto;overscroll-behavior:contain;padding:95px clamp(20px,6vw,100px) 15vh;scroll-padding-top:94px}
+#overview section{margin:0 auto 65px;max-width:1480px}
+#overview h2{font-size:clamp(24px,3.1vw,48px);letter-spacing:-.045em;font-weight:500;margin:0 0 22px}
+#overview h2 small{font:500 12px var(--font);color:#d47776;letter-spacing:.1em;vertical-align:top}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:32px 20px}
+.grid-card{display:block;min-width:0;text-align:left;padding:0;line-height:1.25}
+.grid-card img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#060606;display:block;margin-bottom:12px}
+.grid-card strong{font-size:clamp(16px,1.4vw,22px);font-weight:500;letter-spacing:-.02em}
+.grid-card small{display:block;margin-top:5px;font-size:13px;color:#bbb}
+.grid-card:is(:hover,:focus-visible,[aria-current]) strong{color:#ee9996}
+.grid-card:focus-visible{outline:1px solid currentColor;outline-offset:5px}
+.title:has(.share-link){max-width:calc(100vw - 92px);pointer-events:auto}
+.share-link{position:absolute;left:100%;top:50%;transform:translateY(-50%);width:42px;height:42px;display:grid;place-items:center;opacity:.65}
+.share-link svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.6;fill:none}
+@media(hover:hover){.share-link{opacity:0}.card:hover .share-link,.share-link:focus-visible{opacity:1}}
+#copy-status{position:fixed;z-index:40;left:50%;transform:translateX(-50%);bottom:12vh;background:#252525;color:white;padding:10px 16px;font-size:14px}
+#copy-status:empty{display:none}
+.pager .section-next{width:auto;font-size:12px;letter-spacing:.02em;white-space:nowrap;color:#eee}
+.section-next[hidden],.gesture[hidden],#display-list[hidden],#overview[hidden]{display:none}
+@media(max-width:760px){
+ .hud .display-nav{left:66px;right:auto}
+ .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}
+ .grid-card small{font-size:12px}
+ #overview{padding-top:78px}
+ #reel-open{font-size:14px;margin-top:4px}
+ .pager:has(.section-next:not([hidden])){gap:2px}
+}
+@media(max-width:370px){.hud nav{gap:10px;right:12px}.hud .name{left:12px}.hud .display-nav{left:51px}}
+@media(max-height:550px){#reel-open{margin:0;padding:4px 0;font-size:13px}#reel-player{width:min(90vw,127dvh)}}
+
 </style>
 </head>
 <body>
@@ -743,6 +807,7 @@ a.frame{cursor:pointer}
 
 <div class="hud">
   <a class="name" href="#top" aria-label="Agnish Chatterjee — home">AC<b>.</b></a>
+  <nav class="display-nav" aria-label="Display options"><button id="display-btn" aria-expanded="false" aria-controls="display-list">Display</button><div id="display-list" hidden><button value="carousel" aria-pressed="true">Carousel</button><button value="grid" aria-pressed="false">Grid</button></div></nav>
   <nav><button type="button" id="workbtn" aria-haspopup="true" aria-expanded="false" aria-controls="segmenu">Work</button><a href="#about">About</a><a href="#contact">Contact</a></nav>
   <div class="count" aria-hidden="true"><span><b id="cur">00</b> / <span id="tot">00</span></span><span class="chapname" id="chapname"></span></div>
   <div class="bar" aria-hidden="true"><i id="bar"></i></div>
@@ -750,6 +815,9 @@ a.frame{cursor:pointer}
 <nav class="segmenu" id="segmenu" aria-label="Jump to a segment"></nav>
 <div class="cursor" id="cursor" aria-hidden="true"><span>Play</span></div>
 
+<div id="overview" role="region" aria-label="Project grid" tabindex="-1" hidden></div>
+<div id="copy-status" role="status"></div>
+<dialog id="reel-player" aria-labelledby="reel-title"><header><span id="reel-title">DOP Showreel</span><button id="reel-close" aria-label="Close showreel" autofocus>×</button></header><a href="https://www.youtube.com/watch?v=r3Ql_-9__jc" target="_blank" rel="noopener">Open on YouTube ↗</a></dialog>
 <header class="intro" id="top">
   <div class="stick">
     <div class="featured-title-still" id="featured-title-still" aria-hidden="true"></div>
@@ -764,6 +832,7 @@ a.frame{cursor:pointer}
         <p class="role-secondary">Associate Cinematographer (WICA)<br>Bombay &amp; Calcutta</p>
       </div>
       <p class="tag">“From the shadow side of life”</p>
+      <button id="reel-open" aria-haspopup="dialog">Watch Showreel</button>
     </div>
     <h2 class="featured-lead" id="featured-lead">Featured work.</h2>
     <a id="guide" class="guide" href="#featured">Scroll down for featured work</a>
@@ -966,7 +1035,7 @@ for (const section of WORK) {
     panel.innerHTML = '<div class="rail" tabindex="-1"><div class="deck"></div></div>';
     stage.appendChild(panel);
     const g = {
-      chapter, el, panel, name: group.name || section.name, rail: panel.firstChild,
+      chapter, el, panel, items:group.items, name: group.name || section.name, rail: panel.firstChild,
       slug: group.slug || [section.name, group.name].filter(Boolean).join('-').toLowerCase().replace(/[^a-z0-9]+/g, '-'),
       first: n, count: group.items.length, index: 0, loop: false, key: segs.length
     };
@@ -1220,6 +1289,7 @@ function jump(g) {
 
   const fanUp = matchMedia('(orientation:portrait) and (max-width:960px) and (min-height:470px)');
   function gestureLabel(g) {
+    if(touch.matches)return 'Swipe ↔';
     if (g.slug === 'featured' && fanUp.matches) {
       return touch.matches ? 'Tap a preview above or swipe' : 'Click a preview or scroll sideways';
     }
@@ -1328,6 +1398,7 @@ function jump(g) {
   let activeGallery = null;
   const arrow = '<svg viewBox="0 0 32 16" aria-hidden="true"><path d="M20 2L12 8l8 6"/></svg>';
   function updatePager(g, index) {
+    if(g.advance){g.advance.hidden=index!==g.count-1;g.gesture.hidden=!g.advance.hidden}
     g.index = index;
     g.prev.setAttribute('aria-disabled', !g.loop && index === 0);
     g.next.setAttribute('aria-disabled', !g.loop && index === g.count - 1);
@@ -1438,7 +1509,7 @@ function jump(g) {
   fanUp.addEventListener('change', syncDirections);
 
   addEventListener('keydown', e => {
-    if (!activeGallery?.pager || e.altKey || e.metaKey || e.ctrlKey || menu.classList.contains('open')) return;
+    if (!grid.hidden || !list.hidden || document.querySelector("dialog[open]") || e.target.closest("input,select,textarea") || !activeGallery?.pager || e.altKey || e.metaKey || e.ctrlKey || menu.classList.contains('open')) return;
     if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
     e.preventDefault();
     goTo(activeGallery, activeGallery.index + (e.key === 'ArrowLeft' ? -1 : 1));
@@ -1651,6 +1722,7 @@ function jump(g) {
   }
 
   function frame() {
+    if(!grid.hidden||reel.open){requestAnimationFrame(frame);return}
     mx = lerp(mx, tx, .08); my = lerp(my, ty, .08);
     pcx = cx; pcy = cy;
     cursor.style.transform = `translate(${Math.round(pcx)}px,${Math.round(pcy)}px)`;
@@ -1662,6 +1734,7 @@ function jump(g) {
     guide.style.opacity = clamp(1 - ip * 2);
     guide.style.visibility = ip < .5 ? "visible" : "hidden";
     const heroExit = ramp(ip, .07, .34);
+    hero.inert=heroExit>.8;
     const heroRecede = ramp(ip, .23, .46);
     // New still, title, then still alone again. The gallery dims it afterward.
     const featuredIn = ramp(ip, .50, .63), featuredOut = ramp(ip, .79, .87);
@@ -1765,24 +1838,176 @@ function jump(g) {
   }
   requestAnimationFrame(frame);
 
-  // Work menu: jump straight to a segment
-  const menu = document.getElementById('segmenu'), wbtn = document.getElementById('workbtn');
-  menu.innerHTML = segs.map(g => {
-    const heading = g.tab && g.chapter.decks[0] === g ? `<span class="section-name">${esc(g.chapter.name)}</span>` : '';
-    return heading + `<a class="${g.tab ? 'child' : 'standalone'}" href="#${g.slug}" data-k="${g.key}">${esc(g.name)}<span>${pad(g.count)}</span></a>`;
-  }).join('') + '<a class="standalone" href="#work-index">Work Index<span>'+CREDIT_INDEX.length+'</span></a>';
-  const setMenu = on => { menu.classList.toggle('open', on); wbtn.setAttribute('aria-expanded', on); };
-  wbtn.addEventListener('click', e => { e.stopPropagation(); setMenu(!menu.classList.contains('open')); });
-  document.addEventListener('click', e => { if (!menu.contains(e.target)) setMenu(false); });
-  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
-  menu.addEventListener('click', e => {
-    const a = e.target.closest('a'); if (!a) return; if(a.dataset.k!==undefined){e.preventDefault();jump(segs[+a.dataset.k]);}
-    setMenu(false);
+  const menu=document.getElementById('segmenu'), wbtn=document.getElementById('workbtn');
+  const display=document.getElementById('display-btn'), list=document.getElementById('display-list');
+  const grid=document.getElementById('overview'), reel=document.getElementById('reel-player');
+  const names={'featured':'Featured Projects','personal':'Documentary & Personal Films','caught-looking':'Caught Looking — Photography'};
+  const groupNames={'featured':'Featured Work','commercial':'DOP Work','camera-lighting':'Crew Credits','personal':'Personal Work'};
+  const labelFor=g=>names[g.slug]||g.name;
+  menu.innerHTML=segs.map(g=>
+    (groupNames[g.slug]?'<span class="section-name">'+groupNames[g.slug]+'</span>':'')+
+    (g.slug==='featured'?'<button class="reel-menu" aria-haspopup="dialog">DOP Showreel</button>':'')+
+    '<a class="child" href="#'+g.slug+'" data-k="'+g.key+'">'+esc(labelFor(g))+'<span>'+pad(g.count)+'</span></a>'
+  ).join('')+'<a class="standalone" href="#work-index">Complete Work Index ↗<span>'+CREDIT_INDEX.length+'</span></a>';
+  function setMenu(on){
+    if(on){
+      setDisplay(false);
+      const current=grid.hidden?activeGallery:gridSection();
+      menu.querySelectorAll('a').forEach(a=>{
+        if(a.dataset.k===String(current?.key)||(!current&&fold.open&&a.hash==='#work-index'&&indexSection.getBoundingClientRect().top<innerHeight&&indexSection.getBoundingClientRect().bottom>0))a.setAttribute('aria-current','location');
+        else a.removeAttribute('aria-current');
+      });
+    }
+    menu.classList.toggle('open',on);wbtn.setAttribute('aria-expanded',on);
+  }
+  function setDisplay(on){
+    list.hidden=!on;display.setAttribute('aria-expanded',on);
+    if(on)setMenu(false);
+  }
+  wbtn.onclick=()=>setMenu(!menu.classList.contains('open'));
+  display.onclick=()=>setDisplay(list.hidden);
+  document.addEventListener('click',e=>{
+    if(!e.target.closest('#segmenu,#workbtn'))setMenu(false);
+    if(!e.target.closest('.display-nav'))setDisplay(false);
   });
-
+  addEventListener('keydown',e=>{
+    if(e.key!=='Escape'||document.querySelector('dialog[open]'))return;
+    if(!list.hidden){setDisplay(false);display.focus()}
+    else if(menu.classList.contains('open')){setMenu(false);wbtn.focus()}
+    else if(!grid.hidden){showGrid(false);display.focus()}
+  });
+  function showReel(){
+    cursor.classList.remove("big");
+    if(menu.classList.contains('open')){setMenu(false);wbtn.focus()}
+    for(const p of posts)setPlaying(p,false);
+    const player=document.createElement('iframe');
+    player.title='Agnish Chatterjee — DOP Showreel';
+    player.allow='autoplay; fullscreen; picture-in-picture';
+    player.referrerPolicy='strict-origin-when-cross-origin';
+    player.src='https://www.youtube-nocookie.com/embed/'+segs[0].items[0].f[0][2].yt+'?autoplay=1&playsinline=1&rel=0';
+    reel.querySelector('header').after(player);reel.showModal();
+  }
+  reel.addEventListener('close',()=>reel.querySelector('iframe')?.remove());
+  reel.onclick=e=>{if(e.target===reel||e.target.id==='reel-close')reel.close()};
+  document.getElementById('reel-open').onclick=showReel;
+  menu.querySelector('.reel-menu').onclick=showReel;
+  segs[0].posts[0].frames[0].addEventListener('click',e=>{
+    if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();showReel()}
+  });
+  function gridSection(){
+    return segs.find(g=>g.tiles.getBoundingClientRect().bottom>100)||segs.at(-1);
+  }
+  function buildTiles(){
+    if(grid.children.length)return;
+    for(const g of segs){
+      const section=g.tiles=document.createElement('section');
+      section.innerHTML='<h2>'+esc(labelFor(g))+' <small>'+pad(g.count)+'</small></h2><div class="tiles"></div>';
+      const tiles=section.lastElementChild;
+      g.items.forEach((item,i)=>{
+        const a=document.createElement('a');
+        a.className='grid-card';a.href='#'+g.slug+'/'+(i+1);
+        const details=['Role','Format'].map(key=>item.m.find(([k])=>k===key)?.[1]).filter(Boolean);
+        a.innerHTML='<img loading="lazy" decoding="async" alt="" src="media/'+esc(item.f[0][0])+'"><strong>'+esc(item.t)+'</strong><small>'+esc(details.join(' · '))+'</small>';
+        a.onclick=e=>{
+          if(e.metaKey||e.ctrlKey||e.shiftKey)return;
+          e.preventDefault();showGrid(false);openCard(g,i);
+        };
+        tiles.append(a);
+      });
+      grid.append(section);
+    }
+  }
+  function showGrid(on){
+    setDisplay(false);setMenu(false);
+    if(on === (!grid.hidden))return;
+    if(on){buildTiles();for(const p of posts)setPlaying(p,false)}
+    grid.hidden=!on;
+    document.documentElement.classList.toggle('browsing',on);
+    for(const el of document.querySelectorAll('.intro,main,.contact,.chapter-handoff'))el.inert=on;
+    list.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String((b.value==='grid')===on)));
+    if(on){
+      cursor.classList.remove('big');
+      grid.querySelectorAll('[aria-current]').forEach(a=>a.removeAttribute('aria-current'));
+      grid.focus({preventScroll:true});
+      if(activeGallery){
+        const a=activeGallery.tiles.querySelectorAll('a')[activeGallery.index];
+        a.setAttribute('aria-current','true');a.scrollIntoView({block:'center',behavior:'instant'});
+      }else grid.scrollTop=0;
+    }else{
+      layout();display.focus({preventScroll:true});
+      const u=new URL(location.href);
+      if(u.searchParams.has('view')){u.searchParams.delete('view');history.replaceState(null,'',u)}
+    }
+  }
+  list.onclick=e=>{const b=e.target.closest('button');if(b){showGrid(b.value==='grid');if(grid.hidden)display.focus()}};
+  function openCard(g,i=g.index){
+    jump(g);
+    g.rail.scrollTo({left:(i+Number(g.loop))*g.rail.clientWidth,behavior:'instant'});
+    updatePager(g,i);
+    g.focusIndex=i;
+    history.replaceState(null,"","#"+g.slug+"/"+(i+1));
+  }
+  menu.addEventListener('click',e=>{
+    const link=e.target.closest('a');if(!link)return;
+    e.preventDefault();setMenu(false);
+    if(link.dataset.k!==undefined){
+      const g=segs[+link.dataset.k];
+      if(grid.hidden)openCard(g);
+      else{g.tiles.scrollIntoView({block:'start',behavior:'instant'});g.tiles.querySelector('a').focus({preventScroll:true})}
+    }else{
+      showGrid(false);fold.open=true;layout();indexSection.scrollIntoView({block:'start'});search.focus({preventScroll:true});
+    }
+  });
+  document.querySelectorAll('.hud a').forEach(a=>a.addEventListener('click',e=>{
+    if(e.ctrlKey||e.metaKey)return;
+    e.preventDefault();showGrid(false);setMenu(false);
+    document.querySelector(a.hash)?.scrollIntoView({behavior:reduce?'instant':'smooth'});
+    history.replaceState(null,'',a.hash);
+  }));
+  let statusTimer;
+  const status=document.getElementById('copy-status');
+  for(const g of segs){
+    g.posts.forEach((p,i)=>{
+      const b=document.createElement('button');b.className='share-link';b.type='button';
+      b.title='Copy project link';b.setAttribute('aria-label','Copy link to '+g.items[i].t);
+      b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14l4-4M9 7l3-3a5 5 0 017 7l-3 3M15 17l-3 3a5 5 0 01-7-7l3-3"/></svg>';
+      b.onclick=async()=>{
+        const url=location.origin+location.pathname+'#'+g.slug+'/'+(i+1);
+        try{await navigator.clipboard.writeText(url);status.textContent='Link copied';clearTimeout(statusTimer);statusTimer=setTimeout(()=>status.textContent='',1800)}
+        catch{window.prompt('Copy project link',url)}
+      };
+      p.title.append(b);
+    });
+    const next=segs[g.key+1];
+    g.advance=document.createElement('button');g.advance.className='section-next';g.advance.textContent='Next section ↓';
+    g.advance.setAttribute('aria-label','Next section: '+(g.key===0?'About':next?labelFor(next):'Contact'));
+    g.advance.onclick=()=>{
+      if(g.key===0||!next)document.querySelector(g.key===0?'#about':'#contact').scrollIntoView({behavior:reduce?'instant':'smooth'});
+      else openCard(next);
+    };
+    g.pager.append(g.advance);updatePager(g,g.index);
+  }
+  // Settle only when a scroll ends close to a gallery stop.
+  let settleTimer,previousY=scrollY,down=true,touching=false;
+  addEventListener('touchstart',()=>{touching=true;clearTimeout(settleTimer)},{passive:true});
+  addEventListener('touchend',()=>touching=false,{passive:true});
+  addEventListener('touchcancel',()=>touching=false,{passive:true});
+  addEventListener('scroll',()=>{
+    clearTimeout(settleTimer);down=scrollY>previousY;previousY=scrollY;
+    if(reduce)return;
+    settleTimer=setTimeout(()=>{
+      if(touching||!grid.hidden||!activeGallery||document.querySelector('dialog[open]'))return;
+      const g=activeGallery,delta=g.el.offsetTop+g.el.offsetHeight*.5-innerHeight-scrollY;
+      if(Math.abs(delta)>3&&Math.abs(delta)<innerHeight*.32&&(delta>0)===down)
+        scrollBy({top:delta,behavior:'smooth'});
+    },210);
+  },{passive:true});
   // Direct links can include a one-based position in the chosen deck.
   function followDeckLink() {
+    if(!location.hash)return;
+    if(!grid.hidden)showGrid(false);
     const key=location.hash.slice(1),dest=OLD_LINKS[key]||key;
+    if(dest==='work-index'){fold.open=true;layout();indexSection.scrollIntoView();return}
     if(dest.startsWith('credit-')){fold.open=true;search.value='';filter.value='';categoryFilter.value='';renderIndex();requestAnimationFrame(()=>{layout();document.getElementById(dest)?.scrollIntoView({block:'center'})});return;}
     const [slug, card] = dest.split('/');
     const g = segs.find(deck => deck.slug === slug);
@@ -1793,6 +2018,7 @@ function jump(g) {
     }
   }
   addEventListener('hashchange', followDeckLink);
+  if(new URLSearchParams(location.search).get('view')==='grid'&&!location.hash)showGrid(true);
   document.fonts.ready.then(followDeckLink);
 
   const io = new IntersectionObserver(es => es.forEach(e => {
